@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+.venv/
+__pycache__/
+.env
+.runtime/
+.pytest_cache/
+data/warehouse/
+outputs/
+backups/

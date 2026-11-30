@@ -1,0 +1,6 @@
+{
+  "source_file": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+  "source_sha256": "3fe474384cb67f4349543d3c3a7fc507dd3e50f9779b8b163ce878ec75497e74",
+  "pages": 226,
+  "parser": "pdfplumber-0.11.9-text-v1"
+}

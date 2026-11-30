@@ -1,0 +1,45 @@
+/* Stable glass backdrop: moving blurred scenery forces every translucent card
+   to re-sample the viewport every frame, even when the user is idle. */
+.ambient-scene span {
+  filter: none;
+  animation: none;
+  will-change: auto;
+}
+.glass,
+[data-glass="liquid"] .glass {
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+}
+/* Chart canvases and KPI text do not need their own backdrop rasterization.
+   Gradients, edge highlights and translucent surfaces preserve the glass look. */
+.chart-card.glass,
+.kpi.glass,
+[data-glass="liquid"] .chart-card.glass,
+[data-glass="liquid"] .kpi.glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background-color: color-mix(in srgb, var(--glass) 90%, var(--bg));
+}
+.chart-card,
+.filter-bar { overflow: hidden; }
+.chart-card::before,
+.filter-bar::before,
+[data-glass="liquid"] .chart-card::before,
+[data-glass="liquid"] .filter-bar::before {
+  inset: auto;
+  top: 0;
+  left: 0;
+  width: 360px;
+  height: 360px;
+  background: radial-gradient(circle, #ffffff65, #b9dbff13 43%, transparent 73%);
+  transform: translate3d(calc(var(--mx, 180px) - 180px), calc(var(--my, 0px) - 180px), 0);
+}
+[data-theme="dark"] .chart-card::before,
+[data-theme="dark"] .filter-bar::before,
+[data-theme="dark"][data-glass="liquid"] .chart-card::before,
+[data-theme="dark"][data-glass="liquid"] .filter-bar::before {
+  background: radial-gradient(circle, #86b4ff17, transparent 72%);
+}
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .chart-card::before, .filter-bar::before { display: none; }
+}

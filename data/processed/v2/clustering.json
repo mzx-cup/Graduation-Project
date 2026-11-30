@@ -1,0 +1,522 @@
+{
+  "algorithm": "PySpark MLlib KMeans",
+  "mode": "exploratory",
+  "seed": 42,
+  "features": [
+    "人均可支配收入",
+    "人均消费支出",
+    "消费率"
+  ],
+  "standardization": "StandardScaler withMean=True, withStd=True",
+  "sampleCount": 48,
+  "selectedK": 3,
+  "silhouette": 0.8533853836919065,
+  "candidates": [
+    {
+      "k": 2,
+      "silhouette": 0.7767620040239906,
+      "sse": 48.88416460522424,
+      "clusterSizes": {
+        "0": 36,
+        "1": 12
+      },
+      "eligible": true
+    },
+    {
+      "k": 3,
+      "silhouette": 0.8533853836919065,
+      "sse": 17.759982338941967,
+      "clusterSizes": {
+        "2": 6,
+        "0": 30,
+        "1": 12
+      },
+      "eligible": true
+    },
+    {
+      "k": 4,
+      "silhouette": 0.7560668539617715,
+      "sse": 9.46960477563169,
+      "clusterSizes": {
+        "2": 6,
+        "0": 16,
+        "3": 14,
+        "1": 12
+      },
+      "eligible": true
+    }
+  ],
+  "clusters": [
+    {
+      "cluster": 0,
+      "count": 30,
+      "income": 41713.666666666664,
+      "consumption": 28247.0,
+      "consumptionRate": 67.86701503767198,
+      "populationCounts": {
+        "城镇": 12,
+        "农村": 18
+      }
+    },
+    {
+      "cluster": 1,
+      "count": 12,
+      "income": 86738.58333333333,
+      "consumption": 50297.666666666664,
+      "consumptionRate": 57.96250234424898,
+      "populationCounts": {
+        "城镇": 12
+      }
+    },
+    {
+      "cluster": 2,
+      "count": 6,
+      "income": 20043.833333333332,
+      "consumption": 17260.666666666668,
+      "consumptionRate": 86.24634920373192,
+      "populationCounts": {
+        "农村": 6
+      }
+    }
+  ],
+  "points": [
+    {
+      "city": "重庆",
+      "year": 2020,
+      "population": "城镇",
+      "income": 40006.0,
+      "consumption": 26464.0,
+      "consumption_rate": 66.15007748837675,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2020,
+      "population": "农村",
+      "income": 16361.0,
+      "consumption": 14140.0,
+      "consumption_rate": 86.42503514455106,
+      "cluster": 2
+    },
+    {
+      "city": "重庆",
+      "year": 2021,
+      "population": "城镇",
+      "income": 43502.0,
+      "consumption": 29850.0,
+      "consumption_rate": 68.61753482598502,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2021,
+      "population": "农村",
+      "income": 18100.0,
+      "consumption": 16096.0,
+      "consumption_rate": 88.9281767955801,
+      "cluster": 2
+    },
+    {
+      "city": "重庆",
+      "year": 2022,
+      "population": "城镇",
+      "income": 45509.0,
+      "consumption": 30574.0,
+      "consumption_rate": 67.18231558592805,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2022,
+      "population": "农村",
+      "income": 19313.0,
+      "consumption": 16727.0,
+      "consumption_rate": 86.61005540309637,
+      "cluster": 2
+    },
+    {
+      "city": "重庆",
+      "year": 2023,
+      "population": "城镇",
+      "income": 47435.0,
+      "consumption": 31531.0,
+      "consumption_rate": 66.47201433540634,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2023,
+      "population": "农村",
+      "income": 20820.0,
+      "consumption": 17964.0,
+      "consumption_rate": 86.28242074927954,
+      "cluster": 2
+    },
+    {
+      "city": "重庆",
+      "year": 2024,
+      "population": "城镇",
+      "income": 49778.0,
+      "consumption": 32360.0,
+      "consumption_rate": 65.00863835429305,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2024,
+      "population": "农村",
+      "income": 22221.0,
+      "consumption": 18918.0,
+      "consumption_rate": 85.13568246253544,
+      "cluster": 2
+    },
+    {
+      "city": "重庆",
+      "year": 2025,
+      "population": "城镇",
+      "income": 51854.0,
+      "consumption": 32764.0,
+      "consumption_rate": 63.18509661742585,
+      "cluster": 0
+    },
+    {
+      "city": "重庆",
+      "year": 2025,
+      "population": "农村",
+      "income": 23448.0,
+      "consumption": 19719.0,
+      "consumption_rate": 84.09672466734904,
+      "cluster": 2
+    },
+    {
+      "city": "北京",
+      "year": 2020,
+      "population": "城镇",
+      "income": 75602.0,
+      "consumption": 41726.0,
+      "consumption_rate": 55.19166159625407,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2020,
+      "population": "农村",
+      "income": 30126.0,
+      "consumption": 20913.0,
+      "consumption_rate": 69.41844254132643,
+      "cluster": 0
+    },
+    {
+      "city": "北京",
+      "year": 2021,
+      "population": "城镇",
+      "income": 81518.0,
+      "consumption": 46776.0,
+      "consumption_rate": 57.38119188400108,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2021,
+      "population": "农村",
+      "income": 33303.0,
+      "consumption": 23574.0,
+      "consumption_rate": 70.78641563823079,
+      "cluster": 0
+    },
+    {
+      "city": "北京",
+      "year": 2022,
+      "population": "城镇",
+      "income": 84023.0,
+      "consumption": 45617.0,
+      "consumption_rate": 54.291086964283586,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2022,
+      "population": "农村",
+      "income": 34754.0,
+      "consumption": 23745.0,
+      "consumption_rate": 68.32307072567187,
+      "cluster": 0
+    },
+    {
+      "city": "北京",
+      "year": 2023,
+      "population": "城镇",
+      "income": 88650.0,
+      "consumption": 50897.0,
+      "consumption_rate": 57.41342357586012,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2023,
+      "population": "农村",
+      "income": 37358.0,
+      "consumption": 26277.0,
+      "consumption_rate": 70.33834787729536,
+      "cluster": 0
+    },
+    {
+      "city": "北京",
+      "year": 2024,
+      "population": "城镇",
+      "income": 92464.0,
+      "consumption": 53214.0,
+      "consumption_rate": 57.551046893926284,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2024,
+      "population": "农村",
+      "income": 39856.0,
+      "consumption": 27349.0,
+      "consumption_rate": 68.6195303091128,
+      "cluster": 0
+    },
+    {
+      "city": "北京",
+      "year": 2025,
+      "population": "城镇",
+      "income": 96292.0,
+      "consumption": 54122.0,
+      "consumption_rate": 56.206123042412656,
+      "cluster": 1
+    },
+    {
+      "city": "北京",
+      "year": 2025,
+      "population": "农村",
+      "income": 42012.0,
+      "consumption": 28081.0,
+      "consumption_rate": 66.84042654479673,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2020,
+      "population": "城镇",
+      "income": 76437.0,
+      "consumption": 44839.0,
+      "consumption_rate": 58.66138126823397,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2020,
+      "population": "农村",
+      "income": 34911.0,
+      "consumption": 22095.0,
+      "consumption_rate": 63.289507605052854,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2021,
+      "population": "城镇",
+      "income": 82429.0,
+      "consumption": 51295.0,
+      "consumption_rate": 62.22931249924177,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2021,
+      "population": "农村",
+      "income": 38521.0,
+      "consumption": 27205.0,
+      "consumption_rate": 70.6238155811116,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2022,
+      "population": "城镇",
+      "income": 84034.0,
+      "consumption": 48111.0,
+      "consumption_rate": 57.25182664159745,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2022,
+      "population": "农村",
+      "income": 39729.0,
+      "consumption": 27430.0,
+      "consumption_rate": 69.04276473105288,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2023,
+      "population": "城镇",
+      "income": 89477.0,
+      "consumption": 54919.0,
+      "consumption_rate": 61.37778423505482,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2023,
+      "population": "农村",
+      "income": 42988.0,
+      "consumption": 30782.0,
+      "consumption_rate": 71.60602958965293,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2024,
+      "population": "城镇",
+      "income": 93095.0,
+      "consumption": 54980.0,
+      "consumption_rate": 59.05795155486331,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2024,
+      "population": "农村",
+      "income": 45644.0,
+      "consumption": 32320.0,
+      "consumption_rate": 70.80886863552712,
+      "cluster": 0
+    },
+    {
+      "city": "上海",
+      "year": 2025,
+      "population": "城镇",
+      "income": 96842.0,
+      "consumption": 57076.0,
+      "consumption_rate": 58.93723797525867,
+      "cluster": 1
+    },
+    {
+      "city": "上海",
+      "year": 2025,
+      "population": "农村",
+      "income": 48122.0,
+      "consumption": 33891.0,
+      "consumption_rate": 70.42724741282574,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2020,
+      "population": "城镇",
+      "income": 47659.0,
+      "consumption": 30895.0,
+      "consumption_rate": 64.82511173125748,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2020,
+      "population": "农村",
+      "income": 25691.0,
+      "consumption": 16844.0,
+      "consumption_rate": 65.56381612237749,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2021,
+      "population": "城镇",
+      "income": 51486.0,
+      "consumption": 36067.0,
+      "consumption_rate": 70.05205298527754,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2021,
+      "population": "农村",
+      "income": 27955.0,
+      "consumption": 19285.0,
+      "consumption_rate": 68.98587014845286,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2022,
+      "population": "城镇",
+      "income": 53003.0,
+      "consumption": 33824.0,
+      "consumption_rate": 63.81525574024111,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2022,
+      "population": "农村",
+      "income": 29018.0,
+      "consumption": 18934.0,
+      "consumption_rate": 65.24915569646427,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2023,
+      "population": "城镇",
+      "income": 55355.0,
+      "consumption": 37586.0,
+      "consumption_rate": 67.89991870653057,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2023,
+      "population": "农村",
+      "income": 30851.0,
+      "consumption": 21553.0,
+      "consumption_rate": 69.86159281708859,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2024,
+      "population": "城镇",
+      "income": 57705.0,
+      "consumption": 38309.0,
+      "consumption_rate": 66.38766138116281,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2024,
+      "population": "农村",
+      "income": 32715.0,
+      "consumption": 23129.0,
+      "consumption_rate": 70.69845636558154,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2025,
+      "population": "城镇",
+      "income": 60099.0,
+      "consumption": 39693.0,
+      "consumption_rate": 66.0460240603005,
+      "cluster": 0
+    },
+    {
+      "city": "天津",
+      "year": 2025,
+      "population": "农村",
+      "income": 34465.0,
+      "consumption": 24086.0,
+      "consumption_rate": 69.88539097635282,
+      "cluster": 0
+    }
+  ],
+  "period": "2020—2025",
+  "limitations": [
+    "城市—年度—城乡观测有时序相关，48条不是48户独立住户样本",
+    "轮廓系数用于探索性分组，不代表因果或预测准确率",
+    "全部研究期样本参与标准化与聚类；没有伪造训练/测试精度"
+  ]
+}

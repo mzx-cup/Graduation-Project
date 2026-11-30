@@ -1,0 +1,82 @@
+{
+  "nbs": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:15.398470+08:00",
+    "inputHash": "7a6322c69b4068409dd5ce7fb1e5f43fecdc84cefd34a573101eb34b0266177c",
+    "exitCode": 0,
+    "elapsedSeconds": 0.3474095829878934,
+    "log": "outputs/v3/s2/resume-nbs.log",
+    "completedAt": "2026-11-26T13:54:15.745884+08:00",
+    "outputHash": "b516b0846b636ee96de0f993d63d8f238c5ce800330a3d35ce5e51c519c76527"
+  },
+  "releases": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:15.751916+08:00",
+    "inputHash": "d5fc229699ff12f2a9649fa455ca942799d8a7c531ca68f2ee509e85f7ba6f49",
+    "exitCode": 0,
+    "elapsedSeconds": 0.3233024589717388,
+    "log": "outputs/v3/s2/resume-releases.log",
+    "completedAt": "2026-11-26T13:54:16.075306+08:00",
+    "outputHash": "f2a6dc0f589951e89688ff469c6b7f981fd9a7c915cbab13ce81ceb59f41499e"
+  },
+  "district-native": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:16.076415+08:00",
+    "inputHash": "321af22e5c70c88d990526abebc6398001dd8578a670b0bc9bd7fe259b119921",
+    "exitCode": 0,
+    "elapsedSeconds": 0.6466071250033565,
+    "log": "outputs/v3/s2/resume-district-native.log",
+    "completedAt": "2026-11-26T13:54:16.723145+08:00",
+    "outputHash": "e4971d37c0edcf6edb731313bc25323b785d7e25d324ab91f830e4ce6c89c092"
+  },
+  "cq-native": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:16.724187+08:00",
+    "inputHash": "33ce3b096675bc88dd2c0a88f2295ea362c64d078f884591db0222b45e529dd5",
+    "exitCode": 0,
+    "elapsedSeconds": 1.8213672919664532,
+    "log": "outputs/v3/s2/resume-cq-native.log",
+    "completedAt": "2026-11-26T13:54:18.545638+08:00",
+    "outputHash": "19d2b75c5190dfac258e42d47dfda5037d42f4355cc15be4b7712dbbe530fde0"
+  },
+  "review": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:55:23.097405+08:00",
+    "inputHash": "50eb6ad51b398d5814347f82096cf065a6744bbebe980bb0d9c0e2337a5e9770",
+    "exitCode": 0,
+    "elapsedSeconds": 0.37826062500244007,
+    "log": "outputs/v3/s2/resume-review.log",
+    "completedAt": "2026-11-26T13:55:23.475644+08:00",
+    "outputHash": "bae7f3e7fede1ccb0f2e6dc7cb41db0f26631fdc653fb7fec229632f67ae6fe8"
+  },
+  "spark-panel": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:55:23.478134+08:00",
+    "inputHash": "160e6c9d9ef724ff319f747e3e96472cbef454ed8e3d1a0f7174b9d5afa4f73b",
+    "exitCode": 0,
+    "elapsedSeconds": 9.863251917005982,
+    "log": "outputs/v3/s2/resume-spark-panel.log",
+    "completedAt": "2026-11-26T13:55:33.341597+08:00",
+    "outputHash": "42d87818b07c0f67f3d2ea7f0653c09ea2b23e4ce896f1e906fb5cd977ddaf49"
+  },
+  "beijing2025": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:18.547135+08:00",
+    "inputHash": "f88c34bb6a8347b95e7c54c031477879d1b377e52892be6e8d3e24c263e2052c",
+    "exitCode": 0,
+    "elapsedSeconds": 0.22524429199984297,
+    "log": "outputs/v3/s2/resume-beijing2025.log",
+    "completedAt": "2026-11-26T13:54:18.772449+08:00",
+    "outputHash": "458e810dee4d5be301ae8883f97c3199c5008d05f9d4d194ef7117dd7ef2c885"
+  },
+  "sh-native": {
+    "status": "succeeded",
+    "startedAt": "2026-11-26T13:54:18.773516+08:00",
+    "inputHash": "ebf5b4d14dc6e19dc4621df8dbc34df307d1754b11b71ec50699c923034839c4",
+    "exitCode": 0,
+    "elapsedSeconds": 0.28297391696833074,
+    "log": "outputs/v3/s2/resume-sh-native.log",
+    "completedAt": "2026-11-26T13:54:19.056550+08:00",
+    "outputHash": "3b684f1300b6ce96dc8aa6f1c8b37d2ba2a6a708adfc490468c0aab332566222"
+  }
+}

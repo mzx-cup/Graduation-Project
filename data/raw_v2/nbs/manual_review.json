@@ -1,0 +1,365 @@
+[
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-25_重庆.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-25.jpg",
+    "city": "重庆",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 40006,
+    "y": 0.27543604653282466,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        40006.2,
+        23353.3,
+        4480.0,
+        null,
+        null
+      ],
+      [
+        40006.2,
+        null,
+        4480.0,
+        2860.2,
+        9312.6
+      ],
+      [
+        40006.2,
+        23353.3,
+        4480.0,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-33_重庆.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-33.jpg",
+    "city": "重庆",
+    "year": 2020,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 14140,
+    "y": 0.2710313276716965,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        14139.5,
+        null,
+        null,
+        null,
+        null,
+        1591.5,
+        1290.3,
+        null,
+        228.3
+      ],
+      [
+        14139.5,
+        5183.1,
+        736.3,
+        2630.9,
+        919.1,
+        1591.5,
+        1290.3,
+        1560.1,
+        228.3
+      ],
+      [
+        14139.5,
+        5183.1,
+        736.3,
+        2630.9,
+        919.1,
+        1591.5,
+        1290.3,
+        null,
+        228.3
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-27_上海.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-27.jpg",
+    "city": "上海",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 51295,
+    "y": 0.5908419498038209,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        null,
+        null,
+        2153.4,
+        null,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        51294.6,
+        null,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        null,
+        null
+      ],
+      [
+        null,
+        null,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        51294.6,
+        12877.6,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-33_重庆.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-33.jpg",
+    "city": "重庆",
+    "year": 2021,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 16096,
+    "y": 0.2739520958396178,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        16095.7,
+        null,
+        null,
+        null,
+        965.4,
+        1842.0,
+        null,
+        null,
+        259.3
+      ],
+      [
+        16095.7,
+        5884.4,
+        888.5,
+        2908.6,
+        965.4,
+        1842.0,
+        null,
+        1781.8,
+        259.3
+      ],
+      [
+        16095.7,
+        5884.4,
+        888.5,
+        null,
+        965.4,
+        1842.0,
+        null,
+        1781.8,
+        259.3
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-25_上海.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-25.jpg",
+    "city": "上海",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 84034,
+    "y": 0.6119186046777766,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        84034.0,
+        null,
+        null,
+        null,
+        19167.2
+      ],
+      [
+        84034.0,
+        51637.3,
+        1448.6,
+        11780.9,
+        19167.2
+      ],
+      [
+        84034.0,
+        51637.3,
+        1448.6,
+        null,
+        19167.2
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-25_重庆.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-25.jpg",
+    "city": "重庆",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 47435,
+    "y": 0.2761627907431259,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        47435.0,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        47435.0,
+        27656.0,
+        5350.0,
+        3364.0,
+        11065.0
+      ],
+      [
+        47435.0,
+        27656.0,
+        5350.0,
+        3364.0,
+        null
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-33_重庆.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-33.jpg",
+    "city": "重庆",
+    "year": 2023,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 17964,
+    "y": 0.27193231235324644,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        17964.0,
+        6278.0,
+        946.0,
+        3203.0,
+        1144.0,
+        2154.0,
+        1872.0,
+        2037.0,
+        329.0
+      ],
+      [
+        null,
+        6278.0,
+        946.0,
+        3203.0,
+        null,
+        2154.0,
+        null,
+        2037.0,
+        329.0
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-31_重庆.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-31.jpg",
+    "city": "重庆",
+    "year": 2024,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 22221,
+    "y": 0.27620689652284186,
+    "reason": "OCR_cell_agreement_missing",
+    "passes": [
+      [
+        22221.0,
+        7990.0,
+        7138.0,
+        541.0,
+        6552.0
+      ],
+      [
+        22221.0,
+        7990.0,
+        7138.0,
+        541.0,
+        null
+      ],
+      [
+        22221.0,
+        7990.0,
+        7138.0,
+        null,
+        2999.0
+      ],
+      [
+        22221.0,
+        7990.0,
+        7138.0,
+        null,
+        null
+      ]
+    ]
+  },
+  {
+    "file": "data/raw_v2/nbs/2021_C06-31.jpg",
+    "city": "重庆",
+    "year": 2020,
+    "reason": "verified_total_not_uniquely_located"
+  },
+  {
+    "file": "data/raw_v2/nbs/2021_C06-33.jpg",
+    "city": "天津",
+    "year": 2020,
+    "reason": "verified_total_not_uniquely_located"
+  },
+  {
+    "file": "data/raw_v2/nbs/2023_C06-31.jpg",
+    "city": "重庆",
+    "year": 2022,
+    "reason": "verified_total_not_uniquely_located"
+  },
+  {
+    "file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "上海",
+    "year": 2022,
+    "reason": "verified_total_not_uniquely_located"
+  },
+  {
+    "file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "重庆",
+    "year": 2022,
+    "reason": "verified_total_not_uniquely_located"
+  },
+  {
+    "file": "data/raw_v2/nbs/2025_C06-27.jpg",
+    "city": "重庆",
+    "year": 2024,
+    "reason": "verified_total_not_uniquely_located"
+  }
+]

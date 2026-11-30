@@ -1,0 +1,19 @@
+{
+  "candidateRows": 24,
+  "issues": [],
+  "sources": [
+    {
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202601/t20260121_4451977.html",
+      "file": "data/raw_v3/s2/beijing_2025_browser_article_excerpt.txt",
+      "sha256": "9670b9753864b7870366330ce6ccd42068d245612d756160df5596e2283cec5f",
+      "captureKind": "browser_snapshot"
+    },
+    {
+      "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202601/t20260121_4451962.html",
+      "file": "data/raw_v3/s2/beijing_2025_income_browser_article_excerpt.txt",
+      "sha256": "6aee938cb18c287c0402fc88d9374395704215e63d2295ea559755e06a9cec51",
+      "captureKind": "browser_snapshot"
+    }
+  ],
+  "allResidentDoesNotSubstitute": true
+}

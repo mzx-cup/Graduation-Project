@@ -1,0 +1,18 @@
+{
+  "url": "https://tjj.sh.gov.cn/tjnj/2025tjnj/C0914.htm",
+  "city": "上海",
+  "region": "上海",
+  "years": "2021—2024",
+  "indicators": "城镇八类消费金额及百分比；只补缺失2021年",
+  "status": "browser_snapshot",
+  "file": "data/raw_v3/s2/shanghai_C0914_browser_dom_cells.json",
+  "sha256": "5b6efa1628457107eab78e71bd555361d97cd2c0f9b541c2d9707dd212cf7f52",
+  "http_status": null,
+  "checked_at": "2026-11-26T13:53:11.496842+08:00",
+  "reason": "Normal CUA browser accessible; DOM table matrix read in one evaluateAll call; whitespace normalized when archiving; not original HTTP bytes. Amount/% sections preserved separately.",
+  "originalHttpBytesPreserved": false,
+  "loginRequired": false,
+  "parserTargetYears": [
+    2021
+  ]
+}

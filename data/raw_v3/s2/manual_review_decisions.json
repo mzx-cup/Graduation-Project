@@ -1,0 +1,118 @@
+{
+  "reviewedAt": "2026-11-26",
+  "method": "Visible official source image review in this session; source images unchanged",
+  "decisions": [
+    {
+      "source_file": "data/raw_v3/s1/tianjin2025_consumption_urban.jpg",
+      "city": "天津",
+      "year": 2023,
+      "population": "城镇",
+      "table": "6-9",
+      "indicators": [
+        "消费支出",
+        "消费构成/食品烟酒",
+        "消费构成/衣着",
+        "消费构成/居住",
+        "消费构成/生活用品及服务",
+        "消费构成/交通通信",
+        "消费构成/教育文化娱乐",
+        "消费构成/医疗保健",
+        "消费构成/其他用品及服务"
+      ],
+      "values": [
+        37586,
+        10384,
+        1933,
+        8411,
+        2054,
+        5036,
+        4108,
+        4205,
+        1454
+      ],
+      "reason": "Confirmed year2023 amount column in upper part; housing8411 directly visible; percentage part excluded",
+      "source_sha256": "e2a735f89f2a69e12815eda40091c0db1d31c3002b3ead915ac1e06394880938",
+      "source_url": "https://stats.tj.gov.cn/nianjian/2025nj/zk/html/06-09.jpg"
+    },
+    {
+      "source_file": "data/raw_v3/s1/nbs2018_CH0632.jpg",
+      "city": "北京",
+      "year": 2017,
+      "population": "农村",
+      "table": "6-32",
+      "indicators": [
+        "消费构成/生活用品及服务"
+      ],
+      "values": [
+        1596.1
+      ],
+      "reason": "NBS2018 printed1596.1; Beijing2025 table prints1595 for same year. Confirmed real source discrepancy; do not call rounding or average. Prefer NBS historical series in draft; preserve alternative and flag unresolved revision basis.",
+      "source_sha256": "f9781f3616d238c758fe880b8c91371c83750735d443731945e99ce0d858e8fc",
+      "emit": false
+    },
+    {
+      "source_file": "data/raw_v2/nbs/2023_C06-33.jpg",
+      "city": "上海",
+      "year": 2022,
+      "population": "农村",
+      "table": "6-33",
+      "source_url": "https://www.stats.gov.cn/sj/ndsj/2023/html/C06-33.jpg",
+      "indicators": [
+        "消费支出",
+        "消费构成/食品烟酒",
+        "消费构成/衣着",
+        "消费构成/居住",
+        "消费构成/生活用品及服务",
+        "消费构成/交通通信",
+        "消费构成/教育文化娱乐",
+        "消费构成/医疗保健",
+        "消费构成/其他用品及服务"
+      ],
+      "values": [
+        27430.3,
+        10604.0,
+        1295.5,
+        6029.8,
+        1372.3,
+        3783.0,
+        1169.5,
+        2690.1,
+        486.2
+      ],
+      "reason": "Visible official Shanghai row independently reviewed after OCR total-anchor failure; source total27430.3 agrees with archived rounded27430; all8 categories read directly, not residual inferred",
+      "source_sha256": "bae8b95b505a9fc39391031957777bf1e7bde016b7cbc7c9b07048b1a8e67281"
+    },
+    {
+      "source_file": "data/raw_v3/s2/4d1b4d76019388f1f650.jpg",
+      "source_sha256": "85b5cd222c737a1520f5ef09ec84300f34f9cf449930ea183465dd37745064a0",
+      "source_url": "https://www.stats.gov.cn/sj/ndsj/2015/html/CH0624.jpg",
+      "city": "重庆",
+      "year": 2014,
+      "population": "城镇",
+      "table": "6-24",
+      "indicators": [
+        "消费支出",
+        "消费构成/食品烟酒",
+        "消费构成/衣着",
+        "消费构成/居住",
+        "消费构成/生活用品及服务",
+        "消费构成/交通通信",
+        "消费构成/教育文化娱乐",
+        "消费构成/医疗保健",
+        "消费构成/其他用品及服务"
+      ],
+      "values": [
+        18279.5,
+        6308.4,
+        1878.1,
+        3520.8,
+        1292.6,
+        2009.7,
+        1713.6,
+        1187.7,
+        368.6
+      ],
+      "reason": "Source image visible Chongqing row reviewed after OCR total-anchor failure; 18279.5 and8 categories read directly, sum18279.5; no inferred residual"
+    }
+  ]
+}

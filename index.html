@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f6fc" />
+    <meta
+      name="description"
+      content="四大直辖市城乡居民收入差距与消费水平差异分析及可视化，官方统计数据驱动。"
+    />
+    <title>城乡之间 · 收入与消费数据观测</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      if (window.location.protocol === 'file:') {
+        document.getElementById('app').innerHTML = '<main style="max-width:680px;margin:12vh auto;padding:36px;font:16px/1.9 -apple-system,BlinkMacSystemFont,\'PingFang SC\',sans-serif;color:#293953;background:#f3f6fc;border-radius:24px"><h1>请通过本地服务打开研究平台</h1><p>双击项目中的「启动项目.command」，或在项目目录运行：</p><pre style="white-space:pre-wrap">.venv/bin/python scripts/manage.py start</pre><p>启动后打开 <a href="http://127.0.0.1:5173/">http://127.0.0.1:5173/</a>。</p><p>Vue 模块和数据库 API 需要 HTTP 服务，直接打开 HTML 无法运行。</p></main>';
+      }
+    </script>
+    <noscript>请启用 JavaScript，并通过 http://127.0.0.1:5173/ 打开项目。</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

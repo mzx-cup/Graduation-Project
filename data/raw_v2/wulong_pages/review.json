@@ -1,0 +1,452 @@
+[
+  {
+    "region": "黔江区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "34131",
+        "x": 0.38008130071138213,
+        "y": 0.7820445735315781
+      }
+    ]
+  },
+  {
+    "region": "涪陵区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "43105",
+        "x": 0.38008130057588074,
+        "y": 0.7616618217676059
+      }
+    ]
+  },
+  {
+    "region": "大渡口区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "50104",
+        "x": 0.3790650405526892,
+        "y": 0.7195445735106144
+      }
+    ]
+  },
+  {
+    "region": "沙坪坝区",
+    "page": 259,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "綦江区（不含万盛）",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "34592",
+        "x": 0.3790650405526892,
+        "y": 0.45048449611136787
+      }
+    ]
+  },
+  {
+    "region": "璧山区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "44704",
+        "x": 0.3800813007621951,
+        "y": 0.40995639535682443
+      }
+    ]
+  },
+  {
+    "region": "铜梁区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "41164",
+        "x": 0.38109756085022034,
+        "y": 0.3895348841568449
+      }
+    ]
+  },
+  {
+    "region": "梁平区",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "35823",
+        "x": 0.38008130071711077,
+        "y": 0.3066860465688829
+      }
+    ]
+  },
+  {
+    "region": "忠县",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "35363",
+        "x": 0.3790650407895697,
+        "y": 0.20348837226872168
+      }
+    ]
+  },
+  {
+    "region": "酉阳土家族苗族自治县",
+    "page": 259,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "彭水苗族土家族自治县",
+    "page": 259,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 0.5,
+        "text": "28004",
+        "x": 0.38008130073652374,
+        "y": 0.03779069771683302
+      }
+    ]
+  },
+  {
+    "region": "黔江区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "44436",
+        "x": 0.3689024389519228,
+        "y": 0.7819767446250485
+      }
+    ]
+  },
+  {
+    "region": "涪陵区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "50735",
+        "x": 0.36991869902439023,
+        "y": 0.7616618217094664
+      }
+    ]
+  },
+  {
+    "region": "大渡口区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "50594",
+        "x": 0.368902438922889,
+        "y": 0.7194767442185462
+      }
+    ]
+  },
+  {
+    "region": "沙坪坝区",
+    "page": 260,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "綦江区（不含万盛）",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "41498",
+        "x": 0.3689024389058265,
+        "y": 0.45124999973237384
+      }
+    ]
+  },
+  {
+    "region": "璧山区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "51327",
+        "x": 0.3689024389227642,
+        "y": 0.4083672483623051
+      }
+    ]
+  },
+  {
+    "region": "铜梁区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "49675",
+        "x": 0.36788617873573537,
+        "y": 0.3895348841594636
+      }
+    ]
+  },
+  {
+    "region": "开州区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 0.5,
+        "text": "42708",
+        "x": 0.3689024389227642,
+        "y": 0.3270736434616344
+      }
+    ]
+  },
+  {
+    "region": "梁平区",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "47591",
+        "x": 0.36788617875990315,
+        "y": 0.3066860469421294
+      }
+    ]
+  },
+  {
+    "region": "忠县",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "48156",
+        "x": 0.3689024385651963,
+        "y": 0.20348837223531374
+      }
+    ]
+  },
+  {
+    "region": "酉阳土家族苗族自治县",
+    "page": 260,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "彭水苗族土家族自治县",
+    "page": 260,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "38821",
+        "x": 0.3689024389301031,
+        "y": 0.03779069772979543
+      }
+    ]
+  },
+  {
+    "region": "黔江区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "18092",
+        "x": 0.3699186991090354,
+        "y": 0.7848837209712534
+      }
+    ]
+  },
+  {
+    "region": "涪陵区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "22097",
+        "x": 0.3678861787610431,
+        "y": 0.7645348837852329
+      }
+    ]
+  },
+  {
+    "region": "渝中区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": []
+  },
+  {
+    "region": "大渡口区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": []
+  },
+  {
+    "region": "江北区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": []
+  },
+  {
+    "region": "沙坪坝区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": []
+  },
+  {
+    "region": "九龙坡区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "29460",
+        "x": 0.36788617876742163,
+        "y": 0.6657800385320873
+      }
+    ]
+  },
+  {
+    "region": "南岸区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": []
+  },
+  {
+    "region": "永川区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 0.5,
+        "text": "26834",
+        "x": 0.36788617876757373,
+        "y": 0.5072674419191312
+      }
+    ]
+  },
+  {
+    "region": "綦江区（不含万盛）",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "21355",
+        "x": 0.3668699186058876,
+        "y": 0.46656976747532425
+      }
+    ]
+  },
+  {
+    "region": "璧山区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "27018",
+        "x": 0.3689024389227643,
+        "y": 0.42742732536677125
+      }
+    ]
+  },
+  {
+    "region": "铜梁区",
+    "page": 261,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "荣昌区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "24686",
+        "x": 0.36788617876377266,
+        "y": 0.36773255817159506
+      }
+    ]
+  },
+  {
+    "region": "梁平区",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "23095",
+        "x": 0.36890243891891006,
+        "y": 0.32848837212377835
+      }
+    ]
+  },
+  {
+    "region": "城口县",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "14294",
+        "x": 0.36890243894817076,
+        "y": 0.28773740321104063
+      }
+    ]
+  },
+  {
+    "region": "忠县",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 1,
+        "text": "22196",
+        "x": 0.36788617876339036,
+        "y": 0.22819767484355802
+      }
+    ]
+  },
+  {
+    "region": "酉阳土家族苗族自治县",
+    "page": 261,
+    "reason": "region_label_missing"
+  },
+  {
+    "region": "彭水苗族土家族自治县",
+    "page": 261,
+    "reason": "missing_or_ambiguous_amount",
+    "cells": [
+      {
+        "confidence": 0.5,
+        "text": "16962",
+        "x": 0.36890243894817076,
+        "y": 0.07041666666240604
+      }
+    ]
+  }
+]

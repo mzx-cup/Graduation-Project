@@ -1,0 +1,3 @@
+﻿城市,年份,指标,主选年鉴值,独立发布值,状态,主选来源,独立发布来源,独立发布日期,取值策略
+天津,2023,城镇居民人均可支配收入_元,55355,55355,一致,https://www.stats.gov.cn/sj/ndsj/2025/html/C06-24.jpg,https://www.tj.gov.cn/sy/tjxw/202401/t20240120_6515166.html,2024-01-20,两份官方材料一致
+上海,2021,农村居民人均消费支出_元,27205,27205,一致,https://www.stats.gov.cn/sj/ndsj/2025/html/C06-32.jpg,https://tjj.sh.gov.cn/tjfx/20220117/84dffd93cbe3486d8dda224d824828f5.html,2022-01-24,两份官方材料一致

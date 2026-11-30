@@ -1,0 +1,68 @@
+{
+  "method": "macOS Vision independent OCR; low-confidence numeric cells enlarged and visually checked on 2026-11-25. Human review remains fallible.",
+  "ocrSha256": "519e29d19909c440704300ad17ad166b9ddfbbbd3d6cc823ea470c453a0d616d",
+  "imageSha256": {
+    "2018_CH0623.jpg": "f13d95041ce98f551a508a725b13c8b018f4c20d828741f9f8b5578342e68d47",
+    "2018_CH0629.jpg": "57d72e63ebb463caff90eb7227afb04fc6032b93b6054027c287a2cd14e8bf18",
+    "2018_CH0625.jpg": "8128fd2f55ffd3b72375c05c139372680e4f330d06bef073151f39a2d9fb2d69",
+    "2018_CH0631.jpg": "6db083f6757ca79dcfbc27913723286d1626b87f84a23a97abadccb34568f2c1",
+    "2025_C06-24.jpg": "e58872eb12a31022cb8cd64c22dc7adac482f4d189f38493543b948935f79b75",
+    "2025_C06-30.jpg": "dcaca9e5783cb65b2e9df5e63d15c43041985c864d817a81a95cd1d4edd71ee3",
+    "2025_C06-26.jpg": "0e0035c674d136cb25449334cf1c120e364e3d8f48f37aeb60d5b07e1c827e84",
+    "2025_C06-32.jpg": "530e77b58fc4e62781c7d85c833671a6ede77b6428e90202cc8238023c663b58",
+    "2025_C06-25.jpg": "c25dcfe39ab6cb6b718f5c5b5c336f4346f03be29acde734cbb4fcd05751fd6e",
+    "2025_C06-31.jpg": "b700886b82192027f1d384e4f523cbb9c0963b21eca09be89f2adbfb23495cf3",
+    "2025_C06-27.jpg": "c82adb26228ecf2694ca062b2ec682750577f8d1b15dec99bfe769609d672824",
+    "2025_C06-33.jpg": "3560c544930561ef4221a223092e286b02d3881ce3edac102b4145b79022b3ba"
+  },
+  "manualCells": [
+    {
+      "file": "2018_CH0629.jpg",
+      "city": "上海",
+      "column": 0,
+      "confirmed": 19208.3
+    },
+    {
+      "file": "2018_CH0629.jpg",
+      "city": "上海",
+      "column": 4,
+      "confirmed": 27825.0
+    },
+    {
+      "file": "2018_CH0629.jpg",
+      "city": "重庆",
+      "column": 0,
+      "confirmed": 8492.5
+    },
+    {
+      "file": "2018_CH0631.jpg",
+      "city": "上海",
+      "column": 4,
+      "confirmed": 18089.8
+    },
+    {
+      "file": "2018_CH0631.jpg",
+      "city": "重庆",
+      "column": 0,
+      "confirmed": 6970.7
+    },
+    {
+      "file": "2025_C06-32.jpg",
+      "city": "上海",
+      "column": 0,
+      "confirmed": 19965
+    },
+    {
+      "file": "2025_C06-27.jpg",
+      "city": "重庆",
+      "column": 0,
+      "confirmed": 9965
+    },
+    {
+      "file": "2025_C06-27.jpg",
+      "city": "重庆",
+      "column": 1,
+      "confirmed": 1995
+    }
+  ]
+}

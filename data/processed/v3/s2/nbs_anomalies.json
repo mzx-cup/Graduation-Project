@@ -1,0 +1,211 @@
+[
+  {
+    "table": "6-28  分地区农村居民人均消费支出(2013年)",
+    "file": "data/raw_v3/s2/20e48c37002c0f1e6894.jpg",
+    "year": 2013,
+    "city": "北京",
+    "reason": "pre_unified_regional_structure_comparability_unconfirmed; old net/cash survey chapter not reused"
+  },
+  {
+    "table": "6-28  分地区农村居民人均消费支出(2013年)",
+    "file": "data/raw_v3/s2/20e48c37002c0f1e6894.jpg",
+    "year": 2013,
+    "city": "天津",
+    "reason": "pre_unified_regional_structure_comparability_unconfirmed; old net/cash survey chapter not reused"
+  },
+  {
+    "table": "6-28  分地区农村居民人均消费支出(2013年)",
+    "file": "data/raw_v3/s2/20e48c37002c0f1e6894.jpg",
+    "year": 2013,
+    "city": "上海",
+    "reason": "pre_unified_regional_structure_comparability_unconfirmed; old net/cash survey chapter not reused"
+  },
+  {
+    "table": "6-28  分地区农村居民人均消费支出(2013年)",
+    "file": "data/raw_v3/s2/20e48c37002c0f1e6894.jpg",
+    "year": 2013,
+    "city": "重庆",
+    "reason": "pre_unified_regional_structure_comparability_unconfirmed; old net/cash survey chapter not reused"
+  },
+  {
+    "table": "6-24 城镇居民分地区人均消费支出(2014年)",
+    "file": "data/raw_v3/s2/4d1b4d76019388f1f650.jpg",
+    "city": "重庆",
+    "year": 2014,
+    "reason": "known_total_not_unique",
+    "expected": 18279.5
+  },
+  {
+    "table": "6-27 分地区城镇居民人均消费支出构成(2021年)",
+    "file": "data/raw_v2/nbs/2022_C06-27.jpg",
+    "city": "上海",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "consumption",
+    "reason": "OCR_consensus_missing",
+    "passes": [
+      [
+        51294.6,
+        null,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        null,
+        null,
+        2153.4,
+        null,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        51294.6,
+        12877.6,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        51294.6,
+        12877.6,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        null,
+        null,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ],
+      [
+        51294.6,
+        null,
+        2153.4,
+        17369.5,
+        2328.2,
+        5721.2,
+        5090.0,
+        4063.1,
+        1691.6
+      ]
+    ]
+  },
+  {
+    "table": "6-33 分地区农村居民人均消费支出构成(2022年)",
+    "file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "上海",
+    "year": 2022,
+    "population": "农村",
+    "kind": "consumption",
+    "reason": "OCR_consensus_missing",
+    "passes": [
+      [
+        null,
+        null,
+        null,
+        6029.8,
+        1372.3,
+        3783.0,
+        1169.5,
+        2690.1,
+        486.2
+      ],
+      [
+        27430.3,
+        10604.0,
+        1295.5,
+        6029.8,
+        1372.3,
+        3783.0,
+        1169.5,
+        2690.1,
+        486.2
+      ],
+      [
+        27430.3,
+        10604.0,
+        1295.5,
+        6029.8,
+        1372.3,
+        3783.0,
+        1169.5,
+        2690.1,
+        486.2
+      ]
+    ]
+  },
+  {
+    "table": "6-33 分地区农村居民人均消费支出构成(2022年)",
+    "file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "重庆",
+    "year": 2022,
+    "population": "农村",
+    "kind": "consumption",
+    "reason": "OCR_consensus_missing",
+    "passes": [
+      [
+        null,
+        null,
+        5.628,
+        null,
+        1035.6,
+        1970.1,
+        1663.1,
+        1773.4,
+        276.3
+      ],
+      [
+        16727.1,
+        6106.1,
+        879.5,
+        3023.0,
+        1035.6,
+        1970.1,
+        1663.1,
+        1773.4,
+        276.3
+      ],
+      [
+        16727.1,
+        6106.1,
+        879.5,
+        3023.0,
+        1035.6,
+        1970.1,
+        1663.1,
+        1773.4,
+        276.3
+      ]
+    ]
+  },
+  {
+    "table": "6-27 分地区城镇居民人均消费支出构成(2024年)",
+    "file": "data/raw_v2/nbs/2025_C06-27.jpg",
+    "city": "重庆",
+    "year": 2024,
+    "reason": "known_total_not_unique",
+    "expected": 32360
+  }
+]

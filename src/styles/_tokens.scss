@@ -1,0 +1,46 @@
+:root {
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
+  color: #293953;
+  background: #f3f6fc;
+  font-synthesis: none;
+  font-weight: 400;
+  --bg: #f3f6fc;
+  --text: #293953;
+  --muted: #8a96ab;
+  --secondary: #6d7d95;
+  --blue: #4285fa;
+  --line: rgba(143, 164, 198, 0.14);
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-strong: rgba(255, 255, 255, 0.88);
+  --shadow:
+    0 5px 20px rgba(67, 96, 149, 0.035), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --hover: rgba(78, 135, 242, 0.065);
+  --track: #eaf0f9;
+  --input: rgba(255, 255, 255, 0.62);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #101a2d;
+  --text: #dce6f7;
+  --muted: #8190aa;
+  --secondary: #a0aec6;
+  --blue: #75a4ff;
+  --line: rgba(164, 187, 227, 0.12);
+  --glass: rgba(28, 41, 64, 0.72);
+  --glass-strong: rgba(29, 43, 68, 0.94);
+  --shadow:
+    0 8px 25px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(194, 217, 255, 0.08);
+  --hover: rgba(117, 164, 255, 0.09);
+  --track: #283b59;
+  --input: rgba(39, 54, 80, 0.75);
+  background: var(--bg);
+  color: var(--text);
+}

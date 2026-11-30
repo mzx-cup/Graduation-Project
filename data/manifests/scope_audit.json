@@ -1,0 +1,48 @@
+{
+  "configHash": "11e2e8d2f393d8adecdb7dcc11c493411c4cedda40c2b7527b76273a22b9fec8",
+  "engine": "3.5.8",
+  "publishedToDatabase": false,
+  "scopes": {
+    "formal": {
+      "startYear": 2020,
+      "endYear": 2025,
+      "candidateRows": 657,
+      "uniqueCleanedRows": 573,
+      "duplicateVersions": 84,
+      "evidenceReviewedEligibleMunicipalRows": 192,
+      "pendingOrNotInConfirmedMatrix": 381,
+      "municipalExpectedSlots": 672,
+      "municipalEvidenceCoverage": 0.2857142857142857,
+      "matrixStatus": "collection_matrix; final district acceptance denominator pending",
+      "targetReached": false,
+      "gapTo8000": 7808,
+      "byCity": {
+        "北京": 48,
+        "重庆": 48,
+        "天津": 48,
+        "上海": 48
+      }
+    },
+    "extended": {
+      "startYear": 2013,
+      "endYear": 2025,
+      "candidateRows": 769,
+      "uniqueCleanedRows": 685,
+      "duplicateVersions": 84,
+      "evidenceReviewedEligibleMunicipalRows": 304,
+      "pendingOrNotInConfirmedMatrix": 381,
+      "municipalExpectedSlots": 1456,
+      "municipalEvidenceCoverage": 0.2087912087912088,
+      "matrixStatus": "collection_matrix; final district acceptance denominator pending",
+      "targetReached": false,
+      "gapTo8000": 7696,
+      "byCity": {
+        "北京": 76,
+        "重庆": 76,
+        "天津": 76,
+        "上海": 76
+      },
+      "approvedForFormalAcceptance": false
+    }
+  }
+}

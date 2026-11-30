@@ -1,0 +1,34 @@
+{
+  "configHash": "11e2e8d2f393d8adecdb7dcc11c493411c4cedda40c2b7527b76273a22b9fec8",
+  "pilotRows": 535,
+  "pilotUniqueFacts": 511,
+  "potentiallyNewKeysVsArchiveAndV2": 228,
+  "unresolvedTrialDifferences": 155,
+  "matrixCells": 1456,
+  "matrixStates": {
+    "historical_evidence_reviewed": 112,
+    "not_yet_obtained": 644,
+    "pilot_pending_review": 200,
+    "existing_evidence_verified": 192,
+    "pending_cell_review": 308
+  },
+  "sources": {
+    "preexisting_local_evidence": 18,
+    "downloaded": 25,
+    "access_restricted": 5,
+    "failed": 2
+  },
+  "publishedAdded": 0,
+  "allPilotValuesPendingReview": true,
+  "pilotByCity": {
+    "北京": 304,
+    "重庆": 24,
+    "上海": 52,
+    "天津": 155
+  },
+  "pilotByPopulation": {
+    "城镇": 249,
+    "农村": 258,
+    "全体": 28
+  }
+}

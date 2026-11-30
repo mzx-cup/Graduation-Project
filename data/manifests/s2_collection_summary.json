@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-11-26T13:55:33.585947+08:00",
+  "scope": "S2 draft and evidence, not live MySQL publication",
+  "rawDownloadStates": {
+    "reused": 27,
+    "downloaded": 51,
+    "restricted": 1,
+    "failed": 2,
+    "browser_snapshot": 3
+  },
+  "municipal": {
+    "formal": {
+      "years": [
+        2020,
+        2025
+      ],
+      "expectedCells": 672,
+      "availableCells": 608,
+      "evidenceReviewedCells": 284,
+      "pendingCells": 324,
+      "missingCells": 64,
+      "totalsAvailable": 96,
+      "targetReached": false,
+      "gapTo8000": 7716
+    },
+    "extended": {
+      "years": [
+        2013,
+        2025
+      ],
+      "expectedCells": 1456,
+      "availableCells": 1296,
+      "evidenceReviewedCells": 404,
+      "pendingCells": 892,
+      "missingCells": 160,
+      "totalsAvailable": 208,
+      "targetReached": false,
+      "gapTo8000": 7596
+    }
+  },
+  "draftUniqueFacts": 1981,
+  "municipalAvailableFacts": 1296,
+  "districtDraftUniqueFacts": 622,
+  "districtByCity": {
+    "上海": 28,
+    "北京": 158,
+    "重庆": 436
+  },
+  "allResidentDraftFacts": 317,
+  "missing2025Structure": 64,
+  "missing2013Structure": 96,
+  "newFinalDatabasePublished": 0,
+  "nextActions": [
+    {
+      "priority": "P0",
+      "task": "Review remaining OCR cells and all source conflicts; native amounts and manual exceptions are separate from automated evidence"
+    },
+    {
+      "priority": "P0",
+      "task": "Obtain missing2025 urban/rural structure and unified2013 structure; do not infer from all residents or net/cash income"
+    },
+    {
+      "priority": "P0",
+      "task": "2023 CQ yearbook native TOC unavailable; Wulong2025/2023 images acquired, use targeted OCR with cache"
+    },
+    {
+      "priority": "P0",
+      "task": "Mentougou2023 PDF transfer failed; retry explicitly with bounded transfer or use other official archive; existing2024/2025 retained"
+    },
+    {
+      "priority": "P0",
+      "task": "Confirm district/whole-resident acceptance matrix and region aliases before final counting; official withheld rural cells retained as evidence"
+    },
+    {
+      "priority": "P1",
+      "task": "S4 transaction-safe database publication and S6 frontend historical scope integration; current V2 snapshot preserved"
+    }
+  ]
+}

@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="SiteName" content='天津市统计局' />
+<meta name="SiteDomain" content="https://stats.tj.gov.cn" />
+<meta name="SiteIDCode" content="1200000021" />
+<meta name="ColumnName" content="统计年鉴" />
+<meta name="ColumnDescription" content="统计年鉴" />
+<meta name="ColumnKeywords" content="统计数据,统计年鉴" />
+<meta name="ColumnType" content="统计数据" />
+<meta name="PubTime" content="2025-12-29 17:20:21" random="" />
+ <meta charset="UTF-8">
+ <meta name="viewport"
+    content="width=device-width, initial-scale=0.5,minimum-scale=0.5, maximum-scale=0.5, user-scalable=no, target-densitydpi=device-dpi">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+  <title>统计年鉴_天津市统计局</title>
+  <link rel="stylesheet" type="text/css" href="../../images/common.css" />
+  <link rel="stylesheet" type="text/css" href="../../images/mobile.css" />
+<script type="text/javascript" src="../../images/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" src="../../images/jquery-migrate-3.4.0.min.js"></script>
+
+  <script type="text/javascript" src="../../images/jquery.SuperSlide.2.1.3.js"></script>
+  <script type="text/javascript" src="../../images/conmon.js"></script>
+  <script type="text/javascript" src="../../images/mobile.js"></script>
+
+</head>
+
+<body>
+<style>
+#zzmsbtn{
+background: rgb(244, 186, 47);
+padding: 5px 10px;
+height: auto;
+border-radius: 9px;
+margin: 0 10px;
+font-size: 14px;
+color: #fff;
+}
+#zzmsbtn span{
+padding: 0 5px;
+}
+.wza-img{
+vertical-align: middle;
+}
+
+</style>
+<div class="header">
+  <div class="ht"> 
+    <div class="conmon-box">
+      <span class="fl" style="line-height:30px">
+        <script type="text/javascript" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYTB/202008/W020210106589130102641.js'></script>
+      </span>
+      <a id="simplifiedLink" href="javascript:translatePage(1);">简体</a>
+      <a id="translateLink" href="javascript:translatePage(2);">繁体</a>
+	  <a href="javascript:void(0);" id="toolbarSwitch" onclick="EsdToolbarInit.openClickFunc();"onkeydown="EsdToolbarInit.openKeydownFunc(event);">无障碍服务</a>
+	  <a href="javascript:void(0);" id="zzmsbtn"><img class="wza-img" src="https://stats.tj.gov.cn/images/zzmslogo.png" /><span>长者模式</span></a>
+    </div>
+  </div>
+  <div class="hc">
+    <div class="conmon-box con-box">
+      <div class="logo"><img src='https://stats.tj.gov.cn/sy_51953/images/P020251217353740542846.png' /></div>
+      <div class="search">
+        <input class="search-text" type="text" value="" placeholder="请输入关键词" id="search-input" />
+        <input class="search-btn" type="button" name="" id="" onclick="jumpToSearch()" />
+        <button class="mobile-search" onclick="jumpToSearch()">
+          <img src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYTB/202008/W020200826384421468477.png' style="width: 0.35rem;" alt="" />
+          搜索
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="hb">
+    <div class="conmon-box">
+      <ul class="menu">
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/'>
+              首页
+            </a>
+          </li>
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/zwgk_51965/'>
+              政务公开
+            </a>
+          </li>
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/zwfw_52013/'>
+              政务服务
+            </a>
+          </li>
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/zmhd_52021/'>
+              政民互动
+            </a>
+          </li>
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/tjsj_52032/'>
+              统计数据
+            </a>
+          </li>
+        
+          <li>
+            <a href='https://stats.tj.gov.cn/ztzl_52045/'>
+              专题专栏
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+
+<script>
+// 判断是否是手机端
+function ismobile() {
+    var mobileArry = ["iPhone", "iPad", "Android", "Windows Phone", "BB10; Touch", "BB10; Touch", "PlayBook", "Nokia"];
+    var ua = navigator.userAgent;
+    var res = [];
+    for (var i = 0; i < mobileArry.length; i++) {
+        if (mobileArry[i] && ua.indexOf(mobileArry[i]) > 0) {
+            res.push(mobileArry[i]);
+        }
+    }
+    return res.length > 0;
+}
+$(".search-text").keyup(function (event) {
+    if (event.keyCode === 13) {
+        jumpToSearch();
+    }
+});
+
+//搜索功能
+function jumpToSearch() {
+    var searchText = $('.search-text').val();
+    if ($.trim(searchText) !== '') {
+        if (ismobile()) {
+            var search_page_url = '/searchsite/tjstjj_new/search.html?siteId=49&searchWord=' + (encodeURIComponent(searchText)) + '&timeOrder=desc&orderBy=time';
+            window.open(search_page_url, '_blank');
+        } else {
+            var search_page_url = '/searchsite/tjstjj_new/search.html?siteId=49&searchWord=' + (encodeURIComponent(searchText));
+            window.open(search_page_url, '_blank');
+        }
+    } else {
+        alert('请输入搜索关键词');
+    }
+}
+
+
+
+</script>
+
+<script type="text/javascript" src="../../images/tw_cn.js"></script>
+<script>
+  // 获取顶层栏目
+  var currentChannel = '统计数据';
+  $('.conmon-box .menu').find('li').each(function (index) {
+    // 当前栏目是站点，默认选中首页
+    if (currentChannel === '' && index === 0) {
+      $(this).addClass('active').siblings().removeClass('active');
+      return false;
+    }
+
+    if ($(this).find('a').text().trim() === currentChannel) {
+      $(this).addClass('active').siblings().removeClass('active');
+    }
+  });
+</script>
+<!-- 内容 -->
+<div class="content">
+  <div class="conmon-box">
+    <!-- 当前位置 -->
+    <div class="internet-header">
+  <p>
+    <a href="../" title="统计数据">统计数据</a>&nbsp;&gt;&nbsp;统计年鉴
+  </p>
+</div>
+    <div class="common-list-content overflow">
+      <!-- 侧边导航 -->
+      <script type="text/javascript">
+  $(function () {
+    // 获取当前栏目
+    var currentChannel = '统计年鉴';
+
+    $(".common-list-nav-list").find('li').each(function () {
+      if ($(this).find('a').attr('title') === currentChannel) {
+        $(this).addClass('click').siblings().removeClass('click');
+      }
+
+      if ($(this).find('a').attr('title') === '首页图片轮播') {
+        // 隐藏首页轮播栏目
+        $(this).css('display', 'none');
+      }
+    });
+
+    $(".select-list").find('li').each(function () {
+      if ($(this).text() === '首页图片轮播') {
+        // 隐藏首页轮播栏目
+        $(this).css('display', 'none');
+      }
+    });
+  });
+</script>
+
+<style>
+  .common-list-content-nav .click a {
+    color: #fff
+  }
+</style>
+
+<!-- 侧边导航 -->
+<!-- 标题 -->
+<div class="common-list-content-nav fl">
+  <div class="common-list-content-title">
+    <span>
+      统计数据
+    </span>
+  </div>
+  <ul class="common-list-nav-list">
+    
+      
+          <!-- 当前栏目下有子栏目 -->
+          <li class="select">
+            
+                <a href='../sjcx/'
+                   title='数据查询'>
+                  <p>
+                    数据查询
+                  </p>
+                  <img class="select-img" src="../../images/01-05-select-next.png" alt="" />
+                  <!-- <img class="select-showimg" src="../../images/01-05.select-showimg.png" alt="" /> -->
+                </a>
+              
+            <ul class="select-nav">
+              
+                <li>
+                  
+                      <a href='../sjcx/tjtjyb/'
+                         title='天津统计月报'>
+                        <img src="../../images/01-05-select-nav.png" alt="" />
+                        天津统计月报
+                      </a>
+                    
+                </li>
+              
+                <li>
+                  
+                      
+                        <!-- 当前栏目下的第一篇文章是链接型文章 -->
+                        
+                        <!-- 当前栏目下的第一篇文章不是链接型文章 -->
+                        
+                          <a href='../sjcx/sjfbjh/'
+                             title='数据和信息发布计划'>
+                            <img src="../../images/01-05-select-nav.png" alt="" />
+                            数据和信息发布计划
+                          </a>
+                        
+                      
+                    
+                    <!-- 当前栏目下无文章 -->
+                    
+                    <!-- 当前栏目下有文章 -->
+                    
+                  
+                </li>
+              
+            </ul>
+          </li>
+        
+        
+        
+      
+        
+        
+      
+    
+      
+          <!-- 当前栏目下无子栏目 -->
+          <li>
+            
+                
+                  <!-- 当前栏目下的第一篇文章是链接型文章 -->
+                  
+                    
+                          <a href='../tjtb/'
+                             title='统计图表'
+                             target="_blank">
+                              
+                               
+                      <p>
+                        统计图表
+                      </p>
+                    </a>
+                  
+                  <!-- 当前栏目下的第一篇文章不是链接型文章 -->
+                  
+                
+              
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+          </li>
+        
+    
+      
+          <!-- 当前栏目下无子栏目 -->
+          <li>
+            
+                
+                  <!-- 当前栏目下的第一篇文章是链接型文章 -->
+                  
+                    
+                          <a href='./'
+                             title='统计年鉴'
+                             target="_blank">
+                              
+                               
+                      <p>
+                        统计年鉴
+                      </p>
+                    </a>
+                  
+                  <!-- 当前栏目下的第一篇文章不是链接型文章 -->
+                  
+                
+              
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+          </li>
+        
+    
+      
+          <!-- 当前栏目下无子栏目 -->
+          <li>
+            
+                
+                  <!-- 当前栏目下的第一篇文章是链接型文章 -->
+                  
+                  <!-- 当前栏目下的第一篇文章不是链接型文章 -->
+                  
+                    <a href='../tjgb/'
+                       title='统计公报'>
+                      <p>
+                        统计公报
+                      </p>
+                    </a>
+                  
+                
+              
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+              <!-- 当前栏目下无文章 -->
+              
+              <!-- 当前栏目下有文章 -->
+              
+            
+          </li>
+        
+    
+  </ul>
+</div>
+<!-- 手机端导航 -->
+<div class="common-list-mobile-nav">
+  <img src="../../images/01-05-mobile-nav.png" alt="" />
+  <span>统计年鉴</span>
+  <ul class="select-list">
+    
+      <li>
+     <a href='../sjcx/'>数据查询</a>
+      </li>
+    
+      <li>
+     <a href='../tjtb/'>统计图表</a>
+      </li>
+    
+      <li>
+     <a href='./'>统计年鉴</a>
+      </li>
+    
+      <li>
+     <a href='../tjgb/'>统计公报</a>
+      </li>
+    
+  </ul>
+</div>
+<script id="jsID" type="text/javascript">
+ //  二级菜单  点击展开 
+  $('.common-list-mobile-nav').click(function () {
+    $('.select-list').toggleClass('active');
+  })
+ </script>
+      <!-- 右侧列表内容 -->
+      <div class="common-list-right-content fl">
+        <!-- 列表标题 -->
+        <div class="common-list-right-title">
+          <span>统计年鉴</span>
+        </div>
+        <!-- 列表内容 -->
+        <ul class="common-list-right-list">
+          
+           
+           
+             
+            <li>
+              <i>·</i>
+              <a href='https://stats.tj.gov.cn/nianjian/2025nj/zk/indexch.htm'
+                 title='2025年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2025年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2025-12-29
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='https://stats.tj.gov.cn/nianjian/2024nj/zk/indexch.htm'
+                 title='2024年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2024年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2024-12-31
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='https://stats.tj.gov.cn/nianjian/2023nj/zk/indexch.htm'
+                 title='2023年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2023年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2023-11-23
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2022nj/zk/indexch.htm'
+                 title='2022年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2022年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2022-12-02
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2021nj/zk/indexch.htm'
+                 title='2021年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2021年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2021-12-17
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2020nj/zk/indexch.htm'
+                 title='2020年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2020年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2021-01-14
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2019nj/zk/indexch.htm'
+                 title='2019年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2019年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2020-05-09
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2018nj/zk/indexch.htm'
+                 title='2018年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2018年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2019-08-12
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2017nj/zk/indexch.htm'
+                 title='2017年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2017年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2018-09-30
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2016nj/zk/indexch.htm'
+                 title='2016年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2016年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2017-08-28
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2015nj/zk/indexch.htm'
+                 title='2015年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2015年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2016-02-22
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2014nj/zk/indexch.htm'
+                 title='2014年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2014年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2015-01-09
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2013nj/indexch.htm'
+                 title='2013年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2013年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2014-08-15
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2012nj/indexch.htm'
+                 title='2012年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2012年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2012-04-03
+              </p>
+            </li>
+          
+            <li>
+              <i>·</i>
+              <a href='/nianjian/2011nj/indexch.htm'
+                 title='2011年天津统计年鉴'
+                 target="_blank">
+                <p class="list-content">
+                  2011年天津统计年鉴
+                </p>
+              </a>
+              <p class="list-date">
+                2011-04-03
+              </p>
+            </li>
+          
+         
+         
+        </ul>
+        <!-- 分页 -->
+        <style>
+/* 页码 s*/
+.page-list {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin: 40px 0 35px 0;
+}
+.page-list a, .page-list .lik {
+    border: 1px solid #eee;
+    margin: 0 3px;
+    line-height: 30px;
+    max-width: 32px;
+    width: 32px;
+    color: #999;
+    border-radius: 3px;
+    display: inline-block;
+}
+.page-list .on {
+    background: #076fbe;
+    color: #fff;
+}
+.page-list input#num {
+    width: 50px;
+    height: 28px;
+    border: 1px solid #ddd;
+    text-align: center;
+    margin: 0 6px;
+    color: #999;
+    font-size: 12px;
+}
+.page-list input[type="submit"] {
+    width: 40px;
+    height: 28px;
+    margin-left: 8px;
+    background: #2374c2;
+    border: 0;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #fff;
+}
+.page-list span {
+    margin: 0 5px;
+}
+/* 页码 e*/
+</style>
+
+<div class="page-list">
+	<script>
+		var currentPage = 0;
+		var prevPage = currentPage - 1;
+		var nextPage = currentPage + 1;
+		var countPage = 2
+		var prev6Page = currentPage - 6;
+		var next6Page = currentPage + 6;
+		if (countPage > 1) {
+			if (currentPage != 0 && currentPage != 1) {
+				if (currentPage > 5) {
+					document.write("<a href=\"index" + "_" + prevPage + "." + "html\" ><</a>");
+				}
+
+			}
+			var num = 5;
+			for (var i = 0 + (currentPage - 1 - (currentPage - 1) % num); i <= (num + (currentPage - 1 - (currentPage - 1) % num)) &&
+				(i < countPage); i++) {
+				if (currentPage == i)
+					document.write("<span class='lik on'>" + (i + 1) + "</span>");
+				else if (i == 0)
+					document.write("<a href=\"index.html\">" + (i + 1) + "</a>");
+				else
+					document.write("<a href=\"index" + "_" + i + "." + "html\">" + (i + 1) + "</a>");
+			}
+
+			if (currentPage != (countPage - 1)) {
+				if (currentPage < (countPage - 6)) {
+					document.write("...<a href=\"index" + "_" + (countPage-1) + "." + "html\" >" + countPage + "</a><a href=\"index" + "_" + nextPage + "." +
+						"html\" >></a>");
+				} else {
+					document.write("<a href=\"index" + "_" + nextPage + "." + "html\" >></a>");
+				}
+			}
+
+			document.write("<span>共" + countPage + "页</span>");
+			document.write("<span>到第<input type='text' id='num' value=" + (currentPage + 1) +" />页" +
+				"<input type='submit' value='确定' onClick=toPage() /></span>");
+
+		}
+
+		function toPage() {
+			var _num = document.getElementById("num").value;
+			if (isNaN(_num)) {
+				alert("请输入数字");
+				return false;
+			}
+			var str = "index" + "_" + (_num - 1) + "." + "html";
+			var url = location.href.substring(0, location.href.lastIndexOf("/") + 1);
+			if (_num <= 1 || _num == null)
+				location.href = url + "index" + "." + "html";
+			else if (_num > countPage)
+				alert("超过最大页数" + countPage);
+			else
+				location.href = url + str;
+		}
+	</script>
+</div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- 底部 -->
+<style>
+  .footer .link{
+  margin: 0 auto;
+  }
+  .footer .link li{
+  width: 277px;
+  }
+  .footer .link li select{
+  text-align:center;
+  }
+    .footer .record .right-width {
+      width: auto;
+    }
+    .footer .link li span {
+      display: block;
+      width: 100%;
+      font-size: 12px;
+      line-height: 28px;
+      background: #0077d2;
+      border: 1px solid #7cc6ff;
+      color: #fff;
+      text-align-last: center;
+    }
+    .footer .link li span a{
+      color: #fff;
+      padding-left:10px\0;
+    }
+/* wdk */
+.header .cxjs-title img{
+    max-height: 60px;
+    width: auto;
+}
+
+  @media screen and (max-width:1200px){
+  .mobile-footer .right-width li{
+  line-height:normal;
+  }
+.header .cxjs-title img{
+    max-height: none;
+   width:38%;
+
+}
+  }
+  </style>
+  <div class="footer">
+    <div class="conmon-box">
+      <ul class="link">
+        
+          
+            <li class=''>
+              <select class="select_links">
+                <option class="option" value="">
+                  地方统计网站
+                </option>
+                
+                  <option class="option" value='http://tjj.beijing.gov.cn/'>
+                    北京
+                  </option>
+                
+                  <option class="option" value='http://stats.tj.gov.cn'>
+                    天津
+                  </option>
+                
+                  <option class="option" value='http://tjj.hebei.gov.cn/'>
+                    河北
+                  </option>
+                
+                  <option class="option" value='http://tjj.shanxi.gov.cn/'>
+                    山西
+                  </option>
+                
+                  <option class="option" value='http://tj.nmg.gov.cn/'>
+                    内蒙古
+                  </option>
+                
+                  <option class="option" value='http://tjj.ln.gov.cn/'>
+                    辽宁
+                  </option>
+                
+                  <option class="option" value='http://tjj.jl.gov.cn/'>
+                    吉林
+                  </option>
+                
+                  <option class="option" value='http://tjj.hlj.gov.cn/'>
+                    黑龙江
+                  </option>
+                
+                  <option class="option" value='http://tjj.sh.gov.cn/'>
+                    上海
+                  </option>
+                
+                  <option class="option" value='http://tj.jiangsu.gov.cn/index.html'>
+                    江苏
+                  </option>
+                
+                  <option class="option" value='http://tjj.zj.gov.cn/'>
+                    浙江
+                  </option>
+                
+                  <option class="option" value='http://tjj.ah.gov.cn/'>
+                    安徽
+                  </option>
+                
+                  <option class="option" value='http://tjj.fujian.gov.cn/'>
+                    福建
+                  </option>
+                
+                  <option class="option" value='http://tjj.jiangxi.gov.cn/'>
+                    江西
+                  </option>
+                
+                  <option class="option" value='http://tjj.shandong.gov.cn/'>
+                    山东
+                  </option>
+                
+                  <option class="option" value='http://www.henan.gov.cn/'>
+                    河南
+                  </option>
+                
+                  <option class="option" value='http://www.hubei.gov.cn/'>
+                    湖北
+                  </option>
+                
+                  <option class="option" value='http://tjj.hunan.gov.cn/'>
+                    湖南
+                  </option>
+                
+                  <option class="option" value='http://stats.gd.gov.cn/'>
+                    广东
+                  </option>
+                
+                  <option class="option" value='http://tjj.gxzf.gov.cn/'>
+                    广西
+                  </option>
+                
+                  <option class="option" value='http://stats.hainan.gov.cn'>
+                    海南
+                  </option>
+                
+                  <option class="option" value='http://tjj.cq.gov.cn/'>
+                    重庆
+                  </option>
+                
+                  <option class="option" value='http://tjj.sc.gov.cn/'>
+                    四川
+                  </option>
+                
+                  <option class="option" value='http://stjj.guizhou.gov.cn/'>
+                    贵州
+                  </option>
+                
+                  <option class="option" value='http://stats.yn.gov.cn/'>
+                    云南
+                  </option>
+                
+                  <option class="option" value='http://tjj.xizang.gov.cn/'>
+                    西藏
+                  </option>
+                
+                  <option class="option" value='http://tjj.shaanxi.gov.cn/'>
+                    陕西
+                  </option>
+                
+                  <option class="option" value='http://tjj.gansu.gov.cn/'>
+                    甘肃
+                  </option>
+                
+                  <option class="option" value='http://tjj.qinghai.gov.cn/'>
+                    青海
+                  </option>
+                
+                  <option class="option" value='http://tj.nx.gov.cn/'>
+                    宁夏
+                  </option>
+                
+                  <option class="option" value='http://tjj.xinjiang.gov.cn/'>
+                    新疆
+                  </option>
+                
+                  <option class="option" value='http://tjj.xjbt.gov.cn/'>
+                    兵团
+                  </option>
+                
+              </select>
+            </li>
+          
+          
+        
+          
+            <li class=''>
+              <select class="select_links">
+                <option class="option" value="">
+                  市政府部门网站
+                </option>
+                
+                  <option class="option" value='http://www.tj.gov.cn/'>
+                    天津市人民政府
+                  </option>
+                
+                  <option class="option" value='http://fzgg.tj.gov.cn/'>
+                    市发展和改革委
+                  </option>
+                
+                  <option class="option" value='http://gyxxh.tj.gov.cn/'>
+                    市工业和信息化局
+                  </option>
+                
+                  <option class="option" value='http://sasac.tj.gov.cn/'>
+                    市国资委
+                  </option>
+                
+                  <option class="option" value='http://kxjs.tj.gov.cn/'>
+                    市科学技术局
+                  </option>
+                
+                  <option class="option" value='http://zfcxjs.tj.gov.cn/'>
+                    市住房和城乡建设委员会
+                  </option>
+                
+                  <option class="option" value='http://ghhzrzy.tj.gov.cn/'>
+                    市规划和自然资源局
+                  </option>
+                
+                  <option class="option" value='http://csgl.tj.gov.cn/'>
+                    市城市管理委员会
+                  </option>
+                
+                  <option class="option" value='http://yjgl.tj.gov.cn/'>
+                    市应急管理局
+                  </option>
+                
+                  <option class="option" value='http://cz.tj.gov.cn/'>
+                    市财政局
+                  </option>
+                
+                  <option class="option" value='http://jy.tj.gov.cn/'>
+                    市教委
+                  </option>
+                
+                  <option class="option" value='http://shangwuju.tj.gov.cn/'>
+                    市商务局
+                  </option>
+                
+                  <option class="option" value='http://jtys.tj.gov.cn/'>
+                    市交通运输委
+                  </option>
+                
+                  <option class="option" value='http://nync.tj.gov.cn/'>
+                    市农业农村委员会
+                  </option>
+                
+              </select>
+            </li>
+          
+          
+        
+          
+          
+            <li class='' style="cursor:pointer" onclick='window.open("http://www.stats.gov.cn/","_blank")'>
+              <span class="select_links">
+                <a href="javascript:void(0);">
+                  国家统计局
+                </a>
+              </span>
+            </li>
+          
+        
+          
+          
+            <li class='last-li' style="cursor:pointer" onclick='window.open("http://www.nssc.stats.gov.cn/","_blank")'>
+              <span class="select_links">
+                <a href="javascript:void(0);">
+                  中国统计学会
+                </a>
+              </span>
+            </li>
+          
+        
+      </ul>
+      <div class="copyright">
+        <div class="overflow">
+          <a href='http://bszs.conac.cn/sitename?method=show&id=07A02459C4576ED4E053012819ACC728'
+             title='党政机关'
+             target="_blank">
+            <img class="fl" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876579891.png' alt="党政机关" />
+          </a>
+          <div class="copyright-left fl">
+            <span>主办：天津市统计局</span>
+            <span>承办：天津市统计局网信办</span><br>
+            <span>地址：天津市和平区南京路244号</span>
+            <span>网站标识码：1200000021 </span><br>
+            <a href='http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12010102000353'
+               title='津公网安备'
+               target="_blank">
+              <img style="margin-left: 10px;margin-top: 3px;" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876624014.png' alt="" />
+              <span>津公网安备 12010102000353号</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="record">
+        <ul class="right-width fl">
+          <li>
+            <a href='https://stats.tj.gov.cn/wzdblj_51952/gywm/202007/t20200705_2780740.html'
+               title='关于我们'
+               target="_blank">
+              关于我们
+            </a>
+          </li>
+          <li>
+            <a href='https://stats.tj.gov.cn/wzdblj_51952/lxfs/202007/t20200705_2780741.html'
+               title='联系方式'
+               target="_blank">
+              联系方式
+            </a>
+          </li>
+          <li>
+            <a href='https://stats.tj.gov.cn/wzdblj_51952/bqsm/202007/t20200705_2780742.html'
+               title='版权声明'
+               target="_blank">
+              版权声明
+            </a>
+          </li>
+          <li>
+            <a href='https://stats.tj.gov.cn/wzdblj_51952/wzbzxx/202007/t20200705_2780743.html'
+               title='网站帮助信息'
+               target="_blank">
+              网站帮助信息
+            </a>
+          </li>
+          <li>
+            <a href='https://stats.tj.gov.cn/wzdblj_51952/wzdt/'
+               title='网站地图'
+               target="_blank">
+              网站地图
+            </a>
+          </li>
+        </ul>
+        <div class="right-width fl">
+          <span class="fr">Copyright :2007 - 2020 天津市统计局 All rights reserved.</span><br>
+          <span class="fr"><a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">ICP备案编号：津ICP备05015221号-9 </a></span>
+        </div>
+        <a class="fiind-error-box"><script id="_jiucuo_" sitecode='1200000021' src='https://zfwzgl.www.gov.cn/exposure/jiucuo.js'></script></a>
+        <!--<a href='https://zfwzgl.www.gov.cn/boxpro/custom/pucha'
+           title='政府网站找错'
+           target="_blank">
+          <img class="fr" style="margin-left: 20px;" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876668753.png' alt="政府网站找错" />
+        </a>-->
+      </div>
+      <div class="clearfix"></div>
+    </div>
+  </div>
+  <!-- mobile-footer -->
+  <div class="mobile-footer">
+    <div class="conmon-box overflow">
+      <ul class="right-width fl">
+        <li>
+          <a href='https://stats.tj.gov.cn/wzdblj_51952/gywm/202007/t20200705_2780740.html'
+             title='关于我们'
+             target="_blank">
+            关于我们
+          </a>
+        </li>
+        <li>
+          <a href='https://stats.tj.gov.cn/wzdblj_51952/lxfs/202007/t20200705_2780741.html'
+             title='联系方式'
+             target="_blank">
+            联系方式
+          </a>
+        </li>
+        <li>
+          <a href='https://stats.tj.gov.cn/wzdblj_51952/bqsm/202007/t20200705_2780742.html'
+             title='版权声明'
+             target="_blank">
+            版权声明
+          </a>
+        </li>
+        <li>
+          <a href='https://stats.tj.gov.cn/wzdblj_51952/wzbzxx/202007/t20200705_2780743.html'
+             title='网站帮助信息'
+             target="_blank">
+            网站帮助信息
+          </a>
+        </li>
+        <li>
+          <a href='https://stats.tj.gov.cn/wzdblj_51952/wzdt/'
+             title='网站地图'
+             target="_blank">
+            网站地图
+          </a>
+        </li>
+      </ul>
+      <div>
+        <div class="text text-left">
+          <span>主办：天津市统计局</span>
+          <span>承办：天津市统计局网信办</span><br>
+          <span>地址：天津市和平区南京路244号</span>
+          <br>
+          <a href='http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=12010102000353'
+             title='津公网安备'
+             target="_blank">
+            <img src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876624014.png' alt="" />
+            <span>津公网安备 12010102000353号</span>
+          </a>
+        </div>
+        <div class="text text-right">
+          <br>
+          <span class="fl">网站标识码：1200000021 </span><br>
+          <span class="fl"><a href="https://beian.miit.gov.cn/#/Integrated/index" target="_blank">ICP备案编号：津ICP备05015221号-9</a></span>
+        </div>
+      </div>
+      <div class="mobile-footer-img overflow">
+        <a href='http://bszs.conac.cn/sitename?method=show&id=07A02459C4576ED4E053012819ACC728'
+           title='党政机关'
+           target="_blank">
+          <img class="fl" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876579891.png' alt="党政机关" />
+        </a>
+        <a class="fiind-error-mbox"></a>
+        <!--<a href='https://zfwzgl.www.gov.cn/boxpro/custom/pucha'
+           title='政府网站找错'
+           target="_blank">
+          <img class="fl" src='https://stats.tj.gov.cn/glllm_51970/QDFY/TYDB/202008/W020200826378876668753.png' alt="政府网站找错" />-->
+        </a>
+      </div>
+    </div>
+  </div>
+  <!--版本提示-->
+  <style>
+  #verifyBrowser {
+      position: fixed;
+      top: 0px;
+      width: 100%;
+      height: 45px;
+      line-height: 45px;
+      background: #ffe266;
+      border-bottom: 1px solid #f5e29d;
+      border-top: 1px solid #f5e29d;
+      text-align: center;
+      font-size: 14px;
+      color: #444;
+      display: none;
+      z-index: 999;
+  }
+  
+  #verifyBrowser .close {
+      display: block;
+      width: 20px;
+      height: 20px;
+      color: #c29417;
+      cursor: pointer;
+      position: absolute;
+      top: 0px;
+      right: 20px;
+  }
+  
+  .fiind-error-mbox span {
+      float: left;
+  }
+  
+  .fiind-error-mbox span {
+      margin-left: 0.2rem;
+      margin-top: 0.1rem;
+      width: 1.1rem;
+  }
+  
+  .fiind-error-box span {
+      float: right;
+  }
+  
+  .fiind-error-box img {
+      width: 88px;
+      vertical-align: 2px !important;
+      margin-left: 20px !important;
+  }
+  
+  </style>
+  <div id="verifyBrowser">
+    IE版本小于9，为了不影响您的浏览效果，请升级IE版本！
+    <a  class="close" onclick="close_verifyBrowser()">x</a>
+  </div>
+  
+  <style>
+  #zzmsMobileBtn{
+  display:none;
+  /*background-color: #4a82b0c7;*/
+      height: 1.7rem;
+     
+      position: fixed;
+      bottom: 100px;
+      right: 0;
+      z-index: 1000;
+      width: 215px;
+      color: #fff;
+      font-size: 20px;
+      text-align: center;
+      border-radius: 20px;
+  background-image:url(https://stats.tj.gov.cn/images/mobile_zzms.png);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  }
+  .ghbClose{
+  height: 25px;
+  width: 25px;
+  float: right;
+  margin: 19px 10px 0 0;
+      display: none;
+      cursor: pointer;
+  }
+  .ghbBtn{
+  height: 71px;
+  width: 153px;
+  float: right;
+  margin: 51px 10px 0 0;
+      display: none;
+      cursor: pointer;
+  }
+
+  @media screen and (max-width: 1200px){
+  #zzmsbtn{
+  display:none;
+  }
+  #zzmsMobileBtn{
+  display:block;
+  }
+  .ghbClose, .ghbBtn{
+    display: block;
+  }
+  }
+  
+  
+  </style>
+<style>
+#share-qrcode{
+box-sizing:content-box;
+}
+#share_container{
+color:#333;
+}
+</style>
+  <div id="zzmsMobileBtn"><div class="ghbClose"></div><div class="ghbBtn"></div></div>
+  
+  
+  
+  <!--网脉-->	 
+ <link rel="stylesheet" href="https://stats.tj.gov.cn/images/ZZMS_change.css">
+  <script src="https://jyhpt.tj.gov.cn/images/ta_Info.js" async="async" defer="defer"></script>
+  <script type="text/javascript" src="https://stats.tj.gov.cn/images/esdToolsInit.js" charset="UTF-8"></script>
+  <script type="text/javascript" src="https://stats.tj.gov.cn/images/RoleSetInit.js"></script>
+   <script type="text/javascript" src="https://stats.tj.gov.cn/images/ElderModelTool.js"></script>
+   <script type="text/javascript" src="https://stats.tj.gov.cn/images/jquery.qrcode.min.js"></script>
+
+  
+  <!--非党政机关链接跳转提示脚本-->	 
+<script type="text/javascript" src="https://jyhpt.tj.gov.cn/images/offSiteLinkRedirectionPrompt.js" charset="UTF-8" defer="defer"></script>
+  <script>
+    //判断浏览器版本，目前检测到IE9以下（不含IE9）
+    if(navigator.appName == "Microsoft Internet Explorer"&&parseInt(navigator.appVersion.split(";")[1].replace(/[ ]/g, "").replace("MSIE",""))<9){
+  
+      document.getElementById("verifyBrowser").style.display = "block"//显示
+  
+    }
+  
+    //关闭版本过低的提示
+    function close_verifyBrowser(){
+      document.getElementById("verifyBrowser").style.display = "none"//关闭
+    }
+  </script>
+  <script>
+  
+  // tpldClass内为站点内各详情页内容模块的父标签，根据站点实际情况添加
+  
+    var tpldClass=[".common1-content-main-content > .TRS_UEDITOR",".article_content .view.TRS_UEDITOR",".xw-txt .view.TRS_UEDITOR",".zw .view.TRS_UEDITOR",".yjzjdetail .view.TRS_UEDITOR",".right-content-inf .TRS_UEDITOR"];
+    $.each(tpldClass,function(n,value){
+      if($(value).length != 0){
+      window.esdArOption = {contentDom: value};
+      return true;
+      }
+    });
+  
+    $('.select_links').on('change', function () {
+      var value_this = $(this).find('option:selected').val();
+      if (value_this === '') {
+        return false;
+      }
+      window.open(value_this, '_blank')
+    })
+  
+  // 判断是否是手机端
+  function ismobile () {
+    var mobileArry = ["iPhone", "iPad", "Android", "Windows Phone", "BB10; Touch", "BB10; Touch", "PlayBook", "Nokia"];
+    var ua = navigator.userAgent;
+    var res = [];
+    for (var i = 0; i < mobileArry.length; i++) {
+      if (mobileArry[i] && ua.indexOf(mobileArry[i]) > 0) {
+        res.push(mobileArry[i]);
+      }
+    }
+    return res.length > 0;
+  }
+  // 把纠错标签从pc端的dom移到移动端
+  /*$(function(){
+      if (ismobile ()){
+         let str = $('.fiind-error-box').html()
+         $('.fiind-error-mbox').html(str)
+      } 
+  })
+  */
+  
+  //关闭移动端按钮
+  $('.ghbClose').click(function () {
+  $("#zzmsMobileBtn").hide();
+  })
+  // 把纠错标签从pc端的dom移到移动端
+  $(function(){
+  var TjElderModelFlag = getCookie('TjElderModelFlag');
+      if (ismobile ()|| TjElderModelFlag === "2"){
+         let str = $('.fiind-error-box').html()
+         $('.fiind-error-mbox').html(str)
+      }
+  
+  
+    
+  });
+  /*长者模式s*/
+  $(function(){
+    var zzmsword = getCookie('TjElderModelFlag');
+      //切换长者模式按钮
+   if (zzmsword !== "2") {
+   $('#zzmsbtn span').text("长者模式");
+  }else{
+   $('#zzmsbtn span').text("退出长者模式");
+  
+  }
+
+
+  //切换长者模式按钮
+      $('#zzmsbtn').click(function () {
+        var zzmsword1 = getCookie('TjElderModelFlag');
+        if (zzmsword1 !== "2") {//如果当前不是长者模式，打开工具条，进入长者模式 
+          addCookie('wzalsOn', 'true', 0);
+          $('body').addClass("useOldFixed");
+         if(typeof(EsdToolbarInit.openClickFunc)=='function'){
+       EsdToolbarInit.openClickFunc();
+}
+          // 开着工具条打开长者模式
+          if(typeof(EsdToolbar)=="object"&&EsdToolbar.isOpen){
+            jq_t("#toolbar_Div").css("overflow","hidden");
+            jq_t("body").css("padding-top", "98px");
+            if(EsdToolbar.defalt.browser.mozilla){
+              jq_t("body")[0].style.setProperty("transform","unset","important");
+              jq_t("body")[0].style.setProperty("transform-origin","unset","important");
+              jq_t("#toolbar_Div").css({"-moz-transform":"scale(1.5)","-moz-transform-origin":"center -64px 0px"});
+              jq_t("#toolbarHtml").css({"-moz-transform":"scale(1)","-moz-transform-origin":"top"});
+            }
+            
+            jq_t("#toolbarHtml").show("fast",function(){
+              if(!EsdToolbar.defalt.browser.msie){
+                jq_t("#toolbarHtml").css("zoom","0.67");
+                jq_t("body").css({"max-width":"100%","min-width":"100%","padding-top":"65px"});
+              }else{
+                jq_t("#toolbarHtml").css("left","0");
+                jq_t("body").css({"max-width":"100%","padding-top":"65px"});
+              }
+              if(EsdToolbar.pageZoom.zoom>=1.3){
+                jq_t("body").css({"max-width": "170%", "min-width": "170%"});
+              }
+              jq_t("#toolbarPage2").hide();
+              jq_t("#toolbar").show();
+              //jq_t("body").css({"max-width":"100%","min-width":"100%","padding-top":"65px"});
+              jq_t("#toolbar_Div").css({"width":"750px","margin":"0 auto"});
+              setTimeout(function(){jq_t("#toolbar").show();},500);
+            });
+          }
+	
+          $('#zzmsbtn span').text("退出长者模式");
+          
+          let str = $('.fiind-error-box').html()
+         $('.fiind-error-mbox').html(str)
+          if (IEVersion()) {
+              $("body").css({
+                  transform: "scale(1.5)",
+                  "-moz-transform": "scale(1.5)",
+                  "-ms-filter": "scale(1.5)",
+                  "transform-origin": "center top",
+                  "-ms-transform-origin": "center top",
+              });
+              $("body").css("zoom", "1");
+              }
+        } else {//如果当前是长者模式，关闭工具条，退出长者模式
+          addCookie('wzalsOn', 'false', 0);
+          $('body').removeClass("useOldFixed");
+          $('#zzmsbtn span').text("长者模式");
+          try {
+            EsdToolbar.close();
+          } catch (error) {
+            // console.log("捕获异常");
+          }
+        }
+        ElderModeTool.changeElderMode();
+      });
+
+
+      //关闭工具条按钮
+      $('#toolbar_exit').bind("click",function(){
+          //关闭工具条，判断当前是否处于长者模式，如果是则退出长者模式
+          var zzmsword = getCookie("TjElderModelFlag");
+          if (zzmsword === "2") {
+              addCookie("TjElderModelFlag", "1", 0);
+          }
+  if(getCookie('TjElderMobileFlag') === "2"){
+          addCookie('TjElderMobileFlag',"1",0);
+             addCookie('wzalsOn', 'false', 0);
+            try{
+              EsdToolbar.close();
+             }catch(error){
+                  // console.log("捕获异常");
+             }
+  
+  
+      } 
+      });
+  // 进入移动关怀版 - *记得注释掉ElderModelTool.js文件中的代码
+  var MzjGhbFlag = getCookie('TjElderMobileFlag');
+  if(ismobile()&&zzmsword != 2){
+  if(MzjGhbFlag === "2"){
+      var cssFileUrl = "https://stats.tj.gov.cn/images/SetMobileElder.css";//此处更改站点域名
+      if (cssFileUrl) {
+          $("<link>").attr({
+              rel: "stylesheet",
+              type: "text/css",
+              href: cssFileUrl,
+          }).appendTo("head");
+      }
+  $("#zzmsMobileBtn").css("display","none");
+ $(".TRS_UEDITOR p").css("line-height","40px");
+$(".TRS_UEDITOR table span").css("line-height","40px");
+  }else{
+  removejscssfile("SetMobileElder", "css");
+ $(".TRS_UEDITOR p").css("line-height","auto");
+$(".TRS_UEDITOR table span").css("line-height","auto");
+  $("#zzmsMobileBtn").css("display","block");
+  }
+  }
+  //移动端关怀版切换
+  $("#zzmsMobileBtn .ghbBtn").bind("click",function(){
+      if(getCookie('TjElderMobileFlag') === "2"){
+          addCookie('TjElderMobileFlag',"1",0);
+             addCookie('wzalsOn', 'false', 0);
+            try{
+              EsdToolbar.close();
+             }catch(error){
+                  // console.log("捕获异常");
+             }
+     $("#zzmsMobileBtn").css("display","block");
+      } else{
+          addCookie('TjElderMobileFlag',"2",0);
+           addCookie('wzalsOn', 'true', 0);
+         if(typeof(EsdToolbarInit.openClickFunc)=='function'){
+           EsdToolbarInit.openClickFunc();
+  }
+  $("#zzmsMobileBtn").css("display","none");
+      }
+      location.reload();
+  })
+  });
+  
+    // 分享
+  var weixinHtml = '<div id="share-qrcode"><h3 id="share_container">微信分享“扫一扫”</h3><dd id="share_div"></dd></div>';
+    if($('.gwds_weixin').length != 0){
+      $('.gwds_weixin').append(weixinHtml);
+      jQuery('#share_div').qrcode(window.location.href);
+      }
+      $(".gwds_weixin").click(function(event){
+        event.preventDefault()
+        return false
+    })
+  </script>
+ <script type="text/javascript" src="https://jyhpt.tj.gov.cn/images/articleReader.js"></script>
+</body>
+
+</html>

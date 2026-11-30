@@ -1,0 +1,197 @@
+{
+  "anomalies": [
+    {
+      "file": "data/raw_v3/s2/cf3236dbe406f4c34799.pdf",
+      "reason": "native_TOC_targets_not_found; OCR_required_or_different_template"
+    }
+  ],
+  "notes": [
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 620,
+      "region": "渝中区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 620,
+      "region": "大渡口区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 620,
+      "region": "江北区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 620,
+      "region": "沙坪坝区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 620,
+      "region": "南岸区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 621,
+      "region": "渝中区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 621,
+      "region": "大渡口区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 621,
+      "region": "江北区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 621,
+      "region": "沙坪坝区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf",
+      "page": 621,
+      "region": "南岸区",
+      "year": 2024,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 624,
+      "region": "渝中区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 624,
+      "region": "大渡口区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 624,
+      "region": "江北区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 624,
+      "region": "沙坪坝区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 624,
+      "region": "南岸区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 625,
+      "region": "渝中区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 625,
+      "region": "大渡口区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 625,
+      "region": "江北区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 625,
+      "region": "沙坪坝区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    },
+    {
+      "file": "data/raw_v3/s2/824c95899a1fd75a0cad.pdf",
+      "page": 625,
+      "region": "南岸区",
+      "year": 2023,
+      "population": "农村",
+      "status": "officially_withheld_insufficient_survey_households",
+      "reason": "source footnote: rural sampled households fewer than50; blank not zero; final denominator approval pending"
+    }
+  ],
+  "aliases": {
+    "石柱县": "石柱土家族自治县",
+    "秀山县": "秀山土家族苗族自治县",
+    "酉阳县": "酉阳土家族苗族自治县",
+    "彭水县": "彭水苗族土家族自治县",
+    "綦江区(不含万盛)": "綦江区（不含万盛）"
+  }
+}

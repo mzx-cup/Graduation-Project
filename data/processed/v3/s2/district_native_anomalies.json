@@ -1,0 +1,144 @@
+{
+  "anomalies": [
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2013,
+      "population": "城镇",
+      "value": "35141",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2013,
+      "population": "城镇",
+      "value": "22313",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2013,
+      "population": "农村",
+      "value": "17408",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2013,
+      "population": "农村",
+      "value": "11456",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2014,
+      "population": "城镇",
+      "value": "38023",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2014,
+      "population": "城镇",
+      "value": "24053",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2014,
+      "population": "农村",
+      "value": "18861",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "year": 2014,
+      "population": "农村",
+      "value": "12326",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2013,
+      "population": "城镇",
+      "value": "35141",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2013,
+      "population": "城镇",
+      "value": "22313",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2013,
+      "population": "农村",
+      "value": "17408",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2013,
+      "population": "农村",
+      "value": "11456",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2014,
+      "population": "城镇",
+      "value": "38023",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2014,
+      "population": "城镇",
+      "value": "24053",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2014,
+      "population": "农村",
+      "value": "18861",
+      "reason": "pre2015_local_old_definition_excluded"
+    },
+    {
+      "source": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "year": 2014,
+      "population": "农村",
+      "value": "12326",
+      "reason": "pre2015_local_old_definition_excluded"
+    }
+  ],
+  "comparabilityNotes": [
+    {
+      "file": "data/raw_v3/s2/27e71711edb706e71171.pdf",
+      "page": 36,
+      "notes": "local comparable series starts2015; printed footnote says rural publication stopped2018 but table contains2023/24 rural cells; do not infer structural N/A or fill2018-22 blanks; district eligibility pending"
+    },
+    {
+      "file": "data/raw_v3/s2/761ba40187862b49b09a.pdf",
+      "page": 32,
+      "notes": "local comparable series starts2015; printed footnote says rural publication stopped2018 but table contains2023/24 rural cells; do not infer structural N/A or fill2018-22 blanks; district eligibility pending"
+    }
+  ]
+}

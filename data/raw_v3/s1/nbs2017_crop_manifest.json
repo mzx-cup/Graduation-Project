@@ -1,0 +1,98 @@
+[
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0624_重庆.png",
+    "source": "nbs2018_CH0624.jpg",
+    "city": "重庆",
+    "y": 0.26744186049007196
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0624_北京.png",
+    "source": "nbs2018_CH0624.jpg",
+    "city": "北京",
+    "y": 0.8401162790937324
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0624_上海.png",
+    "source": "nbs2018_CH0624.jpg",
+    "city": "上海",
+    "y": 0.6119186046923281
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0624_天津.png",
+    "source": "nbs2018_CH0624.jpg",
+    "city": "天津",
+    "y": 0.8174976677753965
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0626_重庆.png",
+    "source": "nbs2018_CH0626.jpg",
+    "city": "重庆",
+    "y": 0.2500000001451615
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0626_北京.png",
+    "source": "nbs2018_CH0626.jpg",
+    "city": "北京",
+    "y": 0.8355263158201015
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0626_上海.png",
+    "source": "nbs2018_CH0626.jpg",
+    "city": "上海",
+    "y": 0.6023391813056191
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0626_天津.png",
+    "source": "nbs2018_CH0626.jpg",
+    "city": "天津",
+    "y": 0.8114035088044185
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0630_重庆.png",
+    "source": "nbs2018_CH0630.jpg",
+    "city": "重庆",
+    "y": 0.26453488374620837
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0630_北京.png",
+    "source": "nbs2018_CH0630.jpg",
+    "city": "北京",
+    "y": 0.8306686046744356
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0630_上海.png",
+    "source": "nbs2018_CH0630.jpg",
+    "city": "上海",
+    "y": 0.6053779071469574
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0630_天津.png",
+    "source": "nbs2018_CH0630.jpg",
+    "city": "天津",
+    "y": 0.8088662792402124
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0632_重庆.png",
+    "source": "nbs2018_CH0632.jpg",
+    "city": "重庆",
+    "y": 0.25000000004992184
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0632_北京.png",
+    "source": "nbs2018_CH0632.jpg",
+    "city": "北京",
+    "y": 0.8355263158195734
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0632_上海.png",
+    "source": "nbs2018_CH0632.jpg",
+    "city": "上海",
+    "y": 0.6023391814788694
+  },
+  {
+    "file": "data/raw_v3/s1/nbs2017_crops/nbs2018_CH0632_天津.png",
+    "source": "nbs2018_CH0632.jpg",
+    "city": "天津",
+    "y": 0.81213450277969
+  }
+]

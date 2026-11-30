@@ -1,0 +1,36 @@
+{
+  "runId": "698891f2-e733-47c2-bb76-c78a924de4b3",
+  "engine": "Apache Spark 3.5.8",
+  "executionMode": "local[2]（单机）",
+  "rawRows": 769,
+  "validBeforeDedup": 657,
+  "cleanedRows": 573,
+  "coreFactRows": 573,
+  "auxiliaryFactRows": 0,
+  "historicalExcluded": 112,
+  "rejectedRows": 0,
+  "duplicateVersions": 84,
+  "sourceConflictKeys": 0,
+  "targetRows": 8000,
+  "targetReached": false,
+  "countDefinition": "四市2020—2025年不同区县（含市级汇总）、期间、城乡、收支指标及统计量的真实事实记录；不是独立住户样本",
+  "teacherSampleDefinitionConfirmed": true,
+  "coreCoverage": {
+    "actual": 96,
+    "expected": 96,
+    "percent": 100.0
+  },
+  "consumptionStructureCoverage": {
+    "actual": 264,
+    "expected": 384,
+    "percent": 68.75
+  },
+  "imputedRows": 0,
+  "independentCityYearCount": 24,
+  "populationYearCount": 48,
+  "warnings": [
+    "价格等辅助数据不计入收支核心事实达标数",
+    "未对缺失值虚构填补；真实疫情异常不自动剔除",
+    "核心事实记录尚未达到8000条，当前573条"
+  ]
+}

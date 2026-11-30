@@ -1,0 +1,201 @@
+{
+  "configHash": "11e2e8d2f393d8adecdb7dcc11c493411c4cedda40c2b7527b76273a22b9fec8",
+  "engine": "3.5.8",
+  "publishedToDatabase": false,
+  "inputSourceVersions": 3261,
+  "acceptedSourceVersions": 3261,
+  "rejectedVersions": 0,
+  "uniqueDraftFacts": 1981,
+  "duplicateVersions": 1280,
+  "municipalPanelRows": 52,
+  "sourceAmountDifferences": 256,
+  "scopes": {
+    "formal": {
+      "years": [
+        2020,
+        2025
+      ],
+      "expectedCells": 672,
+      "availableCells": 608,
+      "evidenceReviewedCells": 284,
+      "pendingCells": 324,
+      "missingCells": 64,
+      "totalsAvailable": 96,
+      "targetReached": false,
+      "gapTo8000": 7716
+    },
+    "extended": {
+      "years": [
+        2013,
+        2025
+      ],
+      "expectedCells": 1456,
+      "availableCells": 1296,
+      "evidenceReviewedCells": 404,
+      "pendingCells": 892,
+      "missingCells": 160,
+      "totalsAvailable": 208,
+      "targetReached": false,
+      "gapTo8000": 7596
+    }
+  },
+  "byYear": [
+    {
+      "year": 2013,
+      "available": 16,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2014,
+      "available": 112,
+      "reviewed": 24,
+      "expected": 112
+    },
+    {
+      "year": 2015,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2016,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2017,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2018,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2019,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2020,
+      "available": 112,
+      "reviewed": 16,
+      "expected": 112
+    },
+    {
+      "year": 2021,
+      "available": 112,
+      "reviewed": 24,
+      "expected": 112
+    },
+    {
+      "year": 2022,
+      "available": 112,
+      "reviewed": 36,
+      "expected": 112
+    },
+    {
+      "year": 2023,
+      "available": 112,
+      "reviewed": 48,
+      "expected": 112
+    },
+    {
+      "year": 2024,
+      "available": 112,
+      "reviewed": 112,
+      "expected": 112
+    },
+    {
+      "year": 2025,
+      "available": 48,
+      "reviewed": 48,
+      "expected": 112
+    }
+  ],
+  "sourceHashes": {
+    "data/sources/2018_CH0623.jpg": "f13d95041ce98f551a508a725b13c8b018f4c20d828741f9f8b5578342e68d47",
+    "data/sources/2018_CH0629.jpg": "57d72e63ebb463caff90eb7227afb04fc6032b93b6054027c287a2cd14e8bf18",
+    "data/sources/2018_CH0625.jpg": "8128fd2f55ffd3b72375c05c139372680e4f330d06bef073151f39a2d9fb2d69",
+    "data/sources/2018_CH0631.jpg": "6db083f6757ca79dcfbc27913723286d1626b87f84a23a97abadccb34568f2c1",
+    "data/sources/2025_C06-24.jpg": "e58872eb12a31022cb8cd64c22dc7adac482f4d189f38493543b948935f79b75",
+    "data/sources/2025_C06-30.jpg": "dcaca9e5783cb65b2e9df5e63d15c43041985c864d817a81a95cd1d4edd71ee3",
+    "data/sources/2025_C06-26.jpg": "0e0035c674d136cb25449334cf1c120e364e3d8f48f37aeb60d5b07e1c827e84",
+    "data/sources/2025_C06-32.jpg": "530e77b58fc4e62781c7d85c833671a6ede77b6428e90202cc8238023c663b58",
+    "data/sources/bulletin_33.html": "e09702b31c993af93b2000c60f23ae8947f7de7da002fa5c14a0e3f1d0672211",
+    "data/sources/bulletin_29.html": "4eaf3cd2253df8336170e344762c5b37480899738790ae59c92e19022d649a72",
+    "data/sources/bulletin_32.html": "53208d64119891cc374e6b70ede45f537667bc4152d71da1111609d75641348a",
+    "data/sources/bulletin_31_http.html": "15572e15896d7791125a5a69a8ef3c9cb5feb57f908c6ee3cc75a4da854f7a4e",
+    "data/sources/2025_C06-25.jpg": "c25dcfe39ab6cb6b718f5c5b5c336f4346f03be29acde734cbb4fcd05751fd6e",
+    "data/sources/2025_C06-27.jpg": "c82adb26228ecf2694ca062b2ec682750577f8d1b15dec99bfe769609d672824",
+    "data/sources/2025_C06-31.jpg": "b700886b82192027f1d384e4f523cbb9c0963b21eca09be89f2adbfb23495cf3",
+    "data/sources/2025_C06-33.jpg": "3560c544930561ef4221a223092e286b02d3881ce3edac102b4145b79022b3ba",
+    "data/raw_v2/wulong_2024.pdf": "efbb18d8fd739458bb83b69a36fa2d9449d597eca4d135b89fd3e6feffc9cd20",
+    "data/raw_v2/nbs/2021_C06-25.jpg": "9ef755b04a30f0eb27da2976218bff4276cd20b3e651ce18a1e07254acea91fb",
+    "data/raw_v2/nbs/2021_C06-27.jpg": "030ff28f224e62389978bf4805565cb9b6550e61d41f95bfd79c813ce1e4dc18",
+    "data/raw_v2/nbs/2021_C06-31.jpg": "bc4120f0a5b5458b1b909e25fe9728964fd902d41f5ccdd02912254f2fa51cde",
+    "data/raw_v2/nbs/2021_C06-33.jpg": "656982cbbd0b5025fb43ee4f62e6072a453c8bf0a8cfcf76d77d35314dfe5548",
+    "data/raw_v2/nbs/2022_C06-25.jpg": "8497183660677f8a9443ad191279a38a431294e5db7587a59c334cde68c36166",
+    "data/raw_v2/nbs/2022_C06-27.jpg": "8d4a2e69cc7641bba5fdf057471b62c4e02649d802fc519d7982ffd0dd09030b",
+    "data/raw_v2/nbs/2022_C06-31.jpg": "4de5de1a8aaded06f1c2e233b2535569efeae911377926cd86c577223a36be5f",
+    "data/raw_v2/nbs/2022_C06-33.jpg": "75f239bccc23388a8621c431960b1b64e953a6d0f2f8b46bdd35947b47c5aed6",
+    "data/raw_v2/nbs/2023_C06-25.jpg": "56302fe27093d88eb66ce55a04da067602c4b77e15f966a91f311b16b11a7500",
+    "data/raw_v2/nbs/2023_C06-27.jpg": "96bc47e64b729be974e7be2fb49f2048a1b4c43054127a37b6f1845b8b64f501",
+    "data/raw_v2/nbs/2023_C06-31.jpg": "7b4e0c47d9418c002820f421e62a94b1e26065551c27699dfcdc391ca07a05ee",
+    "data/raw_v2/nbs/2023_C06-33.jpg": "bae8b95b505a9fc39391031957777bf1e7bde016b7cbc7c9b07048b1a8e67281",
+    "data/raw_v2/nbs/2024_C06-25.jpg": "17499a75bcde0ac537d0477a7747d8c293c61177c639f47930a765d057c78c50",
+    "data/raw_v2/nbs/2024_C06-27.jpg": "1872934fd1a19ff2bcdcba9c153152a2f7b79feaaa47a531f0086f7db0a4b385",
+    "data/raw_v2/nbs/2024_C06-31.jpg": "82b9a173b4a5a79fe2463008512895868e7a61d65b927335495b675adb9106da",
+    "data/raw_v2/nbs/2024_C06-33.jpg": "39357542cb14caa654aa807993afa5cbef99c49d68b5c6b353d051090627b54a",
+    "data/raw_v2/nbs/2025_C06-25.jpg": "c25dcfe39ab6cb6b718f5c5b5c336f4346f03be29acde734cbb4fcd05751fd6e",
+    "data/raw_v2/nbs/2025_C06-27.jpg": "c82adb26228ecf2694ca062b2ec682750577f8d1b15dec99bfe769609d672824",
+    "data/raw_v2/nbs/2025_C06-31.jpg": "b700886b82192027f1d384e4f523cbb9c0963b21eca09be89f2adbfb23495cf3",
+    "data/raw_v2/nbs/2025_C06-33.jpg": "3560c544930561ef4221a223092e286b02d3881ce3edac102b4145b79022b3ba",
+    "data/raw_v3/s1/beijing2025_C0507.jpg": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "data/raw_v3/s1/beijing2025_C0510.jpg": "640447f36c4ee67ce9b3d0aef8e08c0a4ce776c7509ea5d852e2a66967100daa",
+    "data/raw_v3/s1/nbs2018_CH0624.jpg": "6d33c103281e6069b7cea1ceb890a5189765e4f38d812e955d654fb7582e3376",
+    "data/raw_v3/s1/nbs2018_CH0626.jpg": "2d800c111a5a5645c8bea329b21f388a717f00b204a708d3d631889935055ecd",
+    "data/raw_v3/s1/nbs2018_CH0630.jpg": "ebfa546db5db8548620b97d0139927af14c51dde668f7b8fd8055d3b9a184183",
+    "data/raw_v3/s1/nbs2018_CH0632.jpg": "f9781f3616d238c758fe880b8c91371c83750735d443731945e99ce0d858e8fc",
+    "data/raw_v3/s1/songjiang2024.pdf": "631509cc721c5b53c6d3e2da0d17377b9bde9d07c66c7732d05fdea87602123f",
+    "data/raw_v3/s1/tianjin2025_consumption_rural.jpg": "b779f99efda98c87e0118f858ee5fe180f0c93c11fc81c0067b3c653771ea380",
+    "data/raw_v3/s1/tianjin2025_consumption_urban.jpg": "e2a735f89f2a69e12815eda40091c0db1d31c3002b3ead915ac1e06394880938",
+    "data/raw_v3/s1/tianjin2025_income_rural.jpg": "e42a5d41b40d087d9f26cfae4eb59e4335b3b2728eab59de4b1e90523557ac49",
+    "data/raw_v3/s1/tianjin2025_income_urban.jpg": "d0dcb14c350d852682aa052121b943f36e554827423a2c2c7286dbad716c37f6",
+    "data/raw_v3/s2/bcd8dd611cc16d30bcc4.jpg": "2f3b389744413b462ddb0ca79788df1198ca6c1eb78b6ed8d3d4cf58fd5313bf",
+    "data/raw_v3/s2/4d1b4d76019388f1f650.jpg": "85b5cd222c737a1520f5ef09ec84300f34f9cf449930ea183465dd37745064a0",
+    "data/raw_v3/s2/cf85aff4b9ceab665659.jpg": "a049dcb210d8b5fe13d49679eaeea148d798ee332ac65a2f5fcaabef6cb3c4db",
+    "data/raw_v3/s2/c847205c0f9062db6296.jpg": "c62612395c104a82f637a90426643d978aac77ab8e48a811f8c45d3b64e5d958",
+    "data/raw_v3/s2/a593f2d0294ee19043a3.jpg": "a70d2d6283b5f9475af8200a666d02382dbe2136a495c2cd3a5d5e00ee9ce400",
+    "data/raw_v3/s2/062281455a1878dd1041.jpg": "8134e5ee49ea61d052bee12c9164eecbebba162f0d42320a8e57c0ea8220b155",
+    "data/raw_v3/s2/a4ce5c03a423eedb433d.jpg": "4b684896709ad4233cbbee8956ee2eef20ee218281598dd14ddc2ff6d63ce9ab",
+    "data/raw_v3/s2/2e7f6518e6d7010c3907.jpg": "0c87ba4b28de336274bd9bf01b2e8081548abefdbf85817a2b1f6e8579583885",
+    "data/raw_v3/s2/018cc1483e67d2b8f911.jpg": "46a3e63f8f7d1768e52aaf2576eb17c9385fad353b9f6ac9bb7b8ba26b795ec5",
+    "data/raw_v3/s2/5f98a7413d2b16e41735.jpg": "d8d1a2c494052f25ebc616dbb8f676acc9c4b1bf13c381e940835806f02a13cd",
+    "data/raw_v3/s2/ebeb6a73097104db0c1a.jpg": "a6f339ad274b89897a636abf8c05ebd2d5d2e35f3f9104de6db73713884cb916",
+    "data/raw_v3/s2/426e52de4e8410ff4bbd.jpg": "7406a3618446785aa2948942c66fab412e1605fe13d7800e27d2d694cf1d1248",
+    "data/raw_v3/s2/d457cd41fb002ebf49f5.jpg": "94ca638f608af632d205838b250cccba7edb054e4c07726fdc8b78c109ecd3a7",
+    "data/raw_v3/s2/c70c15b51eaf69b5705e.jpg": "1e21a3a7ba284800bef36e06cea268d3e1cf3253677a4679407cc5fd301af301",
+    "data/raw_v3/s2/b868edc78c005f814cc1.jpg": "a850c4e10725e826b9106282bca6943e7129c8dacfd0fcdef0c4ff6811d536d4",
+    "data/raw_v3/s2/845ffb5aac8485aba434.jpg": "5a8bee5d590630177a5c7171320c35bc83ec91e69d7a59cb7ca8cf97338df5e1",
+    "data/raw_v3/s2/a44ecce18aabd8fdef1b.jpg": "aa9dc486f10573dbc3085af8bcd53412bf50fc3fd35061bacf73623dfd68193a",
+    "data/raw_v3/s2/30c7136bbfc1f73e1e2a.jpg": "8a115211af94399275792464e399f24c2d6d3f72766d0f0b6eb92bae7463b0c4",
+    "data/raw_v3/s2/6acbce3fea6fb2d74052.jpg": "b13d4ae502fcca224338673101667cd8b2548e102efe7a0b26b6beb715ef8626",
+    "data/raw_v3/s2/af4fef75f08b99d6237f.jpg": "9d5a738b90d41e2d38a86ae06d821a42cf71c52d777b0b22568ca84d29b5a91c",
+    "data/raw_v3/s2/27e71711edb706e71171.pdf": "3fe474384cb67f4349543d3c3a7fc507dd3e50f9779b8b163ce878ec75497e74",
+    "data/raw_v3/s2/761ba40187862b49b09a.pdf": "861eb43a49a54540e38a5fd316eea402eb4c130c85b1b2a4ab1798d498fc9566",
+    "data/raw_v3/s2/0e3cb7f088f879f0aa34.pdf": "6c7219649073ed7106f654f8b26afc6205ad94c6dcd06276a3075b5f8ebda2bd",
+    "data/raw_v3/s2/824c95899a1fd75a0cad.pdf": "593999555cd73b1660f3041df4cd217d8887df307bcc44171b2cbe13cf9ae3b3",
+    "data/raw_v3/s2/beijing_2025_browser_article_excerpt.txt": "9670b9753864b7870366330ce6ccd42068d245612d756160df5596e2283cec5f",
+    "data/raw_v3/s2/beijing_2025_income_browser_article_excerpt.txt": "6aee938cb18c287c0402fc88d9374395704215e63d2295ea559755e06a9cec51",
+    "data/raw_v3/s2/shanghai_C0914_browser_dom_cells.json": "5b6efa1628457107eab78e71bd555361d97cd2c0f9b541c2d9707dd212cf7f52"
+  },
+  "municipalPanelSha256": "c35e899afe8fe053a55026faa12c42d75de51789cf1ceca0ce1e6ce2e97a4cf5",
+  "availabilitySha256": "e6c3f90259d37f420f18d5ca40272818a756fb9537f908b376d3e80ae81a634d"
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "beijing2025_C0507.jpg",
+    "sha256": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "year": 2015,
+    "indicator": "收入来源/财产净收入",
+    "value": 8492,
+    "ocr": [
+      "88492",
+      "8492"
+    ],
+    "method": "visible source image cell review"
+  },
+  {
+    "file": "beijing2025_C0507.jpg",
+    "sha256": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "year": 2018,
+    "indicator": "消费构成/居住",
+    "value": 15391,
+    "ocr": [
+      null,
+      null
+    ],
+    "method": "visible source image cell review"
+  },
+  {
+    "file": "beijing2025_C0507.jpg",
+    "sha256": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "year": 2018,
+    "indicator": "消费构成/生活用品及服务",
+    "value": 2496,
+    "ocr": [
+      null,
+      null
+    ],
+    "method": "visible source image cell review"
+  },
+  {
+    "file": "beijing2025_C0507.jpg",
+    "sha256": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "year": 2018,
+    "indicator": "消费构成/交通通信",
+    "value": 5033,
+    "ocr": [
+      null,
+      null
+    ],
+    "method": "visible source image cell review"
+  },
+  {
+    "file": "beijing2025_C0507.jpg",
+    "sha256": "1aabe89ca01accadaddb451225df53dd9138101a29b1391f10373b3ad41fc666",
+    "year": 2019,
+    "indicator": "消费构成/食品烟酒",
+    "value": 8951,
+    "ocr": [
+      "88951",
+      "8951"
+    ],
+    "method": "visible source image cell review"
+  },
+  {
+    "file": "beijing2025_C0510.jpg",
+    "sha256": "640447f36c4ee67ce9b3d0aef8e08c0a4ce776c7509ea5d852e2a66967100daa",
+    "year": 2023,
+    "indicator": "消费构成/居住",
+    "value": 8411,
+    "ocr": [
+      "80411",
+      "8411"
+    ],
+    "method": "visible source image cell review"
+  }
+]

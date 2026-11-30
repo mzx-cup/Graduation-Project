@@ -1,0 +1,15 @@
+{
+  "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202601/t20260121_4451962.html",
+  "city": "北京",
+  "region": "北京",
+  "years": "2025",
+  "indicators": "城镇/农村四类收入来源",
+  "status": "browser_snapshot",
+  "file": "data/raw_v3/s2/beijing_2025_income_browser_article_excerpt.txt",
+  "sha256": "6aee938cb18c287c0402fc88d9374395704215e63d2295ea559755e06a9cec51",
+  "http_status": null,
+  "checked_at": "2026-11-26T13:48:29.834411+08:00",
+  "reason": "Normal CUA browser accessible without login. Visible article excerpt from body.innerText archived with normalized whitespace; not original HTTP response bytes. No credentials or bypass.",
+  "originalHttpBytesPreserved": false,
+  "loginRequired": false
+}

@@ -1,0 +1,74 @@
+{
+  "startYear": 2020,
+  "endYear": 2025,
+  "targetRows": 8000,
+  "sampleDefinitionConfirmed": true,
+  "confirmedAt": "2026-11-25",
+  "confirmationSource": "用户在本次会话中明确：允许不同区县、期间、指标的真实记录",
+  "countDefinition": "四市2020—2025年不同区县（含市级汇总）、期间、城乡、收支指标及统计量的真实事实记录；不是独立住户样本",
+  "excludeDerivedAndDuplicateVersions": true,
+  "auxiliaryCountsTowardTarget": false,
+  "configVersion": "v3-s1.1",
+  "defaultScope": "formal",
+  "minimumCompleteness": 0.95,
+  "researchScopes": {
+    "formal": {
+      "label": "任务书正式范围",
+      "startYear": 2020,
+      "endYear": 2025,
+      "isAcceptanceScope": true,
+      "approved": true
+    },
+    "extended": {
+      "label": "历史拓展研究",
+      "startYear": 2013,
+      "endYear": 2025,
+      "isAcceptanceScope": false,
+      "approvedForResearch": true,
+      "approvedForFormalAcceptance": false
+    }
+  },
+  "comparisonStages": [
+    {
+      "id": "early",
+      "startYear": 2013,
+      "endYear": 2019
+    },
+    {
+      "id": "middle",
+      "startYear": 2020,
+      "endYear": 2022
+    },
+    {
+      "id": "recent",
+      "startYear": 2023,
+      "endYear": 2025
+    }
+  ],
+  "coreIndicators": [
+    "可支配收入",
+    "消费支出",
+    "收入来源/工资性收入",
+    "收入来源/经营净收入",
+    "收入来源/财产净收入",
+    "收入来源/转移净收入",
+    "消费构成/食品烟酒",
+    "消费构成/衣着",
+    "消费构成/居住",
+    "消费构成/生活用品及服务",
+    "消费构成/交通通信",
+    "消费构成/教育文化娱乐",
+    "消费构成/医疗保健",
+    "消费构成/其他用品及服务"
+  ],
+  "eligibility": {
+    "municipalUrbanRuralAnnual": true,
+    "districts": "requires_verified_boundary_and_collection_matrix",
+    "allResidents": "stored_separately_pending_acceptance_matrix",
+    "quarterlyCumulative": "stored_separately_pending_acceptance_matrix",
+    "auxiliaryCountsTowardTarget": false,
+    "derivedCountsTowardTarget": false,
+    "pendingReviewCountsTowardTarget": false,
+    "matrixApproval": "municipal_collection_matrix_only; district acceptance denominator pending"
+  }
+}

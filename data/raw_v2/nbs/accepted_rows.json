@@ -1,0 +1,1318 @@
+[
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-25_北京.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-25.jpg",
+    "city": "北京",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 75602,
+    "y": 0.8241279070024947,
+    "values": [
+      75601.5,
+      44619.0,
+      685.0,
+      13152.4,
+      17145.2
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-25_天津.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-25.jpg",
+    "city": "天津",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 47659,
+    "y": 0.8024453743311443,
+    "values": [
+      47658.5,
+      30052.7,
+      2216.1,
+      4824.3,
+      10565.3
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-25_上海.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-25.jpg",
+    "city": "上海",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 76437,
+    "y": 0.6047070660848318,
+    "values": [
+      76437.3,
+      43802.5,
+      2063.5,
+      10884.2,
+      19687.1
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-27_北京.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-27.jpg",
+    "city": "北京",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 41726,
+    "y": 0.8140106036967178,
+    "values": [
+      41726.3,
+      8751.4,
+      1924.0,
+      17163.1,
+      2306.7,
+      3925.2,
+      3020.7,
+      3755.0,
+      880.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-27_天津.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-27.jpg",
+    "city": "天津",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 30895,
+    "y": 0.7915425884694662,
+    "values": [
+      30894.7,
+      9122.2,
+      1860.4,
+      7770.0,
+      1804.1,
+      4045.7,
+      2530.6,
+      2811.0,
+      950.7
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-27_上海.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-27.jpg",
+    "city": "上海",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 44839,
+    "y": 0.5961972400401148,
+    "values": [
+      44839.3,
+      11515.1,
+      1763.5,
+      16465.1,
+      2177.5,
+      4677.1,
+      3962.6,
+      3188.7,
+      1089.9
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-27_重庆.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-27.jpg",
+    "city": "重庆",
+    "year": 2020,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 26464,
+    "y": 0.27180232560008144,
+    "values": [
+      26464.4,
+      8618.8,
+      1918.0,
+      4970.8,
+      1897.3,
+      3290.8,
+      2648.3,
+      2445.3,
+      675.1
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-31_北京.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-31.jpg",
+    "city": "北京",
+    "year": 2020,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 30126,
+    "y": 0.824854651201923,
+    "values": [
+      30125.7,
+      21173.8,
+      1612.6,
+      3103.3,
+      4235.9
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-31_天津.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-31.jpg",
+    "city": "天津",
+    "year": 2020,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 25691,
+    "y": 0.802485305323654,
+    "values": [
+      25690.6,
+      14384.5,
+      5568.4,
+      1450.9,
+      4286.7
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-31_上海.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-31.jpg",
+    "city": "上海",
+    "year": 2020,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 34911,
+    "y": 0.6047390108861098,
+    "values": [
+      34911.3,
+      21067.2,
+      1944.0,
+      1206.9,
+      10693.2
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-33_北京.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-33.jpg",
+    "city": "北京",
+    "year": 2020,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 20913,
+    "y": 0.8116778643689992,
+    "values": [
+      20912.7,
+      5968.1,
+      1035.6,
+      6453.1,
+      1120.6,
+      2924.4,
+      1142.7,
+      1972.8,
+      295.4
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2020_C06-33_上海.png",
+    "source_file": "data/raw_v2/nbs/2021_C06-33.jpg",
+    "city": "上海",
+    "year": 2020,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 22095,
+    "y": 0.5958151728686045,
+    "values": [
+      22095.5,
+      8647.8,
+      1077.5,
+      4439.3,
+      1325.2,
+      3495.5,
+      1003.1,
+      1655.3,
+      451.8
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-25_北京.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-25.jpg",
+    "city": "北京",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 81518,
+    "y": 0.8265151515460826,
+    "values": [
+      81517.5,
+      49150.5,
+      794.4,
+      13868.6,
+      17704.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-25_天津.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-25.jpg",
+    "city": "天津",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 51486,
+    "y": 0.8045454545642415,
+    "values": [
+      51485.7,
+      32679.2,
+      2638.4,
+      5258.7,
+      10909.6
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-25_上海.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-25.jpg",
+    "city": "上海",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 82429,
+    "y": 0.6060606060848486,
+    "values": [
+      82428.9,
+      51494.3,
+      2023.8,
+      11203.8,
+      17707.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-25_重庆.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-25.jpg",
+    "city": "重庆",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 43502,
+    "y": 0.2772727273028606,
+    "values": [
+      43502.5,
+      25396.3,
+      4893.6,
+      3105.7,
+      10106.8
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-27_北京.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-27.jpg",
+    "city": "北京",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 46776,
+    "y": 0.8042836041556463,
+    "values": [
+      46775.7,
+      9719.6,
+      2235.5,
+      18382.0,
+      2744.5,
+      4357.8,
+      3665.4,
+      4609.8,
+      1061.1
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-27_天津.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-27.jpg",
+    "city": "天津",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 36067,
+    "y": 0.7843426883488311,
+    "values": [
+      36066.9,
+      9708.4,
+      2037.4,
+      8315.0,
+      2105.4,
+      4736.4,
+      3783.7,
+      4021.0,
+      1359.7
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-27_重庆.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-27.jpg",
+    "city": "重庆",
+    "year": 2021,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 29850,
+    "y": 0.27031019204209744,
+    "values": [
+      29849.6,
+      9556.8,
+      2214.7,
+      5467.3,
+      2125.5,
+      3795.8,
+      3241.1,
+      2661.9,
+      786.5
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-31_北京.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-31.jpg",
+    "city": "北京",
+    "year": 2021,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 33303,
+    "y": 0.8270106221748824,
+    "values": [
+      33302.7,
+      23433.8,
+      1873.9,
+      3442.9,
+      4552.2
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-31_天津.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-31.jpg",
+    "city": "天津",
+    "year": 2021,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 27955,
+    "y": 0.8042488619352619,
+    "values": [
+      27954.5,
+      15749.2,
+      6161.8,
+      1279.7,
+      4763.9
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-31_上海.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-31.jpg",
+    "city": "上海",
+    "year": 2021,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 38521,
+    "y": 0.6069802731659915,
+    "values": [
+      38520.7,
+      24971.9,
+      2413.1,
+      1276.4,
+      9859.3
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-31_重庆.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-31.jpg",
+    "city": "重庆",
+    "year": 2021,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 18100,
+    "y": 0.27617602430349014,
+    "values": [
+      18099.6,
+      6386.4,
+      6109.8,
+      446.3,
+      5157.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-33_北京.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-33.jpg",
+    "city": "北京",
+    "year": 2021,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 23574,
+    "y": 0.8158682634994643,
+    "values": [
+      23574.0,
+      6663.5,
+      1265.7,
+      7020.2,
+      1377.0,
+      3387.9,
+      1316.7,
+      2211.9,
+      331.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-33_天津.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-33.jpg",
+    "city": "天津",
+    "year": 2021,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 19285,
+    "y": 0.7949101794818516,
+    "values": [
+      19285.5,
+      6385.0,
+      1073.1,
+      3677.6,
+      1144.7,
+      2719.5,
+      1386.3,
+      2427.2,
+      472.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2021_C06-33_上海.png",
+    "source_file": "data/raw_v2/nbs/2022_C06-33.jpg",
+    "city": "上海",
+    "year": 2021,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 27205,
+    "y": 0.5988023952356157,
+    "values": [
+      27204.8,
+      10153.4,
+      1489.5,
+      5075.1,
+      1529.3,
+      4773.7,
+      1298.3,
+      2216.4,
+      669.1
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-25_北京.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-25.jpg",
+    "city": "北京",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 84023,
+    "y": 0.8350290697886386,
+    "values": [
+      84023.1,
+      51294.5,
+      755.9,
+      13791.4,
+      18181.3
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-25_天津.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-25.jpg",
+    "city": "天津",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 53003,
+    "y": 0.8125000000242248,
+    "values": [
+      53003.2,
+      34001.8,
+      2385.2,
+      4921.2,
+      11695.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-25_重庆.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-25.jpg",
+    "city": "重庆",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 45509,
+    "y": 0.2761627907222177,
+    "values": [
+      45508.9,
+      26555.6,
+      5097.6,
+      3264.9,
+      10590.8
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-27_北京.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-27.jpg",
+    "city": "北京",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 45617,
+    "y": 0.8154069767930716,
+    "values": [
+      45616.9,
+      9644.5,
+      1977.4,
+      18604.8,
+      2322.5,
+      4260.5,
+      3271.5,
+      4304.0,
+      1231.7
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-27_天津.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-27.jpg",
+    "city": "天津",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 33824,
+    "y": 0.7935403811640248,
+    "values": [
+      33823.6,
+      9873.9,
+      1759.8,
+      8175.4,
+      1926.8,
+      4164.4,
+      2839.9,
+      3811.6,
+      1271.7
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-27_上海.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-27.jpg",
+    "city": "上海",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 48111,
+    "y": 0.5973837209500592,
+    "values": [
+      48110.5,
+      12880.3,
+      1763.5,
+      18298.7,
+      2211.8,
+      4611.9,
+      3313.7,
+      3719.3,
+      1311.5
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-27_重庆.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-27.jpg",
+    "city": "重庆",
+    "year": 2022,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 30574,
+    "y": 0.27040816323145883,
+    "values": [
+      30573.9,
+      10100.9,
+      2190.6,
+      5841.8,
+      2030.3,
+      3745.2,
+      3139.9,
+      2697.9,
+      827.2
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-31_北京.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-31.jpg",
+    "city": "北京",
+    "year": 2022,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 34754,
+    "y": 0.8299295775610505,
+    "values": [
+      34753.8,
+      24928.1,
+      1849.6,
+      3555.8,
+      4420.3
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-31_天津.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-31.jpg",
+    "city": "天津",
+    "year": 2022,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 29018,
+    "y": 0.8080985913816925,
+    "values": [
+      29017.8,
+      16278.3,
+      6679.4,
+      1146.1,
+      4914.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-31_上海.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-31.jpg",
+    "city": "上海",
+    "year": 2022,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 39729,
+    "y": 0.6052816899911583,
+    "values": [
+      39729.4,
+      24644.2,
+      2211.9,
+      1372.1,
+      11501.2
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-33_北京.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "北京",
+    "year": 2022,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 23745,
+    "y": 0.8199302643444102,
+    "values": [
+      23745.4,
+      6503.2,
+      1108.0,
+      7910.2,
+      1359.5,
+      3281.9,
+      1306.9,
+      1900.3,
+      375.5
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2022_C06-33_天津.png",
+    "source_file": "data/raw_v2/nbs/2023_C06-33.jpg",
+    "city": "天津",
+    "year": 2022,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 18934,
+    "y": 0.7972383721126172,
+    "values": [
+      18934.2,
+      6533.8,
+      989.1,
+      3962.8,
+      1106.1,
+      2521.6,
+      1089.6,
+      2286.1,
+      445.3
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-25_北京.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-25.jpg",
+    "city": "北京",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 88650,
+    "y": 0.825653369907051,
+    "values": [
+      88650.0,
+      55487.0,
+      861.0,
+      13617.0,
+      18686.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-25_天津.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-25.jpg",
+    "city": "天津",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 55355,
+    "y": 0.8036571126214085,
+    "values": [
+      55355.0,
+      35451.0,
+      2678.0,
+      5234.0,
+      11992.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-25_上海.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-25.jpg",
+    "city": "上海",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 89477,
+    "y": 0.6047831165202544,
+    "values": [
+      89477.0,
+      56171.0,
+      1521.0,
+      11809.0,
+      19976.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-27_北京.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-27.jpg",
+    "city": "北京",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 50897,
+    "y": 0.8132838596786615,
+    "values": [
+      50897.0,
+      10584.0,
+      2180.0,
+      20261.0,
+      2454.0,
+      5072.0,
+      4151.0,
+      4609.0,
+      1587.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-27_天津.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-27.jpg",
+    "city": "天津",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 37586,
+    "y": 0.7922693324975141,
+    "values": [
+      37586.0,
+      10384.0,
+      1933.0,
+      8411.0,
+      2054.0,
+      5036.0,
+      4108.0,
+      4205.0,
+      1454.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-27_上海.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-27.jpg",
+    "city": "上海",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 54919,
+    "y": 0.5966038003836174,
+    "values": [
+      54919.0,
+      13568.0,
+      2077.0,
+      19100.0,
+      2357.0,
+      5895.0,
+      5339.0,
+      4733.0,
+      1849.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-27_重庆.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-27.jpg",
+    "city": "重庆",
+    "year": 2023,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 31531,
+    "y": 0.2712055681698126,
+    "values": [
+      31531.0,
+      10033.0,
+      2137.0,
+      5926.0,
+      2038.0,
+      4031.0,
+      3460.0,
+      3003.0,
+      903.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-31_北京.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-31.jpg",
+    "city": "北京",
+    "year": 2023,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 37358,
+    "y": 0.8256533699083259,
+    "values": [
+      37358.0,
+      26819.0,
+      2090.0,
+      3682.0,
+      4768.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-31_天津.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-31.jpg",
+    "city": "天津",
+    "year": 2023,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 30851,
+    "y": 0.8036571126214085,
+    "values": [
+      30851.0,
+      16912.0,
+      7356.0,
+      1293.0,
+      5290.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-31_上海.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-31.jpg",
+    "city": "上海",
+    "year": 2023,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 42988,
+    "y": 0.6055098605368017,
+    "values": [
+      42988.0,
+      27019.0,
+      2233.0,
+      1345.0,
+      12392.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-31_重庆.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-31.jpg",
+    "city": "重庆",
+    "year": 2023,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 20820,
+    "y": 0.2754360465383182,
+    "values": [
+      20820.0,
+      7421.0,
+      6766.0,
+      518.0,
+      6115.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-33_北京.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-33.jpg",
+    "city": "北京",
+    "year": 2023,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 26277,
+    "y": 0.8139534885596545,
+    "values": [
+      26277.0,
+      7301.0,
+      1241.0,
+      8411.0,
+      1692.0,
+      3487.0,
+      1534.0,
+      2132.0,
+      479.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-33_天津.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-33.jpg",
+    "city": "天津",
+    "year": 2023,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 21553,
+    "y": 0.7915425884756102,
+    "values": [
+      21553.0,
+      6967.0,
+      1113.0,
+      4576.0,
+      1289.0,
+      3010.0,
+      1498.0,
+      2596.0,
+      505.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2023_C06-33_上海.png",
+    "source_file": "data/raw_v2/nbs/2024_C06-33.jpg",
+    "city": "上海",
+    "year": 2023,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 30782,
+    "y": 0.5966569767756694,
+    "values": [
+      30782.0,
+      10025.0,
+      1262.0,
+      7517.0,
+      1483.0,
+      4231.0,
+      1708.0,
+      3904.0,
+      652.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-25_北京.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-25.jpg",
+    "city": "北京",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 92464,
+    "y": 0.8301137461535181,
+    "values": [
+      92464.0,
+      58692.0,
+      907.0,
+      13496.0,
+      19369.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-25_天津.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-25.jpg",
+    "city": "天津",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 57705,
+    "y": 0.8080912863082721,
+    "values": [
+      57705.0,
+      36960.0,
+      2810.0,
+      5333.0,
+      12603.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-25_上海.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-25.jpg",
+    "city": "上海",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 93095,
+    "y": 0.6089342293205375,
+    "values": [
+      93095.0,
+      59042.0,
+      1683.0,
+      11507.0,
+      20864.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-25_重庆.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-25.jpg",
+    "city": "重庆",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "income",
+    "expected_total": 49778,
+    "y": 0.27616279105767433,
+    "values": [
+      49778.0,
+      29069.0,
+      5644.0,
+      3440.0,
+      11625.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-27_北京.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-27.jpg",
+    "city": "北京",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 53214,
+    "y": 0.8176941416890822,
+    "values": [
+      53214.0,
+      10571.0,
+      2159.0,
+      20854.0,
+      2383.0,
+      5727.0,
+      4958.0,
+      4922.0,
+      1640.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-27_天津.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-27.jpg",
+    "city": "天津",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 38309,
+    "y": 0.7958937963754734,
+    "values": [
+      38309.0,
+      10766.0,
+      1982.0,
+      8201.0,
+      1882.0,
+      5343.0,
+      4261.0,
+      4282.0,
+      1592.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-27_上海.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-27.jpg",
+    "city": "上海",
+    "year": 2024,
+    "population": "城镇",
+    "kind": "consumption",
+    "expected_total": 54980,
+    "y": 0.6003718870286052,
+    "values": [
+      54980.0,
+      13877.0,
+      2011.0,
+      18932.0,
+      2258.0,
+      5746.0,
+      5733.0,
+      4570.0,
+      1853.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-31_北京.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-31.jpg",
+    "city": "北京",
+    "year": 2024,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 39856,
+    "y": 0.8271621894088738,
+    "values": [
+      39856.0,
+      28680.0,
+      2162.0,
+      3852.0,
+      5163.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-31_天津.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-31.jpg",
+    "city": "天津",
+    "year": 2024,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 32715,
+    "y": 0.8051784279464886,
+    "values": [
+      32715.0,
+      17724.0,
+      7847.0,
+      1421.0,
+      5723.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-31_上海.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-31.jpg",
+    "city": "上海",
+    "year": 2024,
+    "population": "农村",
+    "kind": "income",
+    "expected_total": 45644,
+    "y": 0.6068313953770995,
+    "values": [
+      45644.0,
+      28505.0,
+      2582.0,
+      1544.0,
+      13012.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-33_北京.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-33.jpg",
+    "city": "北京",
+    "year": 2024,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 27349,
+    "y": 0.8176941416874197,
+    "values": [
+      27349.0,
+      7349.0,
+      1201.0,
+      8751.0,
+      1493.0,
+      3758.0,
+      1848.0,
+      2438.0,
+      512.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-33_天津.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-33.jpg",
+    "city": "天津",
+    "year": 2024,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 23129,
+    "y": 0.7966205405589699,
+    "values": [
+      23129.0,
+      7389.0,
+      1166.0,
+      4677.0,
+      1240.0,
+      3305.0,
+      1781.0,
+      2986.0,
+      584.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-33_上海.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-33.jpg",
+    "city": "上海",
+    "year": 2024,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 32320,
+    "y": 0.5996906880956012,
+    "values": [
+      32320.0,
+      10593.0,
+      1252.0,
+      8247.0,
+      1476.0,
+      4337.0,
+      1883.0,
+      3811.0,
+      721.0
+    ],
+    "passes": 4
+  },
+  {
+    "file": "data/raw_v2/nbs/crops/2024_C06-33_重庆.png",
+    "source_file": "data/raw_v2/nbs/2025_C06-33.jpg",
+    "city": "重庆",
+    "year": 2024,
+    "population": "农村",
+    "kind": "consumption",
+    "expected_total": 18918,
+    "y": 0.2734122521349231,
+    "values": [
+      18918.0,
+      6256.0,
+      1002.0,
+      3284.0,
+      1179.0,
+      2480.0,
+      2180.0,
+      2198.0,
+      339.0
+    ],
+    "passes": 4
+  }
+]

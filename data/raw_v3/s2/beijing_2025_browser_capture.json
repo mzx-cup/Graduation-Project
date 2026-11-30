@@ -1,0 +1,17 @@
+{
+  "url": "https://tjj.beijing.gov.cn/tjsj_31433/sjjd_31444/202601/t20260121_4451977.html",
+  "city": "北京",
+  "region": "北京",
+  "years": "2025",
+  "indicators": "城镇/农村八类消费支出",
+  "status": "browser_snapshot",
+  "file": "data/raw_v3/s2/beijing_2025_browser_article_excerpt.txt",
+  "sha256": "9670b9753864b7870366330ce6ccd42068d245612d756160df5596e2283cec5f",
+  "http_status": null,
+  "checked_at": "2026-11-26T13:46:14.370273+08:00",
+  "reason": "Normal CUA browser page accessible without login; prior HTTP client403 remains recorded in S1. Archived visible article excerpt from body.innerText; header/footer removed and whitespace normalized; not original HTTP response bytes. No credentials or access-control bypass.",
+  "method": "CUA browser locator(body).innerText; article excerpt archived from tool output",
+  "originalHttpBytesPreserved": false,
+  "loginRequired": false,
+  "sourcePageTitle": "2025年全市居民人均消费支出同比增长1.8%"
+}

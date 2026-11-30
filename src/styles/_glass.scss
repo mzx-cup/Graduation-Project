@@ -1,0 +1,83 @@
+/* A soft refractive surface, with light that follows the pointer. */
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+body::before {
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse at 40% 14%,
+      rgba(180, 225, 255, 0.32),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 92% 21%,
+      rgba(217, 201, 255, 0.25),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 52% 94%,
+      rgba(182, 229, 229, 0.19),
+      transparent 50%
+    );
+}
+.glass {
+  background-image: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.22),
+    transparent 48%,
+    rgba(223, 237, 255, 0.09)
+  );
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+}
+.chart-card::before,
+.filter-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(174, 210, 255, 0.13),
+    transparent 70%
+  );
+  transition: opacity 0.35s;
+}
+.chart-card:hover::before,
+.filter-bar:hover::before {
+  opacity: 1;
+}
+.kpi {
+  background-image:
+    radial-gradient(
+      ellipse at 95% 5%,
+      color-mix(in srgb, currentColor 5%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(125deg, #ffffff42, transparent 60%);
+}
+[data-theme="dark"] .glass {
+  background-image: linear-gradient(
+    125deg,
+    rgba(176, 202, 255, 0.025),
+    transparent 48%,
+    rgba(87, 127, 195, 0.025)
+  );
+}
+[data-theme="dark"] body::before {
+  background:
+    radial-gradient(
+      ellipse at 40% 14%,
+      rgba(47, 92, 139, 0.14),
+      transparent 43%
+    ),
+    radial-gradient(
+      ellipse at 92% 21%,
+      rgba(84, 55, 136, 0.14),
+      transparent 42%
+    );
+}

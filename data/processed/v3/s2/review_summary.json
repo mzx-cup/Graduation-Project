@@ -1,0 +1,9 @@
+{
+  "s1RowsReviewed": 535,
+  "sourceAndSchemaChecksPassed": 535,
+  "crossSourceChecked": 398,
+  "manualNewCells": 27,
+  "precisionCompatibleDifferences": 145,
+  "unresolvedSourceDifferences": 10,
+  "noBlanketManualApproval": true
+}

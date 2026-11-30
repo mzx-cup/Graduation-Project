@@ -1,0 +1,161 @@
+# 城乡之间 · 收入与消费数据研究平台
+
+Vue 3 + TypeScript + Vite + SCSS + ECharts，FastAPI + MySQL，Python + **真实 PySpark 3.5.8** 数据管道。正式研究期为四大直辖市 2020—2025 年。前端现在通过 API 读取数据库；不会在服务出错时偷偷回退到静态演示数据。
+
+## 当前结果
+
+- 清洗后 **573 条真实指标事实记录**，其中市级收支及结构 500 条、重庆区县收入试采 73 条。**尚未达到 8000 条**。
+- 核心城乡年度收支 96/96，覆盖率 100%；六年城乡八类消费结构 264/384，覆盖率 **68.75%**。不能据核心覆盖率声称整体达到任务书 95%。
+- 24 条城市年度汇总、48 条城市年度城乡模型观测，均不等于独立住户样本。已按用户确认，采用“不同区县、期间、指标的真实记录”计数，见 `config/research.json`。
+- Spark 处理 769 条输入：112 条研究期外历史记录移出，84 个重复来源版本去重，保留 573 条。原始 19 个 CSV 未改动。
+- Spark MLlib KMeans 对 48 条观测进行探索性聚类；比较 k=2/3/4，固定随机种子42，实际选择 k=3，轮廓系数约0.853。它不是预测准确率。
+- 新增结构数据经过整表/裁行 OCR 多次一致、总额定位和分类求和校验；仍有逐格人工复核工作，核验状态保留在数据库和导出文件中。官方来源与算术一致不能保证所有取数均无误。
+
+完整进展、8000 条扩充方案及未完成项见 [第二版计划](docs/V2_PLAN.md)。
+
+## 在本机启动
+
+环境：Node 22.12+，**Python 3.11、Java 17、MySQL 8**。本机项目虚拟环境与数据库已配置。
+
+可以双击根目录的 **启动项目.command**，或在终端执行：
+
+```bash
+cd "/Users/hachiware/VSCode/Graduation Project"
+.venv/bin/python scripts/manage.py start
+```
+
+不要双击 `index.html`：Vue/TypeScript 源码需要 Vite 编译，API 需要 HTTP 服务。已为 `file:` 打开方式加入启动提示；本轮浏览器策略不允许访问本地文件，提示页尚未做实际浏览器验收。
+
+- 前端：http://127.0.0.1:5173/
+- 数据工程：http://127.0.0.1:5173/#/pipeline
+- 挖掘分析：http://127.0.0.1:5173/#/mining
+- API 文档：http://127.0.0.1:8000/docs
+
+项目使用独立的 MySQL 实例 `127.0.0.1:3307`，数据库为 `urban_rural_research`。本机项目实例按用户提供的 root 账号配置，凭据仅在被忽略的 `.env` 中，前端不包含数据库密码。原系统 MySQL 数据目录未改动。
+
+```bash
+.venv/bin/python scripts/manage.py status
+.venv/bin/python scripts/manage.py stop
+```
+
+`stop` 只停止由此脚本启动且命令仍匹配的进程，不停止其他服务。当前联调过程中已启动的服务会被 `start` 检测并复用。
+
+## 新机器安装 / 使用其他 MySQL
+
+```bash
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r backend/requirements.lock.txt
+npm ci
+cp .env.example .env
+```
+
+在 `.env` 中填写已存在的 MySQL 地址、端口、账号、密码和项目数据库名。`manage.py` 不会自动初始化或修改其他 MySQL 数据目录。配置好运行中的数据库后：
+
+```bash
+.venv/bin/python -m backend.bootstrap
+.venv/bin/python -m pipeline.run
+npm run build
+.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
+```
+
+生产构建可直接由 FastAPI 提供：http://127.0.0.1:8000/ 。开发时另开终端 `npm run dev`；Vite 将 `/api` 转发到本机8000端口。`npm run preview` 单独使用时没有 API 代理，请用 FastAPI 验证完整构建。Spark 在本机 `local[2]` 运行，未部署多节点集群。
+
+## 数据与复现
+
+```bash
+# 重建第一版核验档案（不会写 MySQL）
+python3 scripts/build_data.py
+python3 scripts/check_data.py
+python3 scripts/check_source_ocr.py
+
+# 使用已保存 OCR 证据重建新增结构与区县试采
+.venv/bin/python -m pipeline.collect_nbs_structure
+.venv/bin/python -m pipeline.collect_district_pilot
+
+# 执行真实 Spark -> Parquet / CSV -> MySQL 发布
+.venv/bin/python -m pipeline.run
+```
+
+macOS 可从已存官方 URL 清单重新下载和运行 Vision OCR：
+
+```bash
+.venv/bin/python -m pipeline.acquire_nbs --download
+```
+
+下载失败不会补造数据。2026年四个目标表链接本次没有成功取得，不能据此认定2025年结构未发布。北京2025年官方消费结构已找到网址，但 HTTP 下载403，`pipeline.collect_beijing_2025` 尚未成功，**未计入当前结果**。重庆调查年鉴已找到详细区县结构目录，但部分第三方下载需要登录或付费，未购买也未计数。详见计划书。
+
+输出：
+
+- `data/processed/v2/facts_clean.csv`：当前真实清洗结果，UTF-8 BOM，含单位、口径、来源、核验状态和版本。
+- `data/processed/v2/quality.json`、`clustering.json`：实际质量与模型结果。
+- `data/warehouse/<运行ID>/`：每次运行 Parquet、CSV、拒绝记录、质量与模型结果。
+- `data/raw_v2/`：新增官方原件、OCR、接受行和待复核记录。
+- `data/staging/`：采集器输出的规范候选记录，不代表已经通过 Spark 入库。
+- MySQL `fact_observation` 保存当前去重事实；`fact_source_version` 保存各次来源版本；`quality_issue` 保存问题；`etl_run` 保存运行过程；`dataset_snapshot` 保存分析快照。
+
+原始第一版数据与304项核验日志见 `data/processed/DATA_REPORT.md`。网页下载区明确标注第一版档案，历史52条评分不用于第二版24条定标。
+
+## 页面与验证
+
+保留液态玻璃、光标反光、主题和减少动画设置、图表放大、高清PNG、城市年份筛选及导出。新增数据工程、实际清洗按钮、阶段耗时、数据库事实查询和导出、结构年度切换（缺项留空）、真实聚类及四条附证据的研究建议。
+
+```bash
+npm run build
+.venv/bin/python -m pytest tests -q
+```
+
+测试包括真实 Spark 对缺失/非有限值/期间错配的拒绝、去重与城市边界，以及当前运行 API 与 MySQL 快照、筛选、分页、CSV和聚类结果一致性。API 集成测试需要本机8000服务处于运行状态。测试合成数据仅在内存中，不写入研究数据库。
+
+## V3 阶段执行
+
+已按 `docs/V3_PLAN.md` 完成 S0 基线盘点与保全；此处不表示 V3 数据或功能已完成。阶段记录见 [V3_PROGRESS.md](V3_PROGRESS.md)，代码/数据库/遗留问题审查见 [S0审查报告](docs/V3_S0_AUDIT.md)。
+
+S0备份为 `backups/v3_s0/20261126-013540/`；已实际恢复到独立MySQL测试库，并在隔离代码副本重跑原Spark作业。活动库与原19个CSV保持不变。S1将支持2013—2025历史拓展，同时保留2020—2025正式口径；S0未更改正式年份。
+
+注意：当前573条是V2发布数，包含381条待逐格复核，不能视为V3最终验收通过数。S0沿用V2已核验标签的子集为192条，仍需后续按V3审核标准复查。
+
+```bash
+# 只读盘点当前数据与实际schema
+.venv/bin/python scripts/s0_baseline.py inventory --path outputs/v3/s0
+# 后续阶段动手前建立新的代码/数据/数据库备份
+.venv/bin/python scripts/s0_baseline.py capture
+```
+
+恢复脚本仅允许恢复到新的S0测试库，拒绝覆盖活动库或已存在的测试库。`.env`不归档，当前配置须单独保留；详细恢复步骤见S0审查报告。
+
+
+## S1 双范围与真实试采（2026-11-26）
+
+配置默认正式范围仍为 **2020—2025**；离线 Spark 可选 **2013—2025** 拓展范围。
+`GET /api/research/scopes` 提供配置、历史复核与试采摘要。当前数据库、业务 API 和前端继续读取原 V2 正式快照，历史发布与前端范围切换分别在 S2/S4、S6 实现；不要把元数据接口当成已发布历史查询。
+
+112 条历史总量已完成原件哈希、表头/年份/单位、既有 OCR 和人工例外的复用核对，未计入正式目标。官方试采535行、511个唯一候选事实、相对旧库及历史档案最多228个新增键，均待逐格审定，未发布。正式已核验标签子集仍192条；8000目标未达。
+
+详情、访问失败、区县缺口与复现步骤见 [S1报告](docs/V3_S1_REPORT.md) 和 [阶段进度](V3_PROGRESS.md)。候选CSV为 `data/manifests/pilot_candidates.csv`，缺失矩阵为 `data/manifests/availability.csv`。采集矩阵为待确认草案，不是已获批准的最终验收分母。
+
+
+## S2 本轮成果与前端性能修复（2026-11-26）
+
+正式范围仍2020—2025；活动MySQL和页面仍读取原573条V2快照。S2独立草稿1981个唯一事实，包含待审/全体/区县，**不是1981条已发布或8000达标**。
+
+- 2013—2025共52城市年度、208收支总量齐全；2014—2024市级14指标城乡金额候选齐全。
+- 市级有金额1296/1456格，404为可复用证据校验子集，892待最终审定；尚缺2013结构96、2025结构64。北京2025结构24已补齐。
+- 区县草稿622键（重庆436、北京158、上海28），准入矩阵待确认。正式市级证据子集284，尚未达到8000/95%。
+- 自动采集支持跨阶段URL/SHA缓存、断点续采、失败清单、PDF原生表与OCR缓存；相同输入/代码/输出的已完成阶段会跳过。原始文件与浏览器快照的获取方式分别标注。
+- 前端减少动态背景模糊和重复画布工作，保持玻璃表面/反光/动画。本机10秒对照帧间隔P95从39.4ms降至16.8ms，功能筛选与放大回归通过；不是所有设备的性能承诺。
+
+```bash
+# 重放已保存的真实证据；指纹相同会直接命中缓存
+.venv/bin/python -m pipeline.s2_resume
+.venv/bin/python -m pipeline.report_s2
+```
+
+[完整S2报告](docs/V3_S2_REPORT.md)、[逐阶段真实记录](V3_PROGRESS.md)。
+
+- 年度面板：`data/processed/v3/s2/municipal_panel_2013_2025.csv`
+- 逐格来源/状态：`data/processed/v3/s2/municipal_availability.csv`
+- 逐事实采集进度：`data/manifests/collection_progress_s2.csv`
+- 来源版本差异：`data/processed/v3/s2/all_source_conflicts.csv`
+- 续跑/缺口摘要：`data/manifests/s2_collection_summary.json`
+
+新增PDF依赖已进入`backend/requirements.lock.txt`，新环境按原安装步骤安装即可。macOS Vision只用于需要新增OCR时；已归档OCR可直接跨平台解析。`/api/research/scopes`的`s2`字段明确是离线草稿及SHA校验，业务API历史查询、V3事务发布和前端双范围仍在后续阶段实施。

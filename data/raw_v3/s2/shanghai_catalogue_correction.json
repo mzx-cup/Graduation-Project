@@ -1,0 +1,11 @@
+{
+  "checkedAt": "2026-11-26T13:53:11.498911+08:00",
+  "officialCatalogue": "https://tjj.sh.gov.cn/tjnj/tjnj2025.htm",
+  "actualLabels": {
+    "C0914": "城镇常住居民人均消费支出及构成（2021～2024）；金额和百分比分区",
+    "C0926": "主要年份农村居民家庭人均可支配收入和人均生活消费支出；不是收入四类结构表",
+    "C0928": "主要年份农村居民家庭人均生活消费支出构成；浏览器实测单位%，1990—2014，不能填作2021—2024农村金额"
+  },
+  "s1AffectedPublishedFacts": 0,
+  "method": "Normal browser catalogue expanded and target tables read; earlier S1 failed URL requests produced no rows"
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "city": "重庆",
+    "region": "武隆区",
+    "title": "武隆统计资料汇编——2025",
+    "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202601/t20260106_15295521.html",
+    "attachments": [
+      {
+        "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202601/W020260106576813315935.pdf",
+        "file": "/Users/hachiware/VSCode/Graduation Project/data/raw_v3/s2/02ed2eafefb5b94738f9.pdf",
+        "title": "武隆统计资料汇编——2025"
+      }
+    ]
+  },
+  {
+    "city": "重庆",
+    "region": "武隆区",
+    "title": "武隆统计资料汇编——2024",
+    "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202501/t20250113_14123094.html",
+    "attachments": [
+      {
+        "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202501/W020250113400073922843.pdf",
+        "file": "/Users/hachiware/VSCode/Graduation Project/data/raw_v3/s2/bbd0610858c8e6774053.pdf",
+        "title": "武隆统计资料汇编——2024"
+      }
+    ]
+  },
+  {
+    "city": "重庆",
+    "region": "武隆区",
+    "title": "武隆统计资料汇编——2023",
+    "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202311/t20231122_12592078.html",
+    "attachments": [
+      {
+        "url": "https://cqwl.gov.cn/bmjz_sites/bm/tjj/zwgk_98942/fdzdgknr_98944/tjxxtj/sjfb/tjnj/202311/W020231123696252254332.pdf",
+        "file": "/Users/hachiware/VSCode/Graduation Project/data/raw_v3/s2/444013153ede8201f685.pdf",
+        "title": "武隆统计资料汇编——2023"
+      }
+    ]
+  },
+  {
+    "city": "北京",
+    "region": "门头沟区",
+    "title": "2025年门头沟区统计年鉴（2024年数据）",
+    "url": "https://www.bjmtg.gov.cn/bjmtg/zwxx/tjxx/202512/a7846bc200c74a99b4c5873e0c7d153f.shtml",
+    "attachments": [
+      {
+        "url": "https://www.bjmtg.gov.cn/bjmtg/zwxx/tjxx/202512/a7846bc200c74a99b4c5873e0c7d153f/files/f970c546215e408191775b9db3ea984d.pdf",
+        "file": "/Users/hachiware/VSCode/Graduation Project/data/raw_v3/s2/27e71711edb706e71171.pdf",
+        "title": "2025年门头沟区统计年鉴（2024年数据）"
+      }
+    ]
+  },
+  {
+    "city": "北京",
+    "region": "门头沟区",
+    "title": "2024年门头沟区统计年鉴（2023年数据）",
+    "url": "https://www.bjmtg.gov.cn/bjmtg/zwxx/tjxx/202412/377bb7e123e642c4990c766a5c583814.shtml",
+    "attachments": [
+      {
+        "url": "https://www.bjmtg.gov.cn/bjmtg/zwxx/tjxx/202412/377bb7e123e642c4990c766a5c583814/files/d24ba022c20b463ab34ab9ebdd1c02c7.pdf",
+        "file": "/Users/hachiware/VSCode/Graduation Project/data/raw_v3/s2/761ba40187862b49b09a.pdf",
+        "title": "2024年门头沟区统计年鉴（2023年数据）"
+      }
+    ]
+  },
+  {
+    "city": "北京",
+    "region": "门头沟区",
+    "title": "2023年门头沟区统计年鉴（2022年数据）",
+    "url": "https://www.bjmtg.gov.cn/mtg11J032/ndsj53/202312/66c21359db74482dbde484fa21e9f8e8.shtml",
+    "attachments": [
+      {
+        "url": "https://www.bjmtg.gov.cn/mtg11J032/ndsj53/202312/66c21359db74482dbde484fa21e9f8e8/files/8292bf2e94fb4f3894d494eab99ec3f7.pdf",
+        "file": null,
+        "title": "2023年门头沟区统计年鉴（2022年数据）"
+      }
+    ]
+  },
+  {
+    "city": "重庆",
+    "region": "重庆",
+    "title": "2025重庆统计年鉴",
+    "url": "https://tjj.cq.gov.cn/cslm/tjsjzl/202603/P020260330529346889373.pdf",
+    "attachments": []
+  },
+  {
+    "city": "重庆",
+    "region": "重庆",
+    "title": "2024重庆统计年鉴",
+    "url": "https://tjj.cq.gov.cn/cslm/tjsjzl/202505/P020250506570204048748.pdf",
+    "attachments": []
+  },
+  {
+    "city": "重庆",
+    "region": "重庆",
+    "title": "2023重庆统计年鉴",
+    "url": "https://tjj.cq.gov.cn/cslm/tjsjzl/202409/P020240913359957568424.pdf",
+    "attachments": []
+  }
+]

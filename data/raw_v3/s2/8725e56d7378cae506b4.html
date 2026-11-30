@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>统计年鉴</title>
+    <!--站点类-->
+<meta name="SiteName" content="重庆统计信息网">
+<meta name="SiteDomain" content="tjj.cq.gov.cn">
+<meta name="SiteIDCode" content="5000000010">
+
+<!--栏目类-->
+<meta name="ColumnName" content="统计年鉴">
+
+  
+	<meta name="ColumnDescription" content="重庆市统计局网站政务公开是政务公开展示窗口。内容涵盖领导活动信息及简历、重大决策部署、政府信息公开、基层政务公开、政策文件及解读、机构职责、政府信息公开、数据解读、统计信息等。">
+
+
+  
+	<meta name="ColumnKeywords" content="政府信息公开;活动信息;事业单位;政策文件;简历;职责;门户;统计年鉴">
+
+  
+	<meta name="ColumnType" content="统计年鉴">
+
+
+    <link rel="stylesheet" href="../../images/w-swiper.min.css" />
+    <link href="../../images/w-common.css" rel="stylesheet" />
+    <link href="../../images/w-main.css" rel="stylesheet" />
+    <script src="../../images/w-jquery.min.js"></script>
+    <script src="../../images/w-common.js"></script>
+    <script src="../../images/w-swiper.min.js"></script>
+    <script src="../../images/w-wap-xhy.js"></script>
+
+</head>
+
+<body>
+    <!--头部-->
+    <!--SSI头部开始-->
+    <style>
+  .hidenav {
+    min-height: 13rem;}
+</style>
+<link rel="stylesheet" href="/images/mdialog.css">
+
+<!--头部-->
+<div class="wx-header" style=" position: relative;">
+<a style="position: absolute;left:0;top:-0.4rem;font-size:0.28rem;color:#fff;" onclick="aria.oldFixedStart()" href="javascript:void(0)" style="">关怀版</a>
+  <div class="clearfix wx-h1">
+    <a href="/wap.html" class="wx-logo db lf">
+      <img src="/images/w1-logo_2.png" />
+    </a>
+    <div class="rt">
+      <a href='javascript:void(0)' class="navtext db">导航</a>
+    </div>
+  </div>
+  <div class="wx-sear">
+    <input id="searchWorda" type="text" onkeydown="if(event.keyCode==13){submitsearch();}" onfocus="if(this.value=='请输入搜索内容'){this.value='';}" onblur="if(this.value==''){this.value='请输入搜索内容';}" placeholder="请输入搜索内容" />
+    <button id="toSearcha"></button>
+  </div>
+</div>
+<script src="//cq.gov.cn/images/crypto-js.min.js"></script>
+<script src="//cq.gov.cn/images/DECRYPT.js"></script>
+<script src="//cq.gov.cn/images/ykb-request.js"></script>
+<script src="//cq.gov.cn/images/ykb-api.js"></script>
+<script src="//cq.gov.cn/images/ykb-base.js?v=1.2"></script>
+<input type="text" hidden id="loginSiteId" value="233" />
+<script>
+  $(function () {
+    //获取用户信息-有额外的操作可以在回调中使用
+    getUserInfo(function (res) {
+      if(res!=200){
+        // 校验国家政务网登录 start
+        checkLoginGj()
+        // 校验国家政务网登录 end
+      }
+    })
+  })
+</script>
+<!--左边影藏导航-->
+<div class="hidenav">
+  <a href='/wap.html'>首页</a>
+  <a href='//tjj.cq.gov.cn/zwgk_233/wap.html'>政务公开</a>
+  <a href="//tjj.cq.gov.cn/zwfww/">政务服务</a>
+  <a href='//tjj.cq.gov.cn/hdjl_233/wap.html'>互动交流</a>
+  <a href='//tjj.cq.gov.cn/tjgz/wap.html'>统计工作</a>
+  <a href='//tjj.cq.gov.cn/zwgk_233/fdzdgknr/tjxx/wap.html'>统计信息</a>
+  <a href='//tjj.cq.gov.cn/ztlm_233/wap.html'>专题栏目</a>
+</div>
+
+
+<!--弹框-->
+<script type="text/javascript" src="/images/zepto.min.js"></script>
+<script type="text/javascript" src="/images/mdialog.js"></script>
+<script>
+//检索方法
+$("#toSearcha").click(function(){
+  var result = $("#searchWorda").val();
+  result = $.trim(result);
+
+  if (result == "请输入搜索内容" || result == "" || result == null) {
+    new TipBox({type:'error',str:'请输入检索条件!',hasBtn:true});
+    return false;
+  } else {
+    result = result.replace("-", "\-");
+    result = result.replace("(", "\(");
+    result = result.replace(")", "\)");
+  }
+  window.location.href="/cqs/searchResultWap.html?tenantId=67&configTenantId=67&areaCode=500000139&searchWord=" + encodeURI(result);
+});
+</script>
+    <!--SSI头部结束-->
+    <!--内容-->
+    <div class="wx-dlm jofry">
+        <div class="wx-c2c wx-c2c1">
+            <div class="wx-location wx-location1" id="abc">
+            <span>当前的位置：</span>
+            <a href="http://tjj.cq.gov.cn/" title="首页">首页</a><span>></span><a href="http://tjj.cq.gov.cn/zwgk_233/" title="政务公开">政务公开</a>
+            <span>></span>
+            <span>统计年鉴</span>
+        </div>
+<script>
+$('#abc').find('a').each(function(){
+    var url = $(this).attr('href')+'wap.html';
+    $(this).attr('href',url)
+})
+</script>
+        </div>
+        <div class="wx-dlmtit">
+            <a href='javascript:void(0)'>统计年鉴</a>
+        </div>
+        <ul class="wx-dlmul dlmf">
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202603/P020260330529346889373.pdf">2025重庆统计年鉴</a><span>2026-03-30</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202505/P020250506570204048748.pdf">2024重庆统计年鉴</a><span>2025-05-06</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202409/P020240913359957568424.pdf">2023重庆统计年鉴</a><span>2024-01-08</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729560210334832.pdf">2022重庆统计年鉴</a><span>2022-12-26</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729555433330909.pdf">2021重庆统计年鉴</a><span>2021-12-09</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729554826889375.pdf">2020重庆统计年鉴</a><span>2021-04-09</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729553838550831.pdf">2019重庆统计年鉴</a><span>2021-04-08</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729532268304940.pdf">2018重庆统计年鉴</a><span>2021-04-08</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729530304178248.pdf">2017重庆统计年鉴</a><span>2021-04-08</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729409967749950.pdf">2016重庆统计年鉴</a><span>2021-04-07</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729407321289965.pdf">2015重庆统计年鉴</a><span>2020-11-16</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729528529927946.pdf">2014重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729526827212376.pdf">2013重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729525317089547.pdf">2012重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729522560137110.pdf">2011重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729521092540540.pdf">2010重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729569981985042.pdf">2009重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729568663667947.pdf">2008重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729560010439933.pdf">2007重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729541323348864.pdf">2006重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729542504181336.pdf">2005重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729543763258077.pdf">2004重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729544983825122.pdf">2003重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240729546199927047.pdf">2002重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240726547242197123.pdf">2001重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240726547869183995.pdf">2000重庆统计年鉴</a><span>2020-04-03</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240730550268223448.pdf">1999重庆统计年鉴</a><span>2019-01-04</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240730550710511848.pdf">1998重庆统计年鉴</a><span>2019-01-02</span></li>
+            
+                <li style="display:none"><a href="https://tjj.cq.gov.cn/cslm/tjsjzl/202407/P020240730552069291664.pdf">1997重庆统计年鉴</a><span>2019-01-01</span></li>
+            
+        </ul>
+        <div class="wx-dlmmore">
+            <a href="javascript:void(0);" class="findmore db wap-cwx-more-btn">查看更多<img src="../../images/w1-findmore_3.png" alt="" /></a>
+        </div>
+
+    </div>
+    <!--尾部-->
+<!--SSI底部开始-->
+<style>
+  .mb2-footer a {
+      max-width: 7.5rem;
+      text-align: center;
+      font-size: 0.22rem;
+      color: #666666;
+      margin-bottom: 0.24rem;
+  }
+.imgcoont{
+float:left;
+}
+.ewmcont{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+  </style>
+  <!--尾部-->
+      <div class="mb2-footer">
+          <!--<div class="mb2-fqh">
+              <a href="javascript:;" class="overflow">移动版</a>
+              <span>|</span>
+              <a href="javascript:;" class="overflow">电脑版</a>
+          </div>-->
+          <p class="">版权所有：重庆市统计局   主办单位：重庆市统计局</p>
+          <p class="">地址：重庆市两江新区青竹东路感育路9号 邮编：401123 电话：023- 67637000</p>
+          <p class="">网站标识码：5000000010 &nbsp; ICP备案：<a href="https://beian.miit.gov.cn/" target="_blank">渝ICP备05008095号-5</a></p>
+          <p class="">国际联网备案：渝公网安备<a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=50011202501701">50011202501701号</a></p>
+ <div class="ewmcont" style="">
+<div class="imgcoont" class="lf" style="margin-right:10px;">
+<img style="width:80px;" src="/images/gzh0607.jpeg" />
+<p>重庆市统计局</br>微信公众号</p>
+</div>
+<div class="imgcoont" class="lf">
+  <img style="width:80px;" src="/images/weibo0607.jpeg" />
+  <p>重庆市统计局</br>新浪微博</p>
+</div>
+<a href="http://wza.isc.org.cn/rzpt/bsgl/dt/20230822/2112.html" class="imgcoont" class="lf">
+  <img style="width:80px;margin-left:0.5rem;" src="/images/slyhwzafw.png" />
+</a>
+      </div>
+      </div>
+      <!--返回顶部-->
+      <div class="wxhy-float">
+          返回顶部
+      </div>
+<script type="text/javascript">
+    // 定义后缀名与 MIME 类型的映射表
+    var mimeTypeMap = {
+        'txt': 'text/plain',
+        'html': 'text/html',
+        'css': 'text/css',
+        'js': 'application/javascript',
+        'json': 'application/json',
+        'png': 'image/png',
+        'jpg': 'image/jpeg',
+        'jpeg': 'image/jpeg',
+        'gif': 'image/gif',
+        'svg': 'image/svg+xml',
+        'pdf': 'application/pdf',
+        'doc': 'application/msword',
+        'docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+        'xls': 'application/vnd.ms-excel',
+        'xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        'zip': 'application/zip',
+        'mp3': 'audio/mpeg',
+        'mp4': 'video/mp4'
+    };
+
+    // 根据文件名获取 MIME 类型的函数
+    function getMimeType(fileName) {
+        // 提取文件后缀（如 "test.txt" → "txt"）
+        var ext = fileName.split('.').pop().toLowerCase();
+        // 从映射表获取，默认使用二进制流类型（通用但不精确）
+        return mimeTypeMap[ext] || 'application/octet-stream';
+    }
+
+    function downloadFj(fileName, filePath) {
+        var mimeType = getMimeType(fileName);
+
+        // 兼容 IE/360 兼容模式
+        if (window.navigator.msSaveOrOpenBlob) {
+            try {
+                // 请求前端项目内的静态文件
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', filePath, true);
+                xhr.responseType = 'blob';
+                
+                xhr.onload = function() {
+                    if (xhr.status === 200) {
+                        var blob = xhr.response;
+                        if (window.navigator.msSaveOrOpenBlob) {
+                            window.navigator.msSaveBlob(blob, fileName);
+                        } else {
+                            var a = document.createElement('a');
+                            a.href = URL.createObjectURL(blob);
+                            a.download = fileName;
+                            a.click();
+                            URL.revokeObjectURL(a.href);
+                        }
+                    } else {
+                        console.error('文件不存在');
+                    }
+                };
+                
+                xhr.onerror = function() {
+                    console.error('下载失败');
+                };
+                
+                xhr.send();
+            } catch (err) {
+                console.error('下载失败：', err);
+            }
+        } else {
+            // 现代浏览器：使用 download 属性
+            var a = document.createElement('a');
+            a.href = filePath;
+            a.download = fileName;
+            a.click();
+            // 释放 URL 对象（避免内存泄漏）
+            URL.revokeObjectURL(a.href);
+        }
+    }
+</script>
+  <script id="_trs_ta_js" src="//ta.trs.cn/c/js/ta.js?mpid=4023" async="async" defer="defer"></script>
+<script defer async type="text/javascript" src="//gov.govwza.cn/dist/aria.js?appid=ff9bb3760a10e3fc2a3b3c36a51d572a" charset="utf-8" id="ariascripts"></script>
+<script>
+//表格处理
+if($(window).width() < 768){
+$(".wap-detail-info table").each(function(index){
+  $(this).after("<div class='table-c-index-"+index+"' style='width:100%;overflow-x:auto;'></div>");
+  $(".table-c-index-"+index).append(this.outerHTML)
+  $(this).remove();
+})
+}
+</script>
+<style>
+.wap-detail-info iframe,.wap-detail-info img,.wap-detail-info video{max-width:100%;}
+</style>
+<!--SSI底部结束-->
+<script>
+    for (var j = 0; j < 20; j++) {
+            $(".dlmf li:eq("+j+")").css("display","block");
+            $(".dlmf li:eq("+j+")").css("opacity",0);
+            $(".dlmf li:eq("+j+")").animate({opacity:1},500)
+        }
+    if($(".jofry ul li").length<20){
+        $(".jofry .wap-cwx-more-btn").css("display","none");}
+        var lsin = 2;
+        var lslen =  Math.ceil($(".dlmf li").length/10);
+        $(".jofry .wap-cwx-more-btn").click(function(){
+            if(lsin<lslen-1){
+                var lin = lsin*10;
+                    for (var i = 0; i<10; i++) {
+                        $(".dlmf li").eq(lin+i).css("display","block");
+                        $(".dlmf li").eq(lin+i).css("opacity",0);
+                        $(".dlmf li").eq(lin+i).stop().animate({opacity:1},500)
+                    }
+                lsin++;
+            } else {
+                var lin = lsin*10;
+                for (var i = 0; i<10; i++) {
+                        $(".dlmf li").eq(lin+i).css("display","block");
+                        $(".dlmf li").eq(lin+i).css("opacity",0);
+                        $(".dlmf li").eq(lin+i).stop().animate({opacity:1},500)
+                    }
+                $(".jofry .wap-cwx-more-btn").css("display","none");
+            }
+        })
+
+    </script>
+
+</body>
+</html>
