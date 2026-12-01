@@ -4,6 +4,10 @@ from .database import engine,Base
 from . import models
 
 def bootstrap():
+    if settings.uses_sqlite:
+        settings.sqlite_path.parent.mkdir(parents=True,exist_ok=True)
+        Base.metadata.create_all(engine)
+        return
     # Database name is configured locally and strictly validated before quoting.
     name=settings.mysql_database
     if not name.replace('_','').isalnum():raise ValueError('Invalid database name')

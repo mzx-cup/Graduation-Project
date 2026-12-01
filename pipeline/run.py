@@ -5,12 +5,15 @@ from pathlib import Path
 from urllib.parse import urlparse
 from sqlalchemy import delete
 from pyspark.sql import SparkSession,functions as F,types as T,Window
-from backend.config import ROOT
+from backend.config import ROOT,settings
+from backend.publication import build_panel,build_snapshot
 from backend.database import Session
 from backend.bootstrap import bootstrap
 from backend.models import Observation,DatasetSnapshot,PipelineRun,SourceVersion,QualityIssue,now
+from backend.publication_history import preserve_current_release, register_release
 from pipeline.prepare import prepare
-from pipeline.analysis import score_records,clustering
+from pipeline.analysis import clustering
+from pipeline.spark_io import configure_local_spark, read_json_frame
 
 FIELDS=['city','region','year','period','frequency','population','indicator','value','unit','statistic','scope','source_url','source_file','source_locator','source_sha256','verification','priority','publication_year']
 from pipeline.cleaning import normalize_and_validate,KEY_FIELDS
@@ -34,6 +37,21 @@ def update_run(run_id,**values):
         run=db.get(PipelineRun,run_id)
         for k,v in values.items():setattr(run,k,v)
 
+def export_parquet(clean, rows, destination):
+    if os.name != 'nt':
+        clean.drop('_source_ok','priority','publication_year').write.mode('overwrite').parquet(destination.as_uri())
+        return
+    # Spark still computes and verifies every row. Use a local writer on Windows
+    # so Hadoop's native winutils binaries are not a publishing dependency.
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    columns = [name for name in clean.columns if name not in {'_source_ok', 'priority', 'publication_year'}]
+    table = pa.Table.from_pylist([{name: row[name] for name in columns} for row in rows])
+    destination.mkdir(exist_ok=True)
+    pq.write_table(table, destination / 'part-00000.parquet')
+
+
 def run_pipeline(run_id):
     bootstrap()
     with Session.begin() as db:
@@ -46,15 +64,18 @@ def run_pipeline(run_id):
     try:
         start=time.perf_counter();path,original,input_count=prepare()
         stage('原始来源与模式准备',start,inputRows=input_count)
-        os.environ.setdefault('SPARK_LOCAL_IP','127.0.0.1');os.environ['PYSPARK_PYTHON']=sys.executable
+        configure_local_spark()
         spark=(SparkSession.builder.master('local[2]').appName('UrbanRuralResearchCleaning').config('spark.ui.enabled','false').config('spark.driver.bindAddress','127.0.0.1').config('spark.sql.shuffle.partitions','4').config('spark.sql.session.timeZone','UTC').getOrCreate())
         spark.sparkContext.setLogLevel('ERROR')
         schema=T.StructType([T.StructField(f,T.StringType(),True) for f in FIELDS]+[T.StructField('_source_ok',T.BooleanType(),False)])
         staging=[]
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding='utf-8').splitlines():
             row=json.loads(line);row['_source_ok']=evidence_ok(row)
             staging.append({k:str(row[k]) if k!='_source_ok' and row.get(k) is not None else row.get(k) for k in FIELDS+['_source_ok']})
-        df=spark.createDataFrame(staging,schema)
+        out=ROOT/'data/warehouse'/run_id
+        out.mkdir(parents=True,exist_ok=True)
+        df=read_json_frame(spark, staging, out/'verified-staging.jsonl', schema)
+        update_run(run_id,current_stage='Spark 类型、口径与来源校验')
         start=time.perf_counter()
         df,valid=normalize_and_validate(df)
         # Outside the formal period is archived, never counted as a cleaning error.
@@ -71,62 +92,50 @@ def run_pipeline(run_id):
         rows=[r.asDict() for r in cleaned]
         start=time.perf_counter()
         core_rows=[r for r in rows if r['scope']=='core']
-        wide=[];structures=[];sources_by_url={s['url']:dict(s) for s in original['sources']}
-        for r in rows:
-            if r['source_url'] not in sources_by_url:
-                sid=int(hashlib.sha256(r['source_url'].encode()).hexdigest()[:12],16)
-                sources_by_url[r['source_url']]={'id':sid,'title':'官方年鉴采集表','table':r['source_locator'],'coverage':str(r['year']),'indicator':r['indicator'],'url':r['source_url'],'localFile':r['source_file'],'sha256':r['source_sha256'],'checked':datetime.now().date().isoformat()}
-        source_ids={u:s['id'] for u,s in sources_by_url.items()}
-        for city in original['meta']['cities']:
-            for year in range(2020,2026):
-                selected=[r for r in core_rows if r['city']==city and r['region']==city and r['year']==year and r['frequency']=='annual' and r['statistic']=='level']
-                record={'city':city,'year':year,'sourceIds':[]}
-                for population,prefix in [('城镇','urban'),('农村','rural')]:
-                    for indicator,suffix in [('可支配收入','Income'),('消费支出','Consumption')]:
-                        match=next((r for r in selected if r['population']==population and r['indicator']==indicator),None)
-                        if match:record[prefix+suffix]=match['value'];record['sourceIds'].append(source_ids[match['source_url']])
-                if all(k in record for k in ['urbanIncome','ruralIncome','urbanConsumption','ruralConsumption']):wide.append(record)
-                for r in selected:
-                    if r['indicator'].startswith(('收入来源/','消费构成/')):
-                        structures.append({'city':city,'year':year,'group':r['population'],'kind':'income' if r['indicator'].startswith('收入来源/') else 'consumption','category':r['indicator'].split('/',1)[1],'value':r['value'],'sourceId':source_ids[r['source_url']]})
-        if len(wide)!=24:raise ValueError(f'Core city-year panel is incomplete ({len(wide)}/24); publication aborted')
-        weights=score_records(wide)
+        panel=build_panel(rows, original)
+        wide=panel[0]
         stage('研究期指标与固定熵权计算',start,cityYearObservations=len(wide),populationYearObservations=len(wide)*2)
-        start=time.perf_counter();model=clustering(spark,wide)
+        start=time.perf_counter();model=clustering(spark,wide,out/'model-input.jsonl')
         stage('Spark MLlib 探索性聚类与轮廓评估',start,samples=model['sampleCount'],selectedK=model['selectedK'],silhouette=round(model['silhouette'],6))
         core_level=[r for r in core_rows if r['region']==r['city'] and r['frequency']=='annual' and r['statistic']=='level']
         totals_count=sum(r['indicator'] in ['可支配收入','消费支出'] and r['population'] in ['城镇','农村'] for r in core_level)
         structure_count=sum(r['indicator'].startswith('消费构成/') and r['population'] in ['城镇','农村'] for r in core_level)
-        spec=json.loads((ROOT/'config/research.json').read_text())
+        spec=json.loads((ROOT/'config/research.json').read_text(encoding='utf-8'))
         quality={'runId':run_id,'engine':f'Apache Spark {spark.version}','executionMode':'local[2]（单机）','rawRows':input_count,'validBeforeDedup':valid_before,'cleanedRows':len(rows),'coreFactRows':len(core_rows),'auxiliaryFactRows':len(rows)-len(core_rows),'historicalExcluded':historical,'rejectedRows':len(rejected),'duplicateVersions':valid_before-len(rows),'sourceConflictKeys':len(conflicts),'targetRows':spec['targetRows'],'targetReached':len(core_rows)>=spec['targetRows'],'countDefinition':spec['countDefinition'],'teacherSampleDefinitionConfirmed':spec['sampleDefinitionConfirmed'],'coreCoverage':{'actual':totals_count,'expected':96,'percent':totals_count/96*100},'consumptionStructureCoverage':{'actual':structure_count,'expected':384,'percent':structure_count/384*100},'imputedRows':0,'independentCityYearCount':len(wide),'populationYearCount':len(wide)*2,'warnings':['价格等辅助数据不计入收支核心事实达标数','未对缺失值虚构填补；真实疫情异常不自动剔除']}
         if not quality['targetReached']:quality['warnings'].append(f'核心事实记录尚未达到8000条，当前{len(core_rows)}条')
-        snapshot={**original,'records':wide,'national':[r for r in original['national'] if 2020<=r['year']<=2025],'structure':structures,'sources':list(sources_by_url.values()),'meta':{**original['meta'],'startYear':2020,'endYear':2025,'defaultStart':2020,'defaultEnd':2025,'weights':weights,'calibration':'2020—2025 年四市 24 条城市年度观测固定定标','structureYears':sorted({s['year'] for s in structures}),'datasetVersion':run_id,'transport':'MySQL → FastAPI','researchWindow':'2020—2025'},'quality':quality,'clustering':model}
-        start=time.perf_counter();out=ROOT/'data/warehouse'/run_id;out.mkdir(parents=True,exist_ok=True)
-        clean.drop('_source_ok','priority','publication_year').write.mode('overwrite').parquet(str(out/'facts.parquet'))
+        storage='SQLite' if settings.uses_sqlite else 'MySQL'
+        snapshot=build_snapshot(original,panel,quality,model,f'{storage} → FastAPI')
+        start=time.perf_counter()
+        update_run(run_id,current_stage='Parquet / CSV 导出与数据库事务入库')
+        export_parquet(clean, rows, out/'facts.parquet')
         with (out/'facts_clean.csv').open('w',encoding='utf-8-sig',newline='') as f:
             w=csv.DictWriter(f,fieldnames=[k for k in rows[0] if k not in ['_source_ok']]);w.writeheader();w.writerows({k:v for k,v in r.items() if k!='_source_ok'} for r in rows)
-        (out/'quality.json').write_text(json.dumps(quality,ensure_ascii=False,indent=2))
-        (out/'clustering.json').write_text(json.dumps(model,ensure_ascii=False,indent=2))
-        (out/'rejected.json').write_text(json.dumps([json_safe(r.asDict()) for r in rejected],ensure_ascii=False,indent=2))
+        (out/'quality.json').write_text(json.dumps(quality,ensure_ascii=False,indent=2),encoding='utf-8')
+        (out/'clustering.json').write_text(json.dumps(model,ensure_ascii=False,indent=2),encoding='utf-8')
+        (out/'rejected.json').write_text(json.dumps([json_safe(r.asDict()) for r in rejected],ensure_ascii=False,indent=2),encoding='utf-8')
         with Session.begin() as db:
+            saved=db.get(DatasetSnapshot,'research',with_for_update=True)
+            if saved and saved.version != run_id:
+                preserve_current_release(db, saved)
             db.execute(delete(Observation))
             columns=set(Observation.__table__.columns.keys())
             for begin in range(0,len(rows),1000):db.add_all(Observation(**{k:v for k,v in {**r,'dataset_version':run_id}.items() if k in columns}) for r in rows[begin:begin+1000])
             for r in versions:db.add(SourceVersion(observation_key=r['key'],run_id=run_id,payload=r.asDict()))
             for r in rejected:db.add(QualityIssue(run_id=run_id,kind='invalid_or_out_of_scope',observation_key=r['key'],details=json_safe(r.asDict())))
             for r in conflicts:db.add(QualityIssue(run_id=run_id,kind='source_value_conflict',observation_key=r['key'],details=json_safe(r.asDict())))
-            saved=db.get(DatasetSnapshot,'research')
-            if saved:saved.payload=snapshot;saved.version=run_id;saved.updated_at=now()
-            else:db.add(DatasetSnapshot(name='research',version=run_id,payload=snapshot))
+            published_at = now()
+            if saved:saved.payload=snapshot;saved.version=run_id;saved.updated_at=published_at
+            else:db.add(DatasetSnapshot(name='research',version=run_id,payload=snapshot,updated_at=published_at))
+            register_release(db, run_id, len(rows), published_at)
         published=ROOT/'data/processed/v2';published.mkdir(parents=True,exist_ok=True)
         for filename in ['facts_clean.csv','quality.json','clustering.json','rejected.json']:
             temp=published/(filename+'.tmp');shutil.copyfile(out/filename,temp);temp.replace(published/filename)
-        stage('Parquet / CSV 导出与 MySQL 事务入库',start,writtenRows=len(rows))
+        stage('Parquet / CSV 导出与数据库事务入库',start,writtenRows=len(rows))
         update_run(run_id,status='succeeded',current_stage='完成',finished_at=now(),summary=quality,stages=list(stages))
         print(json.dumps({'status':'succeeded','cleaned':len(rows),'core':len(core_rows),'targetReached':quality['targetReached']},ensure_ascii=False),flush=True)
-    except Exception:
+    except Exception as exc:
         traceback.print_exc()
-        update_run(run_id,status='failed',current_stage='失败',finished_at=now(),error='清洗或发布运行异常；请检查当前数据版本与本地运行日志',stages=list(stages))
+        update_run(run_id,status='failed',current_stage='失败',finished_at=now(),error=f'{type(exc).__name__}：{str(exc).splitlines()[0][:160] if str(exc) else "无额外信息"}。详情见 .runtime/pipeline-{run_id}.log',stages=list(stages))
         raise
     finally:
         if spark:spark.stop()

@@ -10,13 +10,20 @@ from fastapi.staticfiles import StaticFiles
 from sqlalchemy import select,func,text
 from sqlalchemy.orm import Session as DbSession
 from .bootstrap import bootstrap
-from .config import ROOT
+from .config import ROOT,settings
+from .chat import router as chat_router
 from .database import get_db,Session
 from .models import Observation,DatasetSnapshot,PipelineRun,QualityIssue,now
+from .publication import seed_local_dashboard
+from .publication_history import router as publication_router
+from .uploads import interrupt_jobs, router as uploads_router
 
 @asynccontextmanager
 async def lifespan(app):
     bootstrap()
+    interrupt_jobs()
+    if settings.uses_sqlite:
+        seed_local_dashboard()
     # A killed process must not remain falsely marked as running after restart.
     with Session.begin() as db:
         for job in db.scalars(select(PipelineRun).where(PipelineRun.status.in_(['running','queued']))):
@@ -24,6 +31,9 @@ async def lifespan(app):
     yield
 
 app=FastAPI(title='城乡之间研究数据 API',version='2.0.0',lifespan=lifespan)
+app.include_router(uploads_router)
+app.include_router(chat_router)
+app.include_router(publication_router)
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_methods=['GET','POST'],allow_headers=['Content-Type'])
 Db=Annotated[DbSession,Depends(get_db)]
 lock=threading.Lock()
@@ -37,7 +47,7 @@ def snapshot(db):
 def health(db:Db):
     db.execute(text('SELECT 1'))
     row=db.get(DatasetSnapshot,'research')
-    return {'status':'ok','database':'MySQL','datasetVersion':row.version if row else None,'facts':db.scalar(select(func.count()).select_from(Observation))}
+    return {'status':'ok','database':'SQLite' if settings.uses_sqlite else 'MySQL','datasetVersion':row.version if row else None,'facts':db.scalar(select(func.count()).select_from(Observation))}
 
 @app.get('/api/research/scopes')
 def research_scopes():
@@ -99,7 +109,8 @@ def worker(run_id):
     try:
         log=ROOT/'.runtime'/f'pipeline-{run_id}.log';log.parent.mkdir(exist_ok=True)
         with log.open('w') as f:
-            process=subprocess.run([sys.executable,'-m','pipeline.run','--run-id',run_id],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,timeout=900)
+            python = str((ROOT / settings.spark_python).resolve()) if settings.spark_python else sys.executable
+            process=subprocess.run([python,'-X','utf8','-m','pipeline.run','--run-id',run_id],cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,timeout=900)
         if process.returncode:
             with Session.begin() as db:
                 row=db.get(PipelineRun,run_id)
@@ -122,3 +133,4 @@ def issues(db:Db):
     return [{'kind':i.kind,'key':i.observation_key,'details':i.details} for i in db.scalars(select(QualityIssue).where(QualityIssue.run_id==run_id).limit(100))]
 
 if (ROOT/'dist/index.html').exists():app.mount('/',StaticFiles(directory=ROOT/'dist',html=True),name='frontend')
+

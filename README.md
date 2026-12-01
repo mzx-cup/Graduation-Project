@@ -1,6 +1,6 @@
 # 城乡之间 · 收入与消费数据研究平台
 
-Vue 3 + TypeScript + Vite + SCSS + ECharts，FastAPI + MySQL，Python + **真实 PySpark 3.5.8** 数据管道。正式研究期为四大直辖市 2020—2025 年。前端现在通过 API 读取数据库；不会在服务出错时偷偷回退到静态演示数据。
+Vue 3 + TypeScript + Vite + SCSS + ECharts，FastAPI + SQLite / MySQL，Python + **真实 PySpark 3.5.8** 数据管道。正式研究期为四大直辖市 2020—2025 年。前端现在通过 API 读取数据库；不会在服务出错时偷偷回退到静态演示数据。
 
 ## 当前结果
 
@@ -14,51 +14,31 @@ Vue 3 + TypeScript + Vite + SCSS + ECharts，FastAPI + MySQL，Python + **真实
 完整进展、8000 条扩充方案及未完成项见 [第二版计划](docs/V2_PLAN.md)。
 
 ## 在本机启动
-
-环境：Node 22.12+，**Python 3.11、Java 17、MySQL 8**。本机项目虚拟环境与数据库已配置。
-
-可以双击根目录的 **启动项目.command**，或在终端执行：
-
-```bash
-cd "/Users/hachiware/VSCode/Graduation Project"
-.venv/bin/python scripts/manage.py start
+```powershell
+python main.py
 ```
 
-不要双击 `index.html`：Vue/TypeScript 源码需要 Vite 编译，API 需要 HTTP 服务。已为 `file:` 打开方式加入启动提示；本轮浏览器策略不允许访问本地文件，提示页尚未做实际浏览器验收。
+首次运行需要安装 Python 依赖和 Node.js 22.12+。当前机器已经具备启动依赖。入口会检查并构建前端、启动 FastAPI，然后自动打开浏览器。使用 `Ctrl+C` 停止。首页为 http://127.0.0.1:8000/，数据工程为 http://127.0.0.1:8000/#/pipeline，上传与清洗和 2026 年预测在数据工程页签内，API 文档为 http://127.0.0.1:8000/docs。
 
-- 前端：http://127.0.0.1:5173/
-- 数据工程：http://127.0.0.1:5173/#/pipeline
-- 挖掘分析：http://127.0.0.1:5173/#/mining
-- API 文档：http://127.0.0.1:8000/docs
+### 新机器安装与数据库配置
 
-项目使用独立的 MySQL 实例 `127.0.0.1:3307`，数据库为 `urban_rural_research`。本机项目实例按用户提供的 root 账号配置，凭据仅在被忽略的 `.env` 中，前端不包含数据库密码。原系统 MySQL 数据目录未改动。
-
-```bash
-.venv/bin/python scripts/manage.py status
-.venv/bin/python scripts/manage.py stop
+```powershell
+python -m pip install -r backend/requirements.lock.txt
 ```
 
-`stop` 只停止由此脚本启动且命令仍匹配的进程，不停止其他服务。当前联调过程中已启动的服务会被 `start` 检测并复用。
+默认使用 `.runtime/research.sqlite3`，首次启动从项目自带的 V2 清洗产物初始化正式研究看板。需要 MySQL 时，将 `.env.example` 复制为 `.env`，填入运行中的 MySQL 连接及密码。已有带 MySQL 密码的配置也会继续选择 MySQL。正式 Spark 作业需要相应的 Python、PySpark 和 Java 环境。可在 .env 中通过 SPARK_JAVA_HOME 指定 JDK 17，并用 SPARK_PYTHON 指定工作进程解释器。Windows 端的 Parquet 写出使用 PyArrow，清洗、去重与聚类由 Spark 执行。开发前端时可另开终端运行 `npm run dev`，Vite 默认转发到本机 8000 端口。
 
-## 新机器安装 / 使用其他 MySQL
+### 上传与清洗
 
-```bash
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -r backend/requirements.lock.txt
-npm ci
-cp .env.example .env
+- 接受 UTF-8 或 GB18030 的 CSV，以及 XLSX 首张工作表。单文件 5 MB、20,000 行、200 个序列。可从页面下载模板。
+- 年度表需要年份和数值列，可带城市、区县、城乡、指标与单位。Ollama 用表头和少量样例识别字段。Python 将字段映射应用到整表，统一年份和数值格式，去掉完全重复的记录并报告无法核实的数值。同一组合下每年一条记录。
+- 清洗阶段会在页面自动更新。任务结果和字段映射保存在 `upload_cleaning_job`，清洗记录保存在 `uploaded_dataset`。入库后自动刷新 ECharts 和结果表，也可重新打开历史数据。正式看板使用已发布的研究事实。
+- 预测以 2026 年前至少三年实际观测做线性回归，展示预测值和相对最后一个训练年度的变化。2026 年及之后的实测值可同图展示。
+- [Ollama Windows 下载](https://ollama.com/download/windows)。模型默认 `qwen2.5:1.5b`，可在 `.env` 中用 `OLLAMA_MODEL` 换成已安装的标签。Ollama 使用回环地址 `127.0.0.1:11434`，负责上传时的字段识别，也可以解读选定序列。模型服务不可用时任务会提示失败。
+
+```powershell
+ollama pull qwen2.5:1.5b
 ```
-
-在 `.env` 中填写已存在的 MySQL 地址、端口、账号、密码和项目数据库名。`manage.py` 不会自动初始化或修改其他 MySQL 数据目录。配置好运行中的数据库后：
-
-```bash
-.venv/bin/python -m backend.bootstrap
-.venv/bin/python -m pipeline.run
-npm run build
-.venv/bin/python -m uvicorn backend.app:app --host 127.0.0.1 --port 8000
-```
-
-生产构建可直接由 FastAPI 提供：http://127.0.0.1:8000/ 。开发时另开终端 `npm run dev`；Vite 将 `/api` 转发到本机8000端口。`npm run preview` 单独使用时没有 API 代理，请用 FastAPI 验证完整构建。Spark 在本机 `local[2]` 运行，未部署多节点集群。
 
 ## 数据与复现
 
@@ -159,3 +139,23 @@ S0备份为 `backups/v3_s0/20261126-013540/`；已实际恢复到独立MySQL测�
 - 续跑/缺口摘要：`data/manifests/s2_collection_summary.json`
 
 新增PDF依赖已进入`backend/requirements.lock.txt`，新环境按原安装步骤安装即可。macOS Vision只用于需要新增OCR时；已归档OCR可直接跨平台解析。`/api/research/scopes`的`s2`字段明确是离线草稿及SHA校验，业务API历史查询、V3事务发布和前端双范围仍在后续阶段实施。
+
+区县地图使用阿里云 DataV GeoAtlas 的四个直辖市区县边界（public/geo），与已发布事实按城市及区县名匹配。灰色标示缺测。地图边界与研究统计期可能不同，出现区划更名时需核对口径。
+
+### 本地数据问答
+
+右下角「数据问答」可流式对话，支持正式研究及已清洗的上传数据。正式研究默认使用看板城市和年份筛选，提问中明确写出的城市或年份会覆盖相应筛选。支持市级收支、已发布区县记录、部分结构指标及 2026 年线性外推。精确查值和单序列两年比较由后端直接查询或计算。
+
+聊天模型由 OLLAMA_CHAT_MODEL 配置，清洗仍使用 OLLAMA_MODEL。省略聊天模型时使用 OLLAMA_MODEL。后端通过本机 Ollama 端口生成回复。Vulkan 运行库可用时，通过 OLLAMA_VULKAN=1 启用独显。
+
+#### Windows 项目解释器
+
+如果电脑安装了多个 Python，请在 PyCharm 中将项目解释器设为 .venv\Scripts\python.exe。main.py 在检测到该环境时会自动用它启动。依赖应安装进同一个解释器。
+
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock.txt
+    .\.venv\Scripts\python.exe main.py
+
+#### 深度分析
+
+悬浮窗的「深度分析」默认开启。项目通过 OLLAMA_THINKING_MODEL 选择支持思考的模型，例如 qwen3:4b，普通对话仍用 OLLAMA_CHAT_MODEL。请先向本地 Ollama 下载相应标签。深度回答适合排序、同比、城乡差距、收支关系与缺测分析；界面可展开后端核算的数据表。等待时间会随模型、上下文和问题复杂度变化。

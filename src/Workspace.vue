@@ -7,7 +7,6 @@ import {
   ArrowRight,
   Download,
   CalendarDays,
-  ChevronDown,
   RotateCcw,
   SlidersHorizontal,
   Check,
@@ -34,6 +33,7 @@ import ChartCard from "./components/ChartCard.vue";
 import ChartView from "./components/ChartView.vue";
 import KpiCard from "./components/KpiCard.vue";
 import * as charts from "./charts";
+import TopicCharts from "./components/TopicCharts.vue";
 import {
   avg,
   colors,
@@ -439,6 +439,9 @@ const dataTab = ref("records"),
   tablePage = ref(1),
   sortKey = ref<keyof RecordRow>("year"),
   sortDir = ref(1);
+watch(() => route.path === "/data" ? route.query.tab : undefined, (tab) => {
+  if (tab === "sources") dataTab.value = "sources";
+}, {immediate: true});
 const tableRows = computed(() =>
   store.rows
     .filter((r) => `${r.city} ${r.year}`.includes(query.value.trim()))
@@ -573,7 +576,7 @@ watch(
         <p>{{ heading.description }}</p>
       </div>
       <div class="intro-actions">
-        <button class="button subtle report-button" @click="exportReport">
+        <RouterLink v-if="page === 'overview'" to="/brief" class="button subtle">研究简报</RouterLink><button class="button subtle report-button" @click="exportReport">
           <FileText :size="15" />导出简报</button
         ><button class="button primary" @click="exportCsv">
           <Download :size="15" />导出数据
@@ -581,6 +584,10 @@ watch(
       </div>
     </section>
 
+    <div v-if="store.pointFocus && page !== 'methods'" class="point-filter-chip">
+      图表筛选 · {{ store.selected.join('、') }} · {{ store.start }}—{{ store.end }}
+      <button type="button" @click="store.undoPointFocus">撤销</button>
+    </div>
     <section
       v-if="page !== 'methods'"
       class="filter-bar glass"
@@ -606,7 +613,7 @@ watch(
             <option v-for="y in allYears" :key="y" :value="y">
               {{ y }}
             </option></select
-          ><ChevronDown :size="12" />
+          >
         </div>
       </div>
       <div class="filter-divider"></div>
@@ -653,8 +660,7 @@ watch(
         :aria-pressed="store.start === 2020 && store.end === 2025"
         @click="applyWindow(2020, 2025)"
       >
-        2020—2025 <small>任务书研究期</small></button
-
+        2020—2025 <small>任务书研究期</small>
       </button>
     </div>
 
@@ -696,7 +702,7 @@ watch(
             ></template
           ><ChartView
             :option="incomeChart"
-            label="四市城乡人均可支配收入趋势折线图"
+            label="四市城乡人均可支配收入趋势折线图" :trace="{ metric: '可支配收入', unit: '元/人' }"
           /><template #footer
             ><span class="line-key solid"></span>城镇居民
             <span class="line-key dashed"></span>农村居民<span
@@ -770,6 +776,31 @@ watch(
             >查看评价方法 <ArrowRight :size="13" /></RouterLink
           ><template #footer>固定定标 · 非官方排名</template></ChartCard
         >
+      </div>
+      <div class="section-caption overview-section">
+        <span><span class="tiny-dot"></span>消费趋势与消费率</span>
+        <RouterLink to="/consumption" class="text-link">查看消费分析 <ArrowRight :size="13" /></RouterLink>
+      </div>
+      <div class="dashboard-grid">
+        <ChartCard class="span-6" title="城乡居民消费趋势" subtitle="所选城市与年份 · 元 / 人">
+          <ChartView :option="consumptionChart" label="城乡居民人均消费支出趋势" :trace="{ metric: '消费支出', unit: '元/人' }" />
+        </ChartCard>
+        <ChartCard class="span-6" title="城乡消费支出同比" subtitle="按所选城市汇总 · %">
+          <ChartView :option="consumptionGrowthChart" label="城乡人均消费支出同比" unit="%" />
+        </ChartCard>
+        <ChartCard class="span-6" title="城镇居民消费率" subtitle="消费支出占可支配收入的比例">
+          <ChartView :option="urbanRateChart" label="城镇居民消费率走势" unit="%" />
+        </ChartCard>
+        <ChartCard class="span-6" title="农村居民消费率" subtitle="消费支出占可支配收入的比例">
+          <ChartView :option="ruralRateChart" label="农村居民消费率走势" unit="%" />
+        </ChartCard>
+      </div>
+      <div class="section-caption overview-section">
+        <span><span class="tiny-dot"></span>区县与预测</span>
+      </div>
+      <div class="overview-links">
+        <RouterLink class="glass overview-link" to="/district-map"><span><strong>区县地图</strong><small>按城市、年份和指标查看已发布区县数据</small></span><ArrowRight :size="18" /></RouterLink>
+        <RouterLink class="glass overview-link" to="/pipeline?tab=forecast"><span><strong>2026 年预测</strong><small>查看历史走势、外推值和本地 AI 解读</small></span><ArrowRight :size="18" /></RouterLink>
       </div>
       <section class="insight-bar glass">
         <div class="insight-icon"><Sparkles :size="19" /></div>
@@ -869,7 +900,7 @@ watch(
             ></template
           ><ChartView
             :option="page === 'income' ? incomeChart : consumptionChart"
-            label="城乡人均收支年度趋势" /></ChartCard
+            label="城乡人均收支年度趋势" :trace="{ metric: page === 'income' ? '可支配收入' : '消费支出', unit: '元/人' }" /></ChartCard
         ><ChartCard
           class="span-4"
           title="农村居民年度增长率"
@@ -1471,7 +1502,7 @@ watch(
           </h2>
           <p>重庆 · 北京 · 上海 · 天津</p>
           <div class="research-tags">
-            <span>任务书研究期 2020—2025</span><span>Spark · MySQL · FastAPI</span
+            <span>任务书研究期 2020—2025</span><span>Spark · SQL · FastAPI</span
             ><span>官方统计数据</span>
           </div>
         </div>
@@ -1543,7 +1574,7 @@ watch(
           </p>
           <p>
             年鉴图片由人工读取，不能宣称完全无误。原始 CSV
-            保留；Python与真实Spark执行清洗，MySQL保存发布快照，FastAPI提供网站数据。
+            保留；Python与真实Spark执行清洗，数据库保存发布快照，FastAPI提供网站数据。
           </p>
           <RouterLink to="/data" class="text-link"
             >查看数据与来源 <ArrowRight :size="13"
@@ -1563,6 +1594,7 @@ watch(
         </section>
       </div>
     </template>
+    <TopicCharts v-if="['income','consumption','gap','correlation','evaluation'].includes(page)" :topic="page" />
     <footer class="workspace-footer">
       <span
         >城乡之间

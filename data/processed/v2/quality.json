@@ -1,6 +1,6 @@
 {
-  "runId": "698891f2-e733-47c2-bb76-c78a924de4b3",
-  "engine": "Apache Spark 3.5.8",
+  "runId": "d9f358bd-097b-4524-b67d-8c8e589fc6c5",
+  "engine": "Apache Spark 4.0.1",
   "executionMode": "local[2]（单机）",
   "rawRows": 769,
   "validBeforeDedup": 657,

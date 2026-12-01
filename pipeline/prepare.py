@@ -4,7 +4,7 @@ from pathlib import Path
 from backend.config import ROOT
 
 def prepare(output_path=None):
-    payload=json.loads((ROOT/'public/data/dashboard.json').read_text())
+    payload=json.loads((ROOT/'public/data/dashboard.json').read_text(encoding='utf-8'))
     sources={s['id']:s for s in payload['sources']}
     records=[]
     source_groups=[(range(2013,2018),[1,4,7,10]),(range(2018,2025),[3,6,9,12])]
@@ -18,10 +18,10 @@ def prepare(output_path=None):
     # New collectors write this same schema. Published values only; no generated
     # growth rates, interpolation, duplicated vintage counts or synthetic samples.
     for file in sorted((ROOT/'data/staging').glob('*.jsonl')):
-        for line in file.read_text().splitlines():
+        for line in file.read_text(encoding='utf-8').splitlines():
             if line.strip():records.append(json.loads(line))
     out=Path(output_path) if output_path else ROOT/'data/warehouse/staging.jsonl';out.parent.mkdir(parents=True,exist_ok=True)
-    out.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records))
+    out.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in records),encoding='utf-8')
     return out,payload,len(records)
 
 def make(city,year,population,indicator,value,source,locator,scope,unit='元/人',statistic='level'):

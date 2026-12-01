@@ -1,0 +1,149 @@
+.companion {
+  display: inline-block;
+  position: relative;
+  width: 1em;
+  height: 1em;
+  color: #14365c;
+  --companion-light: #dff8ff;
+  --companion-mid: #90c9ff;
+  --companion-deep: #558ad8;
+  --companion-face: #eaf9ff;
+  --companion-shade: #715bce;
+  --companion-cheeks: #f994ae;
+
+  .companion-shadow {
+    position: absolute; left: 18%; bottom: 2%; width: 64%; height: 12%;
+    opacity: .6; border-radius: 50%; background: radial-gradient(ellipse, #2f4b7770, transparent 73%);
+  }
+  .companion-body, .companion-head {
+    position: absolute; left: 50%;
+    transform: translateX(-50%);
+    background: linear-gradient(148deg,var(--companion-light),var(--companion-mid) 56%,var(--companion-deep));
+    box-shadow: inset .025em .025em .035em #fff9, inset -.025em -.03em .045em #27448220;
+  }
+  .companion-body {
+    bottom: 9%; width: 48%; height: 41%; border-radius: 44% 44% 40% 40%;
+    .companion-belly {
+      position: absolute; bottom: 15%; left: 30%; width: 40%; height: 32%;
+      border-radius: 45%; background: var(--companion-face); opacity: .85;
+    }
+  }
+  .companion-foot {
+    position: absolute; bottom: -7%; width: 36%; height: 22%; border-radius: 60% 60% 45% 45%;
+    background: var(--companion-deep); box-shadow: inset 0 .018em .02em #fff5;
+  }
+  .companion-foot-left { left: -5%; }
+  .companion-foot-right { right: -5%; }
+  .companion-head {
+    top: 24%; width: 75%; height: 51%; border-radius: 33% 33% 37% 37%;
+    transform-origin: 50% 75%;
+  }
+  .companion-ear {
+    position: absolute; top: 33%; width: 14%; height: 38%;
+    border-radius: 50%; background: var(--companion-deep);
+    box-shadow: inset .015em .02em .02em #fff7;
+  }
+  .companion-ear-left { left: -10%; }
+  .companion-ear-right { right: -10%; }
+  .companion-top {
+    position: absolute; width: 6%; height: 26%; left: 47%; top: -18%; background: var(--companion-deep);
+    &::after {
+      content: ""; position: absolute; width: .13em; height: .13em; border-radius: 50%; left: 50%; top: -.06em;
+      transform: translateX(-50%); background: radial-gradient(circle at 35% 30%,#fff,var(--companion-shade) 64%);
+    }
+  }
+  .companion-face {
+    position: absolute; inset: 18% 10% 15%; border-radius: 38%;
+    display:flex; align-items:center; justify-content:center; gap: 27%; background:
+      radial-gradient(ellipse at 13% 69%,var(--companion-cheeks),transparent 15%),
+      radial-gradient(ellipse at 87% 69%,var(--companion-cheeks),transparent 15%),
+      var(--companion-face);
+    box-shadow: inset 0 .018em .028em #30629a29;
+  }
+  .companion-eye {
+    width: 11%; height: 32%; border-radius: 60%; background: currentColor;
+    box-shadow: inset .015em .016em 0 #f0f8ff9a;
+  }
+  .companion-smile {
+    position: absolute; width: 15%; height: 15%; bottom: 20%; left: 42.5%;
+    border-radius: 0 0 50% 50%; border-bottom: .022em solid currentColor;
+  }
+}
+.companion--cat {
+  --companion-light: #fff2e0; --companion-mid: #ffc1a3; --companion-deep: #d78b92;
+  --companion-face: #fff2e7; --companion-cheeks: #fb9dbe; color: #683548;
+  .companion-head { border-radius: 43% 43% 37% 37%; }
+  .companion-top { display: none; }
+  .companion-ear { width: 29%; height: 54%; top: -24%; border-radius: 85% 14% 43% 26%; background: var(--companion-mid); }
+  .companion-ear-left { left: 4%; transform: rotate(-18deg); }
+  .companion-ear-right { right: 4%; transform: scaleX(-1) rotate(-18deg); }
+  .companion-ear::after { content:""; position:absolute; inset: 20% 22% 19% 24%; border-radius: inherit; background:#f596a9; }
+}
+.companion--sprout {
+  --companion-light: #efffe3; --companion-mid: #a5dd94; --companion-deep: #5aaf85;
+  --companion-face: #f3ffe5; --companion-cheeks: #ecae9c; color: #254b3d;
+  .companion-head { border-radius: 49% 45% 41% 42%; }
+  .companion-ear { display:none; }
+  .companion-top { width: 5%; height: 32%; top: -24%; background:#67a777; }
+  .companion-top::before,.companion-top::after {
+    content:""; position:absolute; top:-13%; width:.24em;height:.14em;
+    border-radius: 85% 18%; background: linear-gradient(145deg,#dcfba6,#68b781);
+  }
+  .companion-top::before { right: -25%; transform:rotate(26deg) scaleX(-1); }
+  .companion-top::after { left: 48%; transform:rotate(-28deg); }
+}
+.companion-launcher {
+  position: fixed;
+  z-index: 59;
+  inset: auto 24px 22px auto;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 96px;
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  .companion { font-size: 77px; filter: drop-shadow(0 3px 8px #152b553a); transition: transform .23s ease; }
+  &:hover .companion, &:focus-visible .companion { transform: translateY(-4px) rotate(-7deg); }
+  &:active .companion { transform: scale(.92); }
+  .companion-caption {
+    min-width: 74px; padding: 4px 8px; border-radius: 99px;
+    font-size: 11px; font-weight: 650; border: 1px solid var(--line);
+    background: var(--glass-strong); backdrop-filter: blur(12px);
+    box-shadow: 0 4px 12px #26456e2b;
+  }
+}
+.chat-avatar .companion { font-size: 37px; }
+.chat-companion-picker {
+  border: 0; margin: 2px 0 0; padding: 7px 0 1px;
+  legend { color: var(--secondary); font-size: 11px; }
+  .chat-companion-options { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+  label {
+    display: grid !important; justify-items: center; gap: 0 !important; min-width: 0;
+    position: relative; border: 1px solid var(--line); border-radius: 12px;
+    padding: 3px 2px 6px; cursor: pointer; background: var(--hover);
+  }
+  label:has(input:checked) { border-color: var(--blue); background: var(--input); color: var(--blue); }
+  label:has(input:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+  input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .companion { font-size: 39px; }
+  .chat-companion-name { color: inherit; font-size: 11px; white-space: nowrap; }
+}
+[data-motion="on"] {
+  .companion-launcher .companion-head, .chat-avatar .companion-head { animation: companion-bob 3.4s ease-in-out infinite; }
+  .companion-launcher .companion-eye, .chat-avatar .companion-eye { animation: companion-blink 5.5s ease-in-out infinite; }
+  .companion--active .companion-head { animation-duration: .84s !important; }
+}
+@keyframes companion-bob {
+  0%,100% { transform: translateX(-50%) translateY(0) rotate(-3deg); }
+  50% { transform: translateX(-50%) translateY(-9%) rotate(4deg); }
+}
+@keyframes companion-blink {
+  0%,46%,52%,100% { transform: scaleY(1); }
+  48%,50% { transform: scaleY(.12); }
+}
+@media (max-width: 760px) {
+  .companion-launcher { right: 10px; bottom: calc(77px + env(safe-area-inset-bottom)); width: 76px; }
+  .companion-launcher .companion { font-size: 61px; }
+}
+

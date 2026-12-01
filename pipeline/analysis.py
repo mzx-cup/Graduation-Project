@@ -1,8 +1,7 @@
 import math
 from collections import Counter
-from pyspark.ml.clustering import KMeans
-from pyspark.ml.evaluation import ClusteringEvaluator
-from pyspark.ml.feature import StandardScaler,VectorAssembler
+
+from .spark_io import read_json_frame
 
 def score_records(records):
     keys=['urbanIncome','ruralIncome','urbanConsumption','ruralConsumption','incomeRatio','consumptionRatio']
@@ -22,13 +21,18 @@ def score_records(records):
         r['score']=sum(normalized[k][i]*weights[k] for k in keys)*100
     return weights
 
-def clustering(spark,records):
+def clustering(spark,records,input_path):
+    from pyspark.ml.clustering import KMeans
+    from pyspark.ml.evaluation import ClusteringEvaluator
+    from pyspark.ml.feature import StandardScaler,VectorAssembler
+
     rows=[]
     for r in records:
         for pop,prefix in [('城镇','urban'),('农村','rural')]:
             income=r[prefix+'Income'];consumption=r[prefix+'Consumption']
             rows.append({'city':r['city'],'year':r['year'],'population':pop,'income':float(income),'consumption':float(consumption),'consumption_rate':float(consumption/income*100)})
-    data=spark.createDataFrame(rows)
+    data=read_json_frame(spark, rows, input_path,
+                         'city STRING, year INT, population STRING, income DOUBLE, consumption DOUBLE, consumption_rate DOUBLE')
     assembled=VectorAssembler(inputCols=['income','consumption','consumption_rate'],outputCol='raw_features').transform(data)
     scaler=StandardScaler(inputCol='raw_features',outputCol='features',withMean=True,withStd=True).fit(assembled)
     scaled=scaler.transform(assembled).cache()

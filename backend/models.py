@@ -1,5 +1,6 @@
 from datetime import datetime,timezone
 from sqlalchemy import String,Integer,Float,JSON,Text,DateTime,Index
+from sqlalchemy.dialects.mysql import LONGTEXT
 from sqlalchemy.orm import Mapped,mapped_column
 from .database import Base
 def now():return datetime.now(timezone.utc).replace(tzinfo=None)
@@ -59,3 +60,24 @@ class QualityIssue(Base):
     kind:Mapped[str]=mapped_column(String(80))
     observation_key:Mapped[str|None]=mapped_column(String(64),nullable=True)
     details:Mapped[dict]=mapped_column(JSON)
+
+
+class UploadedDataset(Base):
+    __tablename__='uploaded_dataset'
+    id:Mapped[str]=mapped_column(String(36),primary_key=True)
+    filename:Mapped[str]=mapped_column(String(255))
+    created_at:Mapped[datetime]=mapped_column(DateTime,default=now)
+    row_count:Mapped[int]=mapped_column(Integer)
+    rows_json:Mapped[str]=mapped_column(Text().with_variant(LONGTEXT(),'mysql'))
+    interpretation:Mapped[str|None]=mapped_column(Text,nullable=True)
+
+
+class UploadCleaningJob(Base):
+    __tablename__ = 'upload_cleaning_job'
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    filename: Mapped[str] = mapped_column(String(255))
+    stage: Mapped[str] = mapped_column(String(24))
+    model: Mapped[str] = mapped_column(String(160))
+    report: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    error: Mapped[str | None] = mapped_column(Text, nullable=True)

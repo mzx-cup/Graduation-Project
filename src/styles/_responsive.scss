@@ -185,48 +185,6 @@
   }
 }
 @media (max-width: 1000px) {
-  .app-shell {
-    --side-width: 72px;
-  }
-  .sidebar {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  .brand {
-    padding: 0 8px;
-    gap: 0;
-  }
-  .brand-text,
-  .side-label,
-  .nav-link > span,
-  .nav-chevron,
-  .side-art,
-  .side-footer > .status-dot {
-    display: none;
-  }
-  .side-divider {
-    margin: 20px 10px;
-  }
-  .nav-link {
-    justify-content: center;
-    padding: 0;
-    gap: 0;
-  }
-  .side-footer {
-    font-size: 0;
-    .icon-button {
-      display: none;
-    }
-  }
-  .sidebar-bottom {
-    padding: 0;
-  }
-  .main-shell {
-    margin-left: 106px;
-  }
-  .sidebar-collapsed {
-    --side-width: 72px;
-  }
   .span-8 {
     grid-column: span 8;
   }
@@ -321,17 +279,18 @@
     overflow: visible;
     .brand,
     .side-divider,
+    .side-footer,
     .sidebar-bottom {
       display: none;
     }
-    > nav {
+    .sidebar-scroll > nav {
       display: flex;
       flex: 1;
       min-width: 0;
       align-items: center;
       justify-content: space-around;
     }
-    > nav:last-of-type {
+    .sidebar-scroll > nav:last-of-type {
       flex: 0.65;
       border-left: 1px solid var(--line);
       margin-left: 4px;

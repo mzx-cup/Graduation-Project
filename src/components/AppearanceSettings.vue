@@ -116,12 +116,12 @@ function backdrop(event: MouseEvent) {
     <div class="motion-preference">
       <Activity :size="18" />
       <div>
-        <strong>交互动画</strong>
+        <strong>高动效</strong>
         <p>
           {{
             ui.systemReduced
               ? "系统已开启减少动态效果，将优先遵循系统设置。"
-              : "数字渐变、图表过渡与环境光缓缓流动。"
+              : "启用侧栏弹性过渡、图表入场和流动反光。"
           }}
         </p>
       </div>
@@ -129,7 +129,7 @@ function backdrop(event: MouseEvent) {
         class="switch"
         role="switch"
         :aria-checked="ui.motion"
-        aria-label="交互动画"
+        aria-label="高动效"
         @click="ui.motion = !ui.motion"
       >
         <span></span>

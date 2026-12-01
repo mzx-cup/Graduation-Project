@@ -10,22 +10,22 @@
   "standardization": "StandardScaler withMean=True, withStd=True",
   "sampleCount": 48,
   "selectedK": 3,
-  "silhouette": 0.8533853836919065,
+  "silhouette": 0.8533853836919064,
   "candidates": [
     {
       "k": 2,
-      "silhouette": 0.7767620040239906,
-      "sse": 48.88416460522424,
+      "silhouette": 0.7660696832636068,
+      "sse": 49.132513375451936,
       "clusterSizes": {
-        "0": 36,
-        "1": 12
+        "0": 35,
+        "1": 13
       },
       "eligible": true
     },
     {
       "k": 3,
-      "silhouette": 0.8533853836919065,
-      "sse": 17.759982338941967,
+      "silhouette": 0.8533853836919064,
+      "sse": 17.759982338941963,
       "clusterSizes": {
         "2": 6,
         "0": 30,
@@ -35,13 +35,13 @@
     },
     {
       "k": 4,
-      "silhouette": 0.7560668539617715,
-      "sse": 9.46960477563169,
+      "silhouette": 0.7742276846794053,
+      "sse": 15.550384011813751,
       "clusterSizes": {
-        "2": 6,
-        "0": 16,
-        "3": 14,
-        "1": 12
+        "2": 30,
+        "0": 6,
+        "1": 5,
+        "3": 7
       },
       "eligible": true
     }
@@ -52,7 +52,7 @@
       "count": 30,
       "income": 41713.666666666664,
       "consumption": 28247.0,
-      "consumptionRate": 67.86701503767198,
+      "consumptionRate": 67.86701503767199,
       "populationCounts": {
         "城镇": 12,
         "农村": 18

@@ -36,42 +36,6 @@
   opacity: 0;
   transform: translateY(-5px);
 }
-.sidebar-collapsed {
-  --side-width: 72px;
-  .sidebar {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  .brand {
-    padding: 0 8px;
-    gap: 0;
-  }
-  .brand-text,
-  .side-label,
-  .nav-link > span,
-  .nav-chevron,
-  .side-art,
-  .side-footer > .status-dot {
-    display: none;
-  }
-  .side-divider {
-    margin: 20px 10px;
-  }
-  .nav-link {
-    justify-content: center;
-    padding: 0;
-    gap: 0;
-  }
-  .side-footer {
-    font-size: 0;
-    .icon-button {
-      margin: auto;
-    }
-  }
-  .sidebar-bottom {
-    padding: 0;
-  }
-}
 [data-theme="dark"] {
   .nav-link.router-link-active {
     background: linear-gradient(115deg, #2d487340, #334d7c25);

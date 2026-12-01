@@ -215,12 +215,15 @@
   gap: 1px;
   padding-left: 3px;
   border-left: 1px solid var(--line);
+  flex-shrink: 0;
 }
 .chart-tool,
 .expand-button {
-  height: 24px;
-  width: 24px;
-  border-radius: 7px;
+  height: 22px;
+  width: 22px;
+  min-height: 0;
+  padding: 0;
+  border-radius: 6px;
   opacity: 0.55;
 }
 .chart-card:hover .chart-tool,

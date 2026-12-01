@@ -5,7 +5,7 @@ from .config import ROOT
 CONFIG=ROOT/'config/research.json'
 
 def load_research(path:Path=CONFIG):
-    spec=json.loads(path.read_text());scopes=spec['researchScopes']
+    spec=json.loads(path.read_text(encoding='utf-8'));scopes=spec['researchScopes']
     if spec['defaultScope']!='formal':raise ValueError('Formal acceptance must remain the default')
     for key in ['formal','extended']:
         s=scopes[key]

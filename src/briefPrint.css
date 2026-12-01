@@ -1,0 +1,38 @@
+@page {
+  size: A4;
+  margin: 16mm 17mm 17mm;
+  @bottom-right {
+    content: "第 " counter(page) " 页";
+    font: 9pt "Microsoft YaHei", sans-serif;
+    color: #526780;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #142943;
+  background: white;
+  font: 10.5pt/1.65 "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+}
+h1, h2, h3, p, figure { margin: 0; }
+.report-heading { border-top: 3pt solid #175d85; padding: 10pt 0 11pt; }
+.report-heading p, .report-context { color: #526780; }
+h1 { font-size: 26pt; line-height: 1.35; margin: 4pt 0 7pt; }
+h2 { font-size: 15pt; line-height: 1.45; }
+h3 { font-size: 10.5pt; margin-bottom: 4pt; break-after: avoid; }
+.report-entry { border-top: 1pt solid #a6b8ca; padding-top: 12pt; margin: 10pt 0 20pt; }
+.report-entry-header { break-inside: avoid; break-after: avoid; }
+.report-kind { color: #175d85; font-size: 9pt; margin-bottom: 3pt; }
+.report-context { margin: 5pt 0; overflow-wrap: anywhere; }
+.report-value { margin: 3pt 0; }
+figure { margin: 9pt 0 11pt; break-inside: avoid; }
+figure img { display: block; max-width: 100%; max-height: 89mm; object-fit: contain; margin: auto; border: 1px solid #c6d3e1; }
+.report-analysis, .report-note { margin: 10pt 0; }
+.report-analysis { padding-left: 10pt; border-left: 2pt solid #4f8fae; }
+.report-prose { white-space: pre-wrap; overflow-wrap: anywhere; orphans: 3; widows: 3; }
+.report-prose + .report-prose { margin-top: 5pt; }
+.report-annotation { margin: 4pt 0 7pt; break-inside: avoid; }
+.report-annotation a { color:#125a81; overflow-wrap:anywhere; }
+.report-source { margin-top: 10pt; padding-top: 6pt; border-top: 1px solid #c6d3e1; break-inside: avoid; overflow-wrap: anywhere; }
+.report-source p { font-size: 9pt; }
+.report-source a { color: #125a81; }

@@ -11,6 +11,7 @@ export const useDataStore = defineStore("data", () => {
     end = ref(2025),
     selected = ref(["重庆", "北京", "上海", "天津"]);
   const benchmark = ref(false);
+  const pointFocus = ref<{ cities:string[]; start:number; end:number } | null>(null);
   const { dark } = storeToRefs(useUiStore());
   const years = computed(() =>
     Array.from(
@@ -34,7 +35,7 @@ export const useDataStore = defineStore("data", () => {
       dataset.value = await api<Dataset>('/api/dashboard');
       start.value=Math.max(dataset.value.meta.startYear,start.value);end.value=Math.min(dataset.value.meta.endYear,end.value);
     } catch (e) {
-      error.value = `后端数据加载失败，请检查 API 与 MySQL 服务。${e instanceof Error ? e.message : ""}`;
+      error.value = `后端数据加载失败，请检查 API 与数据库连接。${e instanceof Error ? e.message : ""}`;
     } finally {
       loading.value = false;
     }
@@ -49,7 +50,19 @@ export const useDataStore = defineStore("data", () => {
       );
     }
   }
+  function focusPoint(city: string, year?: number) {
+    pointFocus.value ??= {cities:[...selected.value],start:start.value,end:end.value};
+    selected.value = [city];
+    if (year && dataset.value && year >= dataset.value.meta.startYear && year <= dataset.value.meta.endYear)
+      start.value = end.value = year;
+  }
+  function undoPointFocus() {
+    if (!pointFocus.value) return;
+    ({cities:selected.value,start:start.value,end:end.value} = pointFocus.value);
+    pointFocus.value = null;
+  }
   function reset() {
+    pointFocus.value = null;
     start.value = dataset.value?.meta.defaultStart??2020;
     end.value = dataset.value?.meta.defaultEnd??2025;
     selected.value = ["重庆", "北京", "上海", "天津"];
@@ -69,6 +82,9 @@ export const useDataStore = defineStore("data", () => {
     latest,
     load,
     toggleCity,
+    pointFocus,
+    focusPoint,
+    undoPointFocus,
     reset,
   };
 });

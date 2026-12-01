@@ -1,10 +1,13 @@
 <script setup lang="ts">
-import { computed, onMounted, onBeforeUnmount } from "vue";
+import { nextTick, computed, onMounted, onBeforeUnmount } from "vue";
 import { useRoute } from "vue-router";
 import { useDataStore } from "./store";
 import { useUiStore } from "./ui";
 import AppearanceSettings from "./components/AppearanceSettings.vue";
 import ToastStack from "./components/ToastStack.vue";
+import PointDrawer from "./components/PointDrawer.vue";
+import LocalChat from "./components/LocalChat.vue";
+import LiquidRefraction from "./components/LiquidRefraction.vue";
 import {
   LayoutDashboard,
   ChartNoAxesCombined,
@@ -25,12 +28,14 @@ import {
   SlidersHorizontal,
   Workflow,
   Network,
+  Map,
 } from "lucide-vue-next";
 import { ref } from "vue";
 const store = useDataStore(),
   ui = useUiStore(),
   route = useRoute(),
   collapsed = ref(false);
+const sidebar = ref<HTMLElement | null>(null);
 const nav = [
   {
     path: "overview",
@@ -72,6 +77,8 @@ const current = computed(
       { path: "data", label: "数据与来源" },
       { path: "methods", label: "研究方法" },
       {path:'pipeline',label:'数据工程'},
+      {path:'brief',label:'研究简报'},
+      {path:'district-map',label:'区县地图'},
     ].find((n) => route.path === `/${n.path}`)?.label ?? "数据概览",
 );
 // Keep pointer lighting on a small composited layer; read layout only on entry/scroll.
@@ -84,6 +91,36 @@ function clearReflection() {
   reflectedPanel = null;
   cancelAnimationFrame(reflectionFrame);
   reflectionFrame = 0;
+}
+let themeChanging = false;
+async function toggleTheme(event: MouseEvent) {
+  if (themeChanging) return;
+  if (!ui.motionEnabled || !document.startViewTransition) {
+    store.dark = !store.dark;
+    return;
+  }
+  const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+  const x = event.detail ? event.clientX : rect.left + rect.width / 2;
+  const y = event.detail ? event.clientY : rect.top + rect.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth-x), Math.max(y, innerHeight-y));
+  themeChanging = true;
+  const root = document.documentElement;
+  root.classList.add("theme-ripple");
+  try {
+    const transition = document.startViewTransition(async () => {
+      store.dark = !store.dark;
+      await nextTick();
+    });
+    await transition.ready;
+    root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+radius+"px at "+x+"px "+y+"px)"]},
+      {duration:590,easing:"cubic-bezier(.23,.68,.29,1)",pseudoElement:"::view-transition-new(root)"});
+    await transition.finished;
+  } catch {
+    // The document may become hidden during the transition.
+  } finally {
+    themeChanging = false;
+    root.classList.remove("theme-ripple");
+  }
 }
 function reflect(event: PointerEvent) {
   if (!ui.motionEnabled || ui.glass === "quiet" || event.pointerType === "touch") return;
@@ -123,7 +160,9 @@ onMounted(store.load);
     <div class="ambient-scene" aria-hidden="true">
       <span></span><span></span><span></span>
     </div>
-    <aside class="sidebar glass">
+    <LiquidRefraction v-if="sidebar && ui.glass === 'liquid' && ui.motionEnabled" :surface="sidebar" />
+    <aside ref="sidebar" class="sidebar glass liquid-navigation">
+      <div id="sidebar-navigation" class="sidebar-scroll">
       <RouterLink to="/overview" class="brand" aria-label="城乡之间首页"
         ><div class="brand-mark"><span></span><span></span><span></span></div>
         <div class="brand-text">
@@ -148,6 +187,7 @@ onMounted(store.load);
       <div class="side-divider"></div>
       <div class="side-label">研究支持 <span>RESOURCES</span></div>
       <nav aria-label="研究支持">
+        <RouterLink to="/district-map" class="nav-link" title="区县地图"><Map :size="18" :stroke-width="1.7"/><span>区县地图</span></RouterLink>
         <RouterLink to="/pipeline" class="nav-link" title="数据工程"><Workflow :size="18" :stroke-width="1.7"/><span>数据工程</span></RouterLink>
         <RouterLink to="/data" class="nav-link" title="数据与来源"
           ><Table2 :size="18" :stroke-width="1.7" /><span
@@ -176,11 +216,15 @@ onMounted(store.load);
             >探索研究框架 <ArrowUpRight :size="13"
           /></RouterLink>
         </div>
-        <div class="side-footer">
-          <span class="status-dot"></span> 四大直辖市 · 数据观测
+      </div>
+      </div>
+      <div class="side-footer">
+          <span class="side-footer-label"><span class="status-dot"></span> 四大直辖市 · 数据观测</span>
           <button
             class="icon-button"
             :aria-label="collapsed ? '展开侧栏' : '收起侧栏'"
+            :aria-expanded="!collapsed"
+            aria-controls="sidebar-navigation"
             @click="collapsed = !collapsed"
           >
             <PanelLeftOpen v-if="collapsed" :size="15" /><PanelLeftClose
@@ -188,7 +232,6 @@ onMounted(store.load);
               :size="15"
             />
           </button>
-        </div>
       </div>
     </aside>
     <div class="main-shell">
@@ -214,7 +257,7 @@ onMounted(store.load);
           ><button
             class="icon-button theme-toggle"
             :aria-label="store.dark ? '切换浅色主题' : '切换深色主题'"
-            @click="store.dark = !store.dark"
+            @click="toggleTheme"
           >
             <Sun v-if="!store.dark" :size="18" /><Moon
               v-else
@@ -228,12 +271,12 @@ onMounted(store.load);
           ><span class="avatar" title="毕业设计 · 研究工作台">研</span>
         </div>
       </header>
-      <main v-if="store.loading" class="loading-state">
+      <main v-if="store.loading && !['/pipeline', '/district-map', '/brief'].includes(route.path)" class="loading-state">
         <div class="loading-orb"></div>
         <h2>正在整理城乡数据</h2>
         <p>让每一个数字都有据可循</p>
       </main>
-      <main v-else-if="store.error" class="loading-state">
+      <main v-else-if="store.error && !['/pipeline', '/district-map', '/brief'].includes(route.path)" class="loading-state">
         <h2>暂时无法加载数据</h2>
         <p>{{ store.error }}</p>
         <button class="button primary" @click="store.load">重新加载</button>
@@ -245,5 +288,7 @@ onMounted(store.load);
     </div>
     <AppearanceSettings />
     <ToastStack />
+    <LocalChat />
+    <PointDrawer />
   </div>
 </template>

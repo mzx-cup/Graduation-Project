@@ -1,15 +1,25 @@
 import { computed, onScopeDispose, ref, watch } from "vue";
+import type { ChartPoint, ChartQuestion } from "./pointDetails";
+import type { ChartAnnotation } from "./chartAnnotations";
 import { defineStore } from "pinia";
 
+export type CompanionAppearance = "robot" | "cat" | "sprout";
+
 type Preferences = {
+  companion: CompanionAppearance;
   dark: boolean;
   glass: "liquid" | "quiet";
   motion: boolean;
 };
-const preferenceKey = "urban-rural:appearance:v2";
+const preferenceKey = "urban-rural:appearance:v3";
 function readPreferences(): Partial<Preferences> {
   try {
-    const value = JSON.parse(localStorage.getItem(preferenceKey) || "{}");
+    const current = localStorage.getItem(preferenceKey);
+    if (!current) {
+      const previous = JSON.parse(localStorage.getItem("urban-rural:appearance:v2") || "{}");
+      return { dark: previous?.dark, glass: previous?.glass };
+    }
+    const value = JSON.parse(current);
     return value && typeof value === "object" ? value : {};
   } catch {
     return {};
@@ -18,11 +28,15 @@ function readPreferences(): Partial<Preferences> {
 export const useUiStore = defineStore("ui", () => {
   const saved = readPreferences();
   const dark = ref(saved.dark === true);
+  const companion = ref<CompanionAppearance>(saved.companion === "cat" || saved.companion === "sprout" ? saved.companion : "robot");
   const glass = ref<"liquid" | "quiet">(
     saved.glass === "quiet" ? "quiet" : "liquid",
   );
   const motion = ref(saved.motion !== false);
   const settingsOpen = ref(false);
+  const pointSelection = ref<{ point: ChartPoint; options: ChartPoint[]; preview?: string; annotations?: ChartAnnotation[] } | null>(null);
+  const chartQuestion = ref<ChartQuestion | null>(null);
+  const chartAnalysisTitle = ref("");
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
   const systemReduced = ref(media.matches);
   function updateSystem(event: MediaQueryListEvent) {
@@ -32,7 +46,7 @@ export const useUiStore = defineStore("ui", () => {
   onScopeDispose(() => media.removeEventListener("change", updateSystem));
   const motionEnabled = computed(() => motion.value && !systemReduced.value);
   watch(
-    [dark, glass, motion, systemReduced],
+    [dark, glass, motion, systemReduced, companion],
     () => {
       const root = document.documentElement;
       root.dataset.theme = dark.value ? "dark" : "light";
@@ -43,6 +57,7 @@ export const useUiStore = defineStore("ui", () => {
           preferenceKey,
           JSON.stringify({
             dark: dark.value,
+            companion: companion.value,
             glass: glass.value,
             motion: motion.value,
           }),
@@ -76,9 +91,13 @@ export const useUiStore = defineStore("ui", () => {
   onScopeDispose(() => timers.forEach(clearTimeout));
   return {
     dark,
+    companion,
     glass,
     motion,
     settingsOpen,
+    chartQuestion,
+    chartAnalysisTitle,
+    pointSelection,
     systemReduced,
     motionEnabled,
     toasts,
