@@ -20,7 +20,7 @@ def generate(system, prompt, *, format=None, wait=False):
         }
         if format is not None:
             payload['format'] = format
-        response = httpx.post('http://127.0.0.1:11434/api/generate', timeout=180,
+        response = httpx.post(f'{settings.ollama_url}/api/generate', timeout=180,
                               trust_env=False, json=payload)
         response.raise_for_status()
         result = response.json()['response'].strip()

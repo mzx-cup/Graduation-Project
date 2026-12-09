@@ -20,6 +20,17 @@ python main.py
 
 首次运行需要安装 Python 依赖和 Node.js 22.12+。当前机器已经具备启动依赖。入口会检查并构建前端、启动 FastAPI，然后自动打开浏览器。使用 `Ctrl+C` 停止。首页为 http://127.0.0.1:8000/，数据工程为 http://127.0.0.1:8000/#/pipeline，上传与清洗和 2026 年预测在数据工程页签内，API 文档为 http://127.0.0.1:8000/docs。
 
+### 端口被占用时
+
+启动前 `main.py` 会先探测 `API_PORT`（默认 8000），按情况自动处理，不会再直接报 `[Errno 10048]`：
+
+- 该端口上跑着**本项目的旧实例**：直接复用，提示 `该项目已在运行` 并结束，不重复启动服务。
+- 端口被**其他程序**占用：打印占用进程与命令行，然后自动改用下一个空闲端口（如 8001）并提示实际地址。
+- 想**结束旧实例重新启动**（改了后端代码时用）：`python main.py --restart`。
+- 想**指定端口**：`python main.py --port 8001`，等价于在 `.env` 里设置 `API_PORT=8001`。
+
+只有属于本项目的进程（命令行含 `main.py`、`backend.app:app`）会被自动结束，其他程序一律不动。
+
 ### 新机器安装与数据库配置
 
 ```powershell
@@ -34,7 +45,7 @@ python -m pip install -r backend/requirements.lock.txt
 - 年度表需要年份和数值列，可带城市、区县、城乡、指标与单位。Ollama 用表头和少量样例识别字段。Python 将字段映射应用到整表，统一年份和数值格式，去掉完全重复的记录并报告无法核实的数值。同一组合下每年一条记录。
 - 清洗阶段会在页面自动更新。任务结果和字段映射保存在 `upload_cleaning_job`，清洗记录保存在 `uploaded_dataset`。入库后自动刷新 ECharts 和结果表，也可重新打开历史数据。正式看板使用已发布的研究事实。
 - 预测以 2026 年前至少三年实际观测做线性回归，展示预测值和相对最后一个训练年度的变化。2026 年及之后的实测值可同图展示。
-- [Ollama Windows 下载](https://ollama.com/download/windows)。模型默认 `qwen2.5:1.5b`，可在 `.env` 中用 `OLLAMA_MODEL` 换成已安装的标签。Ollama 使用回环地址 `127.0.0.1:11434`，负责上传时的字段识别，也可以解读选定序列。模型服务不可用时任务会提示失败。
+- [Ollama Windows 下载](https://ollama.com/download/windows)。模型默认 `qwen2.5:1.5b`，可在 `.env` 中用 `OLLAMA_MODEL` 换成已安装的标签。Ollama 默认使用回环地址 `127.0.0.1:11434`（本机端口被占用或保留时，可在 `.env` 中设置 `OLLAMA_PORT`），负责上传时的字段识别，也可以解读选定序列。模型服务不可用时任务会提示失败。
 
 ```powershell
 ollama pull qwen2.5:1.5b

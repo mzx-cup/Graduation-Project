@@ -42,8 +42,8 @@ class Turn(BaseModel):
 class ChatInput(BaseModel):
     messages: list[Turn] = Field(min_length=1, max_length=9)
     cities: list[City] = Field(default_factory=lambda: list(CITIES), min_length=1, max_length=4)
-    start: int = Field(default=2020, ge=2020, le=2025)
-    end: int = Field(default=2025, ge=2020, le=2025)
+    start: int = Field(default=2020, ge=2013, le=2025)
+    end: int = Field(default=2025, ge=2013, le=2025)
     upload_id: UUID | None = None
     deep: bool = False
     chart: str | None = Field(default=None, max_length=8000)
@@ -321,7 +321,7 @@ def chat(payload: ChatInput, db: Annotated[Session, Depends(get_db)]):
                         if thinking:
                             settings_payload['model'] = model_name()
                             yield event('meta', scope=context['范围'], model=model_name(), method='model', thinking=True)
-                    async with client.stream('POST', 'http://127.0.0.1:11434/api/chat', json=settings_payload) as response:
+                    async with client.stream('POST', f'{settings.ollama_url}/api/chat', json=settings_payload) as response:
                         response.raise_for_status()
                         wrote_answer = False
                         async for line in response.aiter_lines():
@@ -349,8 +349,16 @@ def chat(payload: ChatInput, db: Annotated[Session, Depends(get_db)]):
                             return
                         else:
                             raise ValueError('incomplete model stream')
-        except (httpx.HTTPError, ValueError) as exc:
-            yield event('error', message=f'本地模型回复中断，请确认 {model} 可用后重试。')
+        except (httpx.ConnectError, httpx.ConnectTimeout):
+            yield event('error', message=f'无法连接本机 Ollama（端口 {settings.ollama_port}），请检查服务是否已启动。')
+        except httpx.HTTPStatusError as exc:
+            if exc.response.status_code == 404:
+                name = settings_payload['model']
+                yield event('error', message=f'Ollama 未找到模型 {name}，请确认已安装该标签。')
+            else:
+                yield event('error', message=f'Ollama 请求失败（HTTP {exc.response.status_code}），请查看本地服务日志。')
+        except (httpx.HTTPError, ValueError):
+            yield event('error', message='Ollama 未完成本轮回复，请重试或查看本地服务日志。')
         finally:
             lock.release()
 

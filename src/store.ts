@@ -7,7 +7,7 @@ export const useDataStore = defineStore("data", () => {
   const dataset = ref<Dataset | null>(null);
   const loading = ref(true),
     error = ref("");
-  const start = ref(2020),
+  const start = ref(2013),
     end = ref(2025),
     selected = ref(["重庆", "北京", "上海", "天津"]);
   const benchmark = ref(false);

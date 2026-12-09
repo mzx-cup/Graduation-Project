@@ -10,7 +10,7 @@ from backend.publication import build_panel,build_snapshot
 from backend.database import Session
 from backend.bootstrap import bootstrap
 from backend.models import Observation,DatasetSnapshot,PipelineRun,SourceVersion,QualityIssue,now
-from backend.publication_history import preserve_current_release, register_release
+from backend.publication_history import archive_path, preserve_current_release, register_release
 from pipeline.prepare import prepare
 from pipeline.analysis import clustering
 from pipeline.spark_io import configure_local_spark, read_json_frame
@@ -62,7 +62,17 @@ def run_pipeline(run_id):
         update_run(run_id,stages=list(stages),current_stage=name,status='running')
         print(json.dumps(stages[-1],ensure_ascii=False),flush=True)
     try:
-        start=time.perf_counter();path,original,input_count=prepare()
+        start=time.perf_counter()
+        with Session() as db:
+            active=db.get(DatasetSnapshot,'research')
+            reviewed=bool(active and active.payload.get('quality',{}).get('reviewedRelease'))
+            reviewed_archive=archive_path(active.version) if reviewed else None
+            expected=active.payload['quality']['cleanedRows'] if reviewed else None
+        if reviewed and reviewed_archive is None:
+            raise ValueError('已核实发布版本缺少事实存档')
+        path,original,input_count=prepare(reviewed_csv=reviewed_archive)
+        if reviewed and input_count!=expected:
+            raise ValueError('已核实发布版本事实存档条数不一致')
         stage('原始来源与模式准备',start,inputRows=input_count)
         configure_local_spark()
         spark=(SparkSession.builder.master('local[2]').appName('UrbanRuralResearchCleaning').config('spark.ui.enabled','false').config('spark.driver.bindAddress','127.0.0.1').config('spark.sql.shuffle.partitions','4').config('spark.sql.session.timeZone','UTC').getOrCreate())
@@ -77,10 +87,12 @@ def run_pipeline(run_id):
         df=read_json_frame(spark, staging, out/'verified-staging.jsonl', schema)
         update_run(run_id,current_stage='Spark 类型、口径与来源校验')
         start=time.perf_counter()
-        df,valid=normalize_and_validate(df)
+        df,valid=normalize_and_validate(df, "extended" if reviewed else "formal")
         # Outside the formal period is archived, never counted as a cleaning error.
-        historical=df.filter(F.col('year')<2020).count()
-        rejected=df.filter((~valid)&F.coalesce(~(F.col('year')<2020),F.lit(True))).collect()
+        historical=0 if reviewed else df.filter(F.col('year')<2020).count()
+        rejected=df.filter(~valid if reviewed else ((~valid)&F.coalesce(~(F.col('year')<2020),F.lit(True)))).collect()
+        if reviewed and rejected:
+            raise ValueError(f'已核实事实复验失败：{len(rejected)} 条')
         good=df.filter(valid).cache();valid_before=good.count()
         stage('Spark 类型、口径与来源校验',start,validRows=valid_before,rejectedRows=len(rejected),historicalExcluded=historical)
         start=time.perf_counter()
@@ -91,9 +103,14 @@ def run_pipeline(run_id):
         stage('Spark 唯一键去重与版本选择',start,uniqueRows=len(cleaned),duplicateVersions=valid_before-len(cleaned),conflictKeys=len(conflicts))
         rows=[r.asDict() for r in cleaned]
         start=time.perf_counter()
+        if reviewed and len(rows)!=expected:
+            raise ValueError('已核实事实复验后业务键数量不一致')
         core_rows=[r for r in rows if r['scope']=='core']
-        panel=build_panel(rows, original)
-        wide=panel[0]
+        if reviewed:
+            core_rows=[r for r in core_rows if r['year']>=2020 and r['frequency']=='annual'
+                       and r['region']==r['city'] and r['population'] in ('城镇','农村')]
+        panel=build_panel(rows, original, 2013 if reviewed else 2020)
+        wide=[r for r in panel[0] if r['year']>=2020]
         stage('研究期指标与固定熵权计算',start,cityYearObservations=len(wide),populationYearObservations=len(wide)*2)
         start=time.perf_counter();model=clustering(spark,wide,out/'model-input.jsonl')
         stage('Spark MLlib 探索性聚类与轮廓评估',start,samples=model['sampleCount'],selectedK=model['selectedK'],silhouette=round(model['silhouette'],6))
@@ -103,6 +120,9 @@ def run_pipeline(run_id):
         spec=json.loads((ROOT/'config/research.json').read_text(encoding='utf-8'))
         quality={'runId':run_id,'engine':f'Apache Spark {spark.version}','executionMode':'local[2]（单机）','rawRows':input_count,'validBeforeDedup':valid_before,'cleanedRows':len(rows),'coreFactRows':len(core_rows),'auxiliaryFactRows':len(rows)-len(core_rows),'historicalExcluded':historical,'rejectedRows':len(rejected),'duplicateVersions':valid_before-len(rows),'sourceConflictKeys':len(conflicts),'targetRows':spec['targetRows'],'targetReached':len(core_rows)>=spec['targetRows'],'countDefinition':spec['countDefinition'],'teacherSampleDefinitionConfirmed':spec['sampleDefinitionConfirmed'],'coreCoverage':{'actual':totals_count,'expected':96,'percent':totals_count/96*100},'consumptionStructureCoverage':{'actual':structure_count,'expected':384,'percent':structure_count/384*100},'imputedRows':0,'independentCityYearCount':len(wide),'populationYearCount':len(wide)*2,'warnings':['价格等辅助数据不计入收支核心事实达标数','未对缺失值虚构填补；真实疫情异常不自动剔除']}
         if not quality['targetReached']:quality['warnings'].append(f'核心事实记录尚未达到8000条，当前{len(core_rows)}条')
+        if reviewed:
+            quality.update(reviewedRelease=True, auxiliaryFactRows=sum(r['scope']=='auxiliary' for r in rows),
+                           countDefinition='验收统计仅计 2020–2025 年市级城镇和农村年度收支事实。')
         storage='SQLite' if settings.uses_sqlite else 'MySQL'
         snapshot=build_snapshot(original,panel,quality,model,f'{storage} → FastAPI')
         start=time.perf_counter()

@@ -1,5 +1,5 @@
 from pathlib import Path
-from pydantic import SecretStr
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -13,6 +13,7 @@ class Settings(BaseSettings):
     sqlite_path:Path=ROOT/'.runtime'/'research.sqlite3'
     spark_java_home:Path|None=None
     spark_python:Path|None=None
+    ollama_port: int = Field(default=11434, ge=1, le=65535)
     ollama_model:str='qwen2.5:1.5b'
     ollama_chat_model:str|None=None
     ollama_thinking_model:str|None=None
@@ -21,6 +22,10 @@ class Settings(BaseSettings):
     api_host:str='127.0.0.1'
     api_port:int=8000
     model_config=SettingsConfigDict(env_file=ROOT/'.env',extra='ignore')
+    @property
+    def ollama_url(self):
+        return f'http://127.0.0.1:{self.ollama_port}'
+
     @property
     def uses_sqlite(self):
         backend=self.database_backend or ('mysql' if self.mysql_password is not None else 'sqlite')

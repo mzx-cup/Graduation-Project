@@ -10,3 +10,4 @@ __pycache__/
 data/warehouse/
 outputs/
 backups/
+pytest-of-*/

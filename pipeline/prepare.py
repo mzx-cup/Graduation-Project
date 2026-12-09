@@ -3,12 +3,19 @@ import csv,hashlib,json,re
 from pathlib import Path
 from backend.config import ROOT
 
-def prepare(output_path=None):
+def prepare(output_path=None, reviewed_csv=None):
     payload=json.loads((ROOT/'public/data/dashboard.json').read_text(encoding='utf-8'))
     sources={s['id']:s for s in payload['sources']}
     records=[]
     source_groups=[(range(2013,2018),[1,4,7,10]),(range(2018,2025),[3,6,9,12])]
     metrics=['urbanIncome','ruralIncome','urbanConsumption','ruralConsumption']
+    if reviewed_csv is not None:
+        with reviewed_csv.open(encoding='utf-8-sig', newline='') as source:
+            records = list(csv.DictReader(source))
+        out = Path(output_path) if output_path else ROOT/'data/warehouse/staging.jsonl'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(''.join(json.dumps(row, ensure_ascii=False)+'\n' for row in records),encoding='utf-8')
+        return out,payload,len(records)
     for r in payload['records']:
         for i,m in enumerate(metrics):
             sid=next((ids[i] for years,ids in source_groups if r['year'] in years),r['sourceIds'][0])

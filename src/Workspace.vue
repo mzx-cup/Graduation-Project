@@ -662,6 +662,14 @@ watch(
       >
         2020—2025 <small>任务书研究期</small>
       </button>
+      <button
+        v-if="(store.dataset?.meta.startYear ?? 2020) <= 2013"
+        :class="{ active: store.start === 2013 && store.end === 2025 }"
+        :aria-pressed="store.start === 2013 && store.end === 2025"
+        @click="applyWindow(2013, 2025)"
+      >
+        2013—2025 <small>含历史扩展</small>
+      </button>
     </div>
 
     <template v-if="page === 'overview'">

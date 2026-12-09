@@ -2,7 +2,7 @@ import csv,io,json,subprocess,sys,threading,uuid
 from contextlib import asynccontextmanager
 from datetime import datetime
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated,Literal
 from fastapi import FastAPI,Depends,HTTPException,Query,BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
@@ -66,7 +66,7 @@ def clusters(db:Db):return snapshot(db).payload['clustering']
 @app.get('/api/sources')
 def sources(db:Db):return snapshot(db).payload['sources']
 
-def query_facts(city=None,start=2020,end=2025,population=None,indicator=None,scope=None,region=None):
+def query_facts(city=None,start=2020,end=2025,population=None,indicator=None,scope=None,region=None,frequency=None):
     if start>end:raise HTTPException(422,'起始年份不能大于结束年份')
     q=select(Observation).where(Observation.year.between(start,end))
     if city:q=q.where(Observation.city==city)
@@ -74,25 +74,27 @@ def query_facts(city=None,start=2020,end=2025,population=None,indicator=None,sco
     if population:q=q.where(Observation.population==population)
     if indicator:q=q.where(Observation.indicator.contains(indicator,autoescape=True))
     if scope:q=q.where(Observation.scope==scope)
+    if frequency:q=q.where(Observation.frequency==frequency)
     return q.order_by(Observation.city,Observation.year,Observation.population,Observation.indicator,Observation.region,Observation.key)
 
 def serialize(row):return {c.name:getattr(row,c.name) for c in Observation.__table__.columns}
 
 @app.get('/api/observations')
-def observations(db:Db,city:str|None=None,start:int=Query(2020,ge=2020,le=2025),end:int=Query(2025,ge=2020,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,page:int=Query(1,ge=1),page_size:int=Query(50,ge=1,le=200)):
-    q=query_facts(city,start,end,population,indicator,scope,region)
+def observations(db:Db,city:str|None=None,start:int=Query(2020,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None,page:int=Query(1,ge=1),page_size:int=Query(50,ge=1,le=200)):
+    q=query_facts(city,start,end,population,indicator,scope,region,frequency)
     total=db.scalar(select(func.count()).select_from(q.order_by(None).subquery()))
     return {'items':[serialize(r) for r in db.scalars(q.offset((page-1)*page_size).limit(page_size))],'total':total,'page':page,'pageSize':page_size,'countDefinition':'指标事实记录，不是住户样本'}
 
 @app.get('/api/export')
-def export(db:Db,city:str|None=None,start:int=Query(2020,ge=2020,le=2025),end:int=Query(2025,ge=2020,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None):
-    rows=[serialize(r) for r in db.scalars(query_facts(city,start,end,population,indicator,scope,region))]
+def export(db:Db,city:str|None=None,start:int=Query(2020,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None):
+    rows=[serialize(r) for r in db.scalars(query_facts(city,start,end,population,indicator,scope,region,frequency))]
     fields=['city','region','year','period','frequency','population','indicator','value','unit','statistic','scope','source_url','source_locator','verification','dataset_version']
     def stream():
         yield '\ufeff';buffer=io.StringIO();writer=csv.DictWriter(buffer,fieldnames=fields,extrasaction='ignore');writer.writeheader();yield buffer.getvalue();buffer.seek(0);buffer.truncate(0)
         for row in rows:
             writer.writerow(row);yield buffer.getvalue();buffer.seek(0);buffer.truncate(0)
-    return StreamingResponse(stream(),media_type='text/csv; charset=utf-8',headers={'Content-Disposition':f'attachment; filename="research_facts_{start}_{end}.csv"','X-Record-Count':str(len(rows))})
+    label = frequency or 'all'
+    return StreamingResponse(stream(),media_type='text/csv; charset=utf-8',headers={'Content-Disposition':f'attachment; filename="research_facts_{start}_{end}_{label}.csv"','X-Record-Count':str(len(rows))})
 
 def run_dict(row):return {'id':row.id,'status':row.status,'startedAt':row.started_at.isoformat()+'Z','finishedAt':row.finished_at.isoformat()+'Z' if row.finished_at else None,'currentStage':row.current_stage,'stages':row.stages,'summary':row.summary,'error':row.error}
 

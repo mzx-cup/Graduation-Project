@@ -10,7 +10,7 @@ from .database import Session
 from .models import DatasetSnapshot, Observation
 
 
-def build_panel(rows, original):
+def build_panel(rows, original, start_year=2020):
     core_rows = [row for row in rows if row['scope'] == 'core']
     wide = []
     structures = []
@@ -26,7 +26,7 @@ def build_panel(rows, original):
             }
     source_ids = {url: source['id'] for url, source in sources_by_url.items()}
     for city in original['meta']['cities']:
-        for year in range(2020, 2026):
+        for year in range(start_year, 2026):
             selected = [
                 row for row in core_rows if row['city'] == city and row['region'] == city
                 and row['year'] == year and row['frequency'] == 'annual' and row['statistic'] == 'level'
@@ -49,14 +49,32 @@ def build_panel(rows, original):
                         'kind': 'income' if kind == '收入来源' else 'consumption',
                         'category': category, 'value': r['value'], 'sourceId': source_ids[r['source_url']],
                     })
-    if len(wide) != 24:
-        raise ValueError(f'Core city-year panel is incomplete ({len(wide)}/24); publication aborted')
-    weights = score_records(wide)
+    formal = [r for r in wide if r['year'] >= 2020]
+    if len(formal) != 24:
+        raise ValueError(f'Core city-year panel is incomplete ({len(formal)}/24); publication aborted')
+    weights = score_records(formal)
+    for r in wide:
+        if r['year'] >= 2020:
+            continue
+        r.update(incomeRatio=r['urbanIncome']/r['ruralIncome'],
+                 consumptionRatio=r['urbanConsumption']/r['ruralConsumption'],
+                 incomeGap=r['urbanIncome']-r['ruralIncome'],
+                 consumptionGap=r['urbanConsumption']-r['ruralConsumption'],
+                 urbanRate=r['urbanConsumption']/r['urbanIncome']*100,
+                 ruralRate=r['ruralConsumption']/r['ruralIncome']*100)
+        r['normalized'] = {}
+        for k in weights:
+            low = min(point[k] for point in formal)
+            high = max(point[k] for point in formal)
+            proportion = min(1, max(0, (r[k]-low)/(high-low))) if high != low else 0
+            r['normalized'][k] = 100 * (1-proportion if k.endswith('Ratio') else proportion)
+        r['score'] = sum(r['normalized'][k]*weight for k,weight in weights.items())
     return wide, structures, list(sources_by_url.values()), weights
 
 
 def build_snapshot(original, panel, quality, model, transport):
     wide, structures, sources, weights = panel
+    start_year = 2013 if quality.get('reviewedRelease') else 2020
     return {
         **original,
         'records': wide,
@@ -65,10 +83,10 @@ def build_snapshot(original, panel, quality, model, transport):
         'sources': sources,
         'meta': {
             **original['meta'],
-            'startYear': 2020, 'endYear': 2025, 'defaultStart': 2020, 'defaultEnd': 2025,
+            'startYear': start_year, 'endYear': 2025, 'defaultStart': start_year, 'defaultEnd': 2025,
             'weights': weights, 'calibration': '2020—2025 年四市 24 条城市年度观测固定定标',
             'structureYears': sorted({item['year'] for item in structures}),
-            'datasetVersion': quality['runId'], 'transport': transport, 'researchWindow': '2020—2025',
+            'datasetVersion': quality['runId'], 'transport': transport, 'researchWindow': f'{start_year}—2025',
         },
         'quality': quality,
         'clustering': model,
@@ -93,5 +111,5 @@ def seed_local_dashboard():
             row['year'] = int(row['year'])
             row['value'] = float(row['value'])
             db.add(Observation(**{key: row[key] for key in columns}, dataset_version=version))
-        snapshot = build_snapshot(original, build_panel(rows, original), quality, model, 'SQLite → FastAPI')
+        snapshot = build_snapshot(original, build_panel(rows, original, 2013 if quality.get('reviewedRelease') else 2020), quality, model, 'SQLite → FastAPI')
         db.add(DatasetSnapshot(name='research', version=version, payload=snapshot))
