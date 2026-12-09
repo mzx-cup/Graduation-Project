@@ -36,6 +36,8 @@ import * as charts from "./charts";
 import TopicCharts from "./components/TopicCharts.vue";
 import {
   avg,
+  avgOrNull,
+  growthPct,
   colors,
   fmt,
   pearson,
@@ -105,15 +107,34 @@ const metricDefs = [
 ];
 const kpis = computed(() =>
   metricDefs.map((m) => {
+    // 逐年均值；缺测年份保持 null，绝不折成 0，否则基期会被算成 0 而得到 Infinity。
     const series = store.years.map((y) =>
-      avg(store.rows.filter((r) => r.year === y).map((r) => r[m.key])),
+      avgOrNull(store.rows.filter((r) => r.year === y).map((r) => r[m.key])),
     );
+    // 基期取窗口内第一个有数据的年份（2013 目前无观测，会自动顺延到 2015）。
+    const baseIndex = series.findIndex((v) => v !== null);
+    let lastIndex = -1;
+    for (let i = series.length - 1; i >= 0; i -= 1) {
+      if (series[i] !== null) {
+        lastIndex = i;
+        break;
+      }
+    }
+    const sparkline = series.filter((v): v is number => v !== null);
     return {
       ...m,
-      value: series.at(-1) ?? 0,
-      series,
+      value: lastIndex >= 0 ? series[lastIndex]! : null,
+      series: sparkline,
       growth:
-        series.length > 1 ? (series.at(-1)! / series[0]! - 1) * 100 : null,
+        baseIndex >= 0 && lastIndex > baseIndex
+          ? growthPct(series[baseIndex], series[lastIndex])
+          : null,
+      // 只有一年有观测时增长率无定义，基期传 null 以便前端区分“单年观察”。
+      growthBase:
+        baseIndex >= 0 && lastIndex > baseIndex
+          ? store.years[baseIndex]!
+          : null,
+      partial: sparkline.length !== series.length,
     };
   }),
 );
@@ -297,30 +318,35 @@ const correlations = computed(() =>
     return { city, r: pearson(xs, ys), n: xs.length };
   }),
 );
-const avgRatio = computed(() => avg(store.latest.map((r) => r.incomeRatio)));
-const ratioChange = computed(
-  () =>
-    avg(
-      store.rows
-        .filter((r) => r.year === store.start)
-        .map((r) => r.incomeRatio),
-    ) - avgRatio.value,
-);
+const avgRatio = computed(() => avgOrNull(store.latest.map((r) => r.incomeRatio)));
+// 期初年份可能整年无观测（如 2013），此时相对差距变化无定义，返回 null 而不是拿 0 相减。
+const ratioChange = computed(() => {
+  const base = avgOrNull(
+    store.rows.filter((r) => r.year === store.start).map((r) => r.incomeRatio),
+  );
+  return base === null || avgRatio.value === null
+    ? null
+    : base - avgRatio.value;
+});
 const minRatioCity = computed(
   () => [...store.latest].sort((a, b) => a.incomeRatio - b.incomeRatio)[0],
 );
-const biggestRuralGrowth = computed(
-  () =>
-    store.selected
-      .map((city) => {
-        const rs = store.rows.filter((r) => r.city === city);
-        return {
-          city,
-          value: (rs.at(-1)!.ruralIncome / rs[0]!.ruralIncome - 1) * 100,
-        };
-      })
-      .sort((a, b) => b.value - a.value)[0]!,
-);
+const biggestRuralGrowth = computed(() => {
+  const ranked = store.selected
+    .map((city) => {
+      const rs = store.rows.filter((r) => r.city === city);
+      return {
+        city,
+        value: growthPct(
+          rs[0]?.ruralIncome ?? null,
+          rs.at(-1)?.ruralIncome ?? null,
+        ),
+      };
+    })
+    .filter((x): x is { city: string; value: number } => x.value !== null)
+    .sort((a, b) => b.value - a.value);
+  return ranked[0] ?? null;
+});
 const structureYearNote = computed(() => `${structureYear.value} 年结构截面，独立于趋势年份筛选；分项占比以分项合计为分母。缺少完整分类的城市留空，不填 0。`);
 function startChanged(event: Event) {
   store.start = Number((event.target as HTMLSelectElement).value);
@@ -401,11 +427,17 @@ function exportReport() {
       ``,
       ...kpis.value.map(
         (k) =>
-          `${k.label}：${fmt(k.value)} 元/人${k.growth === null ? "" : `；较期初累计变化 ${k.growth.toFixed(2)}%`}`,
+          `${k.label}：${k.value === null ? "—（本期无观测）" : `${fmt(k.value)} 元/人`}${
+            k.growth === null
+              ? ""
+              : `；较 ${k.growthBase} 年累计变化 ${k.growth.toFixed(2)}%`
+          }`,
       ),
       ``,
-      `${store.end} 年城乡收入比的所选城市简单均值：${avgRatio.value.toFixed(3)}`,
-      `较期初${ratioChange.value >= 0 ? "下降" : "上升"} ${Math.abs(ratioChange.value).toFixed(3)}`,
+      `${store.end} 年城乡收入比的所选城市简单均值：${avgRatio.value === null ? "—（本期无观测）" : avgRatio.value.toFixed(3)}`,
+      ratioChange.value === null
+        ? `较期初的相对差距变化：—（${store.start} 年无观测，无法计算）`
+        : `较期初${ratioChange.value >= 0 ? "下降" : "上升"} ${Math.abs(ratioChange.value).toFixed(3)}`,
       ``,
       `${store.end} 年探索性熵权综合评价（非官方排名）：`,
       ...ranking.value.map(
@@ -689,7 +721,9 @@ watch(
             label: k.label,
             value: k.value,
             growth: k.growth,
+            growthBase: k.growthBase,
             series: k.series,
+            partial: k.partial,
           }"
           :index="i"
           :start="store.start"
@@ -814,16 +848,15 @@ watch(
         <div class="insight-icon"><Sparkles :size="19" /></div>
         <div>
           <strong>数据里的小发现</strong>
-          <p>
-            {{ store.end }} 年，{{
-              minRatioCity?.city
-            }}的城乡收入比在所选城市中最低，为
-            <b>{{ minRatioCity?.incomeRatio.toFixed(2) }}</b
-            >；{{ biggestRuralGrowth.city }}农村收入较 {{ store.start }} 年{{
+          <p v-if="minRatioCity && biggestRuralGrowth">
+            {{ store.end }} 年，{{ minRatioCity.city }}的城乡收入比在所选城市中最低，为
+            <b>{{ minRatioCity.incomeRatio.toFixed(2) }}</b
+            >；{{ biggestRuralGrowth.city }}农村收入较期初{{
               biggestRuralGrowth.value >= 0 ? "增长" : "下降"
             }}
             <b>{{ Math.abs(biggestRuralGrowth.value).toFixed(1) }}%</b>。
           </p>
+          <p v-else>所选年份缺少可比观测，暂无法给出城乡收入比与农村收入变化。</p>
         </div>
         <RouterLink to="/gap" class="text-link"
           >深入探索 <ArrowUpRight :size="15"
@@ -871,7 +904,9 @@ watch(
             label: k.label,
             value: k.value,
             growth: k.growth,
+            growthBase: k.growthBase,
             series: k.series,
+            partial: k.partial,
           }"
           :index="page === 'income' ? i : i + 2"
           :start="store.start"
@@ -888,7 +923,9 @@ watch(
           <p>
             {{
               page === "income"
-                ? `所选城市 ${store.end} 年城乡收入比简单均值为 ${avgRatio.toFixed(2)}。收入比下降，表示相对差距收窄，不一定意味着绝对差额下降。`
+                ? avgRatio === null
+                  ? `${store.end} 年所选城市缺少观测，暂无法给出城乡收入比。`
+                  : `所选城市 ${store.end} 年城乡收入比简单均值为 ${avgRatio.toFixed(2)}。收入比下降，表示相对差距收窄，不一定意味着绝对差额下降。`
                 : "消费率反映消费支出与可支配收入的关系；结构图帮助比较支出方向，不能直接据此推断生活质量。"
             }}
           </p>
@@ -985,15 +1022,23 @@ watch(
       <section class="stat-strip glass">
         <div>
           <small>{{ store.end }} 年城乡收入比简单均值</small
-          ><strong>{{ avgRatio.toFixed(3) }}<em>倍</em></strong>
+          ><strong v-if="avgRatio !== null"
+            >{{ avgRatio.toFixed(3) }}<em>倍</em></strong
+          ><strong v-else>—</strong>
         </div>
         <div>
           <small>较 {{ store.start }} 年的相对差距变化</small
-          ><strong :class="ratioChange >= 0 ? 'positive' : 'negative'"
+          ><strong
+            v-if="ratioChange !== null"
+            :class="ratioChange >= 0 ? 'positive' : 'negative'"
             ><component
               :is="ratioChange >= 0 ? ArrowDownRight : ArrowUpRight"
               :size="25"
             />{{ Math.abs(ratioChange).toFixed(3) }}<em>倍</em></strong
+          ><strong v-else
+            >—<em
+              >{{ store.start }} 年无观测</em
+            ></strong
           >
         </div>
         <div class="strip-note">

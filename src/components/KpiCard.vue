@@ -13,11 +13,15 @@ import { useUiStore } from "../ui";
 const ui = useUiStore();
 const props = defineProps<{
   label: string;
-  value: number;
+  value: number | null;
   growth: number | null;
   series: number[];
   index: number;
   start: number;
+  /** 实际参与计算的基期年份（窗口内第一个有观测的年份），缺测时可能晚于 start。 */
+  growthBase?: number | null;
+  /** 窗口内存在缺测年份时为 true，用于提示读数并非全期覆盖。 */
+  partial?: boolean;
 }>();
 const displayed = ref(0);
 let frame = 0;
@@ -28,12 +32,13 @@ watch(
     const from = displayed.value,
       begin = performance.now();
     if (!ui.motionEnabled) {
-      displayed.value = value;
+      displayed.value = value ?? 0;
       return;
     }
+    const target = value ?? 0;
     function tick(now: number) {
       const t = Math.min((now - begin) / 700, 1);
-      displayed.value = from + (value - from) * (1 - (1 - t) ** 3);
+      displayed.value = from + (target - from) * (1 - (1 - t) ** 3);
       if (t < 1) frame = requestAnimationFrame(tick);
     }
     frame = requestAnimationFrame(tick);
@@ -42,14 +47,23 @@ watch(
 );
 onBeforeUnmount(() => cancelAnimationFrame(frame));
 const icons = [Wallet, Sprout, ShoppingBag, ShoppingCart];
+/** 增长率不可计算时的说明：区分“整期无数据”与“窗口内只有一年有观测”。 */
+const growthNote = computed(() => {
+  if (props.growth !== null) {
+    const base = props.growthBase ?? props.start;
+    return `较 ${base} 年累计变化`;
+  }
+  return props.value === null ? "本期无观测" : "窗口内仅一年有观测";
+});
 const points = computed(() => {
-  const ys = props.series,
-    lo = Math.min(...ys) * 0.96,
+  const ys = props.series;
+  if (ys.length < 2) return "";
+  const lo = Math.min(...ys) * 0.96,
     hi = Math.max(...ys) * 1.02;
   return ys
     .map(
       (y, i) =>
-        `${(i / (ys.length - 1 || 1)) * 280},${48 - ((y - lo) / (hi - lo || 1)) * 40}`,
+        `${(i / (ys.length - 1)) * 280},${48 - ((y - lo) / (hi - lo || 1)) * 40}`,
     )
     .join(" ");
 });
@@ -66,7 +80,10 @@ const points = computed(() => {
         <component :is="icons[index]" :size="20" :stroke-width="1.6" />
       </div>
     </div>
-    <div class="kpi-value">{{ fmt(displayed) }}<span>元 / 人</span></div>
+    <div class="kpi-value">
+      <template v-if="value !== null">{{ fmt(displayed) }}</template>
+      <template v-else>—</template><span>元 / 人</span>
+    </div>
     <div class="kpi-growth">
       <span
         v-if="growth !== null"
@@ -75,9 +92,7 @@ const points = computed(() => {
           :is="growth >= 0 ? ArrowUpRight : ArrowDownRight"
           :size="13"
         />{{ Math.abs(growth).toFixed(1) }}%</span
-      ><span>{{
-        growth === null ? "单年观察" : `较 ${start} 年累计变化`
-      }}</span>
+      ><span>{{ growthNote }}</span>
     </div>
     <svg
       class="sparkline"

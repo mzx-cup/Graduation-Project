@@ -12,6 +12,23 @@ export const fmt = (n: number, digits = 0) =>
   });
 export const avg = (xs: number[]) =>
   xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0;
+/** 平均值，但空集返回 null 而不是 0：缺测年份不能当作 0 参与后续比值计算。 */
+export const avgOrNull = (xs: number[]): number | null =>
+  xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : null;
+/**
+ * 累计变化百分比。基期为 0、缺失或非有限值时返回 null——
+ * 此时增长率在数学上无定义，必须显示为“不可计算”，不能显示 Infinity。
+ */
+export function growthPct(
+  from: number | null | undefined,
+  to: number | null | undefined,
+): number | null {
+  if (from == null || to == null) return null;
+  if (!Number.isFinite(from) || !Number.isFinite(to)) return null;
+  if (from <= 0) return null;
+  const g = (to / from - 1) * 100;
+  return Number.isFinite(g) ? g : null;
+}
 export function pearson(xs: number[], ys: number[]): number | null {
   if (xs.length < 3) return null;
   const mx = avg(xs),

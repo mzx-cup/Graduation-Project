@@ -1,6 +1,6 @@
 import type { EChartsOption } from "echarts";
 import type { RecordRow, StructureRow } from "./types";
-import { colors, fmt } from "./utils";
+import { colors, fmt, growthPct } from "./utils";
 export function base(dark = false): EChartsOption {
   const text = dark ? "#a6b4ce" : "#8390a7",
     line = dark ? "rgba(180,200,240,.09)" : "rgba(124,145,180,.12)";
@@ -348,9 +348,10 @@ export function growth(
       data: years.map((y) => {
         const now = rows.find((r) => r.city === c && r.year === y),
           prev = rows.find((r) => r.city === c && r.year === y - 1);
-        return now && prev
-          ? +((now[key] / prev[key] - 1) * 100).toFixed(2)
-          : null;
+        // 基期为 0 或缺失时同比无定义，返回 null 让曲线断开，而不是画出 Infinity。
+        if (!now || !prev) return null;
+        const g = growthPct(prev[key], now[key]);
+        return g === null ? null : +g.toFixed(2);
       }),
     })),
   };
@@ -398,9 +399,12 @@ export function structureBars(
       data: cities.map((city) => {
         const cs = relevant.filter((r) => r.city === city);
         if (cs.length !== (kind === 'income' ? 4 : 8)) return null;
+        const total = cs.reduce((s, r) => s + r.value, 0);
+        // 分项合计为 0 时占比无定义，留空而不是产生 NaN/Infinity。
+        if (!total) return null;
         return +(
           (100 * (cs.find((r) => r.category === name)?.value ?? 0)) /
-          cs.reduce((s, r) => s + r.value, 0)
+          total
         ).toFixed(2);
       }),
     })),
