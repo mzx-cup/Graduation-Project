@@ -1,7 +1,11 @@
 <script setup lang="ts">
+import {wantsChart} from "../domain/chatIntent";
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { ArrowUp, BrainCircuit, Check, Palette, LoaderCircle, RotateCcw, Sparkles, Square, X } from "lucide-vue-next";
+import { Cpu, ArrowUp, BrainCircuit, Check, Palette, LoaderCircle, RotateCcw, Sparkles, Square, X } from "lucide-vue-next";
+import EnginePanel from "./EnginePanel.vue";
 import ChatCompanion from "./ChatCompanion.vue";
+import { useRouter } from "vue-router";
+import { measures, matches, planConditions, type ChartPlan } from "../domain/explorer";
 import { api } from "../api";
 import { useUiStore } from "../ui";
 import { useDataStore } from "../store";
@@ -12,13 +16,14 @@ type Message = { role: "user" | "assistant"; content: string; incomplete?: boole
 type Source = { id: string; filename: string };
 type ChatEvent =
   | { type: "meta"; scope: string; model: string; method: "data" | "model"; thinking: boolean }
-  | { type: "status"; phase: "thinking" }
+  | { type: "status"; phase: "thinking" | "fallback" }
   | { type: "evidence"; tables: Table[] }
   | { type: "delta"; text: string }
   | { type: "error"; message: string }
   | { type: "reset" }
-  | { type: "done" };
+  | { type: "done"; tokensPerSecond?:number|null };
 
+const router = useRouter();
 const store = useDataStore();
 const ui = useUiStore();
 let previousMessages: Message[] | null = null;
@@ -36,12 +41,24 @@ const sources = ref<Source[]>([]);
 const source = ref("");
 const model = ref("");
 const thinkingModel = ref<string | null>(null);
-const deep = ref(true);
+const deep = ref(false), light=ref(false),normalName=ref(""),lightName=ref("");
+const engine=ref<InstanceType<typeof EnginePanel>>();
+const rate=ref<number>();
+const profile=computed(()=>deep.value?"deep":light.value?"light":"normal");
+const nextModel=computed(()=>deep.value?thinkingModel.value:light.value?lightName.value:normalName.value);
+function chooseModel(mode:"normal"|"light"|"deep",name:string){
+ if(busy.value)return;
+ deep.value=mode==="deep";light.value=mode==="light";
+ if(light.value)lightName.value=name;
+ model.value=name;
+}
 const scope = ref("");
 const question = ref("");
 const busy = ref(false);
 const error = ref("");
+const retryText=ref(""), fallback=ref(false);
 const sourceError = ref("");
+const floating = computed(() => ui.floating && !ui.presenting);
 const launcher = ref<HTMLButtonElement>();
 const input = ref<HTMLTextAreaElement>();
 const log = ref<HTMLElement>();
@@ -71,11 +88,12 @@ function clamp(value:XY) {
   return {x:Math.max(8,Math.min(b.x,value.x)),y:Math.max(8,Math.min(b.y,value.y))};
 }
 function restorePosition() {
-  if (savedPosition.value && launcher.value) {
+  if (floating.value && savedPosition.value && launcher.value) {
     const b=bounds();
     pixel.value=clamp({x:savedPosition.value.x*b.x,y:savedPosition.value.y*b.y});
   }
 }
+watch(() => floating.value, () => nextTick(restorePosition));
 function startDrag(event:PointerEvent) {
   if (!event.isPrimary || event.button!==0 || !launcher.value) return;
   const rect=launcher.value.getBoundingClientRect();
@@ -133,7 +151,8 @@ async function show() {
     api<Source[]>("/api/uploads"),
   ]);
   if (info.status === "fulfilled") {
-    model.value = info.value.model;
+    normalName.value=info.value.model;
+    if(!busy.value)model.value = info.value.model;
     thinkingModel.value = info.value.thinkingModel;
   }
   if (uploads.status === "fulfilled") {
@@ -147,7 +166,47 @@ async function show() {
   }
 }
 
+const plan = ref<ChartPlan|null>(null);
+const previous=ref<ChartPlan|null>(null);
+watch(()=>store.dataset?.meta.datasetVersion,()=>{previous.value=null;plan.value=null});
+const planning = ref(false);
+const planInfo = computed(()=>{
+  const p=plan.value, dataset=store.dataset;
+  if(!p || !dataset) return null;
+  const measure=measures.find(m=>m.key===p.metric);
+  if(!measure) return null;
+  const conditions=planConditions(p);
+  const count=dataset.records.filter(r=>p.cities.includes(r.city)&&r.year>=p.start&&r.year<=p.end&&matches(r,"",conditions)).length;
+  const symbols = {gt:">",lt:"<",gte:"≥",lte:"≤",eq:"="};
+  return {count,label: measure.label + (p.operator ? " "+symbols[p.operator]+p.threshold : "")+" ("+measure.unit+")"};
+});
+watch([question,source,chart],()=>{ plan.value=null; });
+async function previewPlan() {
+  if(planning.value || busy.value || !store.dataset) return;
+  const text=question.value.trim();
+  if(!text) { question.value="重庆和北京 2020 到 2025 年农村收入折线图"; return; }
+  planning.value=true; error.value=""; plan.value=null;
+  try {
+    const result=await api<ChartPlan>("/api/chat/plan",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({question:text,previous:previous.value,cities:store.selected,start:store.start,end:store.end})});
+    if(result.start<store.dataset.meta.startYear || result.end>store.dataset.meta.endYear)
+      throw Error("问题中的年份在当前发布范围以外。");
+    if(question.value.trim()===text && !source.value && !chart.value) plan.value=result;
+  } catch(e) { error.value=e instanceof Error?e.message:"图表请求失败"; }
+  finally { planning.value=false; }
+}
+async function applyPlan() {
+  if(!plan.value || !planInfo.value?.count) return;
+  previous.value=plan.value;
+  store.chartPlan=plan.value;
+  plan.value=null;question.value="";close();
+  await router.push({path:"/data",query:{tab:"records"}});
+
+}
 function clear() {
+  retryText.value="";fallback.value=false;
+  previous.value=null;
+  plan.value=null;
   messages.value = [];
   question.value = "";
   scope.value = "";
@@ -197,9 +256,19 @@ function onKey(event: KeyboardEvent) {
   }
 }
 
+function retry(){
+ if(busy.value || !retryText.value)return;
+ if(messages.value.at(-1)?.incomplete)messages.value.pop();
+ if(messages.value.at(-1)?.role==="user" && messages.value.at(-1)?.content===retryText.value)messages.value.pop();
+ void send(retryText.value);
+}
 async function send(suggestion?: string) {
   const content = (suggestion ?? question.value).trim();
-  if (!content || busy.value) return;
+  if (!content || busy.value || planning.value) return;
+  if (!source.value && !chart.value && !suggestion && wantsChart(content,!!previous.value)) {
+    await previewPlan(); return;
+  }
+  retryText.value="";fallback.value=false;
   const controller = new AbortController();
   active = controller;
   busy.value = true;
@@ -229,6 +298,7 @@ async function send(suggestion?: string) {
         end: store.end,
         upload_id: chart.value ? null : source.value || null,
         deep: deep.value,
+        lightweight:light.value,
         chart: chart.value?.evidence ?? null,
       }),
     });
@@ -256,7 +326,10 @@ async function send(suggestion?: string) {
             reply.method = item.method;
             reply.model = item.model;
             reply.thinking = item.thinking;
-          } else if (item.type === "status") reply.thinking = true;
+          } else if (item.type === "status") {
+            fallback.value=item.phase==="fallback";
+            reply.thinking=!fallback.value;
+          }
           else if (item.type === "delta") {
             if (reply.thinking && reply.elapsed === undefined) {
               reply.elapsed = Math.round((performance.now() - started) / 1000);
@@ -267,7 +340,10 @@ async function send(suggestion?: string) {
           else if (item.type === "evidence") reply.tables = item.tables;
           else if (item.type === "reset") { reply.content = ""; reply.elapsed = undefined; reply.processOpen = true; }
           else if (item.type === "error") throw new Error(item.message);
-          else if (item.type === "done") finished = true;
+          else if (item.type === "done") {
+            finished = true;
+            if(item.tokensPerSecond)rate.value=item.tokensPerSecond;
+          }
         }
       }
       if (!finished || !reply.content) throw new Error("回复未完成，请重试。");
@@ -283,6 +359,7 @@ async function send(suggestion?: string) {
     } else {
       if (!reply.content && !reply.tables?.length) messages.value = messages.value.filter((item) => item !== reply);
       error.value = (cause as Error).message;
+      if(!reply.content)retryText.value=content;
     }
   } finally {
     clearInterval(timer);
@@ -301,29 +378,33 @@ watch(() => ui.chartQuestion, async (item) => {
   clear();
   chart.value = item;
   await show();
-  await send("请解读这张图表：它表达什么、最值得关注的对比或趋势是什么、读图时要注意什么？");
+  await send(item.title.includes("跨图分析")?"请对照仪表盘中的多个指标，引用城市、年份和数值，区分名次与原值。指出一致和分歧，避免因果推断。":"请解读这张图表：它表达什么、最值得关注的对比或趋势是什么、读图时要注意什么？");
 });
 watch(() => messages.value.at(-1)?.content, () => nextTick(scrollToLatest), { flush: "post" });
 onBeforeUnmount(() => { active?.abort(); ui.chartAnalysisTitle = ""; window.removeEventListener("resize",restorePosition); });
 </script>
 
 <template>
-  <Teleport to="body">
+  <Teleport to="body" :disabled="!floating">
     <button
       v-if="!open"
       ref="launcher"
       type="button"
-      class="companion-launcher"
+      :class="[floating ? 'companion-launcher' : 'assistant-button', { dragging }]"
       :aria-label="'与' + lookName + '聊天'"
-      :class="{ dragging }" :style="placement"
-      @pointerdown="startDrag" @pointermove="drag" @pointerup="stopDrag"
+      :style="floating ? placement : undefined"
+      @pointerdown="floating && startDrag($event)" @pointermove="drag" @pointerup="stopDrag"
       @pointercancel="stopDrag" @lostpointercapture="stopDrag" @click="openCompanion"
-    ><ChatCompanion :appearance="ui.companion" :active="busy" /><span class="companion-caption">{{ lookName }}</span></button>
+    ><ChatCompanion :appearance="ui.companion" :active="busy" /><span class="companion-caption">{{ floating ? lookName : "AI" }}</span></button>
+  </Teleport>
+  <Teleport to="body">
+    <EnginePanel ref="engine" :profile="profile" :busy="busy" :rate="rate" @choose="chooseModel"/>
     <Transition name="chat-panel">
       <section v-if="open" class="local-chat glass" aria-labelledby="local-chat-title" @keydown.esc.stop="close">
         <header class="chat-heading">
           <span class="chat-avatar"><ChatCompanion :appearance="ui.companion" :active="busy" /></span>
-          <div><h2 id="local-chat-title">{{lookName}}</h2><p>{{ model ? `本地 · ${model}` : "本地助手" }}</p></div>
+          <div><h2 id="local-chat-title">{{lookName}}</h2><p>本地 · {{busy?model:(nextModel||model||"助手")}}</p></div>
+          <button type="button" class="icon-button" aria-label="本地 AI 引擎" title="检测连接、切换模型" @click="engine?.open()"><Cpu :size="17"/></button>
           <button type="button" class="icon-button" aria-label="更换伙伴外形" title="更换伙伴外形" :aria-expanded="choosing" aria-controls="chat-companion-picker" @click="choosing = !choosing"><Palette :size="17" /></button>
           <button type="button" class="icon-button" aria-label="清空聊天" title="清空聊天" :disabled="busy || !messages.length" @click="clear"><RotateCcw :size="16" /></button>
           <button type="button" class="icon-button" aria-label="关闭数据问答" title="关闭" @click="close"><X :size="18" /></button>
@@ -347,8 +428,8 @@ onBeforeUnmount(() => { active?.abort(); ui.chartAnalysisTitle = ""; window.remo
             </select>
           </label>
           <label class="chat-thinking">
-            <input v-model="deep" type="checkbox" :disabled="busy" />
-            <BrainCircuit :size="15" /> 深度分析
+            <input v-model="deep" @change="light=false" type="checkbox" :disabled="busy" />
+            <BrainCircuit :size="15" /> 深度分析<span v-if="deep"> · 耗时较长</span>
           </label>
           </div>
           <small v-if="deep && !thinkingModel">当前使用普通模型，仍会提供已核算的分析依据。</small>
@@ -362,6 +443,7 @@ onBeforeUnmount(() => { active?.abort(); ui.chartAnalysisTitle = ""; window.remo
             <h3>今天想了解什么？</h3>
             <p>可以问收支指标、区县数据或 2026 年预测。</p>
             <template v-if="!source">
+              <button type="button" @click="send('熵权法如何计算综合得分？')">熵权法如何计算综合得分？</button>
               <button type="button" @click="send('上海 2025 年农村居民可支配收入是多少？')">上海 2025 年农村收入是多少？</button>
               <button type="button" @click="send('分析四市 2020 到 2025 年农村居民可支配收入的变化，并比较 2025 年排名。')">分析四市农村收入趋势与排名</button>
             </template>
@@ -402,7 +484,19 @@ onBeforeUnmount(() => { active?.abort(); ui.chartAnalysisTitle = ""; window.remo
           </div>
         </div>
         <form class="chat-form" @submit.prevent="send()">
-          <p v-if="error" class="chat-error" role="status">{{ error }}</p>
+          <div v-if="!source && !chart && store.dataset" class="plan-tools">
+            <button v-if="previous" type="button" :disabled="planning" @click="previous=null;plan=null">沿用{{measures.find(m=>m.key===previous?.metric)?.label}} · 点此取消</button>
+            <button type="button" :disabled="busy||planning" @click="previewPlan">
+              {{ planning ? "识别中…" : question.trim() ? "预览图表" : "试试一句话画图" }}
+            </button>
+            <template v-if="plan && planInfo">
+              <span>{{plan.method}}识别 · {{plan.cities.join("、")}} · {{plan.start}}—{{plan.end}} ·
+                {{planInfo.label}} · {{plan.kind==="line"?"折线图":"柱状图"}} · {{planInfo.count}} 条匹配 {{plan.operator?({eq:"=",gt:">",gte:">=",lt:"<",lte:"<="}[plan.operator]+String(plan.threshold)):""}}</span>
+              <button type="button" :disabled="!planInfo.count" @click="applyPlan">应用到数据表</button>
+            </template>
+          </div>
+          <p v-if="error" class="chat-error" role="status">{{ error }} <button v-if="retryText && !busy" type="button" class="text-link" @click="retry">重试本轮</button></p>
+          <p v-else-if="fallback && busy" class="chat-error" role="status">首轮未返回正文，已切换到本机普通模式继续回答。</p>
           <div class="chat-input-row">
             <textarea ref="input" v-model="question" rows="2" maxlength="2000" aria-label="数据问题" placeholder="输入你的数据问题…" @keydown="onKey"></textarea>
             <button v-if="busy" type="button" class="chat-send" aria-label="停止生成" @click="active?.abort()"><Square :size="16" /></button>

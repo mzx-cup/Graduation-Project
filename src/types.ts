@@ -75,6 +75,7 @@ export interface Dataset {
     verifiedCells: number;
     correctedCells: number;
     coreCells: number;
+    targetCoreCells: number;
     nationalCells: number;
     weights: Record<ScoreKey, number>;
     calibration: string;

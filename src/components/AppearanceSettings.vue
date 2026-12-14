@@ -135,6 +135,22 @@ function backdrop(event: MouseEvent) {
         <span></span>
       </button>
     </div>
+    <div class="motion-speed" v-travel v-if="ui.motionEnabled" role="group" aria-label="动效节奏">
+      <span>动效节奏</span>
+      <button type="button" :aria-pressed="!ui.quick" @click="ui.quick=false">流畅</button>
+      <button type="button" :aria-pressed="ui.quick" @click="ui.quick=true">轻快</button>
+    </div>
+    <div class="motion-preference">
+      <Activity :size="18" />
+      <div><strong>紧凑布局</strong><p>缩小卡片间距与表格行高，便于对比更多内容。</p></div>
+      <button class="switch" role="switch" aria-label="紧凑布局" :aria-checked="ui.dense" @click="ui.dense=!ui.dense"><span></span></button>
+    </div>
+    <div class="motion-preference">
+      <Activity :size="18" />
+      <div><strong>悬浮伙伴</strong><p>开启后可拖动伙伴。关闭时从顶栏打开 AI。</p></div>
+      <button class="switch" role="switch" aria-label="悬浮伙伴"
+        :aria-checked="ui.floating" @click="ui.floating = !ui.floating"><span></span></button>
+    </div>
     <footer class="appearance-footer">
       <span>偏好仅保存在当前浏览器</span
       ><button class="button primary" @click="close">

@@ -29,7 +29,13 @@ def build_frontend():
     installed = ROOT / 'node_modules/.package-lock.json'
     if not installed.exists() or installed.stat().st_mtime < (ROOT / 'package-lock.json').stat().st_mtime:
         subprocess.run([npm, 'ci', '--no-audit', '--no-fund'], cwd=ROOT, check=True)
-    subprocess.run([npm, 'run', 'build'], cwd=ROOT, check=True)
+    env = os.environ.copy()
+    if os.name == "nt":
+        # Keep esbuild scratch files in the project when Windows locks system temp.
+        temp = ROOT / ".runtime" / "build-tmp"
+        temp.mkdir(parents=True, exist_ok=True)
+        env.update(TEMP=str(temp), TMP=str(temp))
+    subprocess.run([npm, 'run', 'build'], cwd=ROOT, env=env, check=True)
 
 
 def port_in_use(port):
@@ -115,11 +121,32 @@ def free_port(port):
                      f'netstat -ano | findstr :{port}')
 
 
+def launch_browser(url):
+    """Open the app in the user's default browser; report honestly when that fails."""
+    try:
+        if webbrowser.open(url):
+            return True
+    except OSError:
+        pass
+    if os.name == 'nt':
+        # Some Windows setups have no usable UrlAssociation for webbrowser's
+        # registry lookup but still honour the shell's own "start" verb.
+        try:
+            if subprocess.run(['cmd', '/c', 'start', '', url], capture_output=True).returncode == 0:
+                return True
+        except OSError:
+            pass
+    return False
+
+
 def open_when_ready(server, url):
     while not server.started and not server.should_exit:
         time.sleep(0.25)
     if server.started and not server.should_exit:
-        webbrowser.open(url)
+        if launch_browser(url):
+            print('已在默认浏览器中打开。', flush=True)
+        else:
+            print(f'未能自动打开浏览器，请手动访问：{url}', flush=True)
 
 
 def start_local_model_server(port, vulkan=False):
@@ -172,7 +199,7 @@ def resolve_port(requested, restart, open_browser):
     if serving_this_app(requested):
         print(f'该项目已在运行，直接复用现有服务：http://127.0.0.1:{requested}/', flush=True)
         if open_browser:
-            webbrowser.open(f'http://127.0.0.1:{requested}/')
+            launch_browser(f'http://127.0.0.1:{requested}/')
         raise SystemExit(0)
     for pid in sorted(listener_pids(requested)):
         command = process_command(pid) or '(无法读取命令行)'
@@ -192,6 +219,8 @@ def main():
     parser.add_argument('--no-browser', action='store_true')
     parser.add_argument('--port', type=int, default=None, help='覆盖 .env 中的 API_PORT')
     parser.add_argument('--restart', action='store_true', help='结束本项目的旧实例后重新启动')
+    parser.add_argument("--doctor", action="store_true", help="检查本机依赖、发布数据和本地模型，不启动服务")
+    parser.add_argument("--test", action="store_true", help="运行前端与后端离线回归测试")
     args = parser.parse_args()
     if args.port is not None:
         os.environ['API_PORT'] = str(args.port)
@@ -202,6 +231,17 @@ def main():
         except KeyboardInterrupt:
             code = 130
         raise SystemExit(code)
+    if args.doctor:
+        from backend.doctor import check
+        raise SystemExit(check(ROOT))
+    if args.test:
+        npm = shutil.which("npm.cmd" if os.name == "nt" else "npm")
+        if not npm:
+            raise SystemExit("请先安装 Node.js 和 npm")
+        front = subprocess.call([npm, "test"], cwd=ROOT)
+        back = subprocess.call([sys.executable, "-X", "utf8", "-m", "pytest", "-q", "tests",
+                                "--ignore=tests/test_api.py", "--ignore=tests/test_cleaning.py"], cwd=ROOT)
+        raise SystemExit(front or back)
     try:
         import uvicorn
         from backend.config import settings

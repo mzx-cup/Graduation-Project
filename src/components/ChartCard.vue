@@ -7,6 +7,7 @@ import {
   LoaderCircle,
 } from "lucide-vue-next";
 import { nextTick, onBeforeUnmount, provide, ref, shallowRef } from "vue";
+import {play} from "../motion";
 import { chartActionsKey } from "./chartActions";
 import type { ChartActions } from "./chartActions";
 import { useUiStore } from "../ui";
@@ -28,6 +29,19 @@ function unlock() {
   previousOverflow = undefined;
   if (!previousInert) document.querySelector("#app")?.removeAttribute("inert");
 }
+let flight: Animation|undefined;
+let closing=false;
+function morph(reverse=false){
+ const card=root.value,dialog=panel.value;
+ if(!card||!dialog||!ui.motionEnabled)return;
+ const start=card.getBoundingClientRect(),end=dialog.getBoundingClientRect();
+ if(!start.width||!end.width||!end.height)return;
+ const dx=start.left+start.width/2-end.left-end.width/2;
+ const dy=start.top+start.height/2-end.top-end.height/2;
+ const small={transform:"translate("+dx+"px,"+dy+"px) scale("+start.width/end.width+","+start.height/end.height+")",opacity:.62};
+ const full={transform:"none",opacity:1};
+ return play(dialog,reverse?[full,small]:[small,full],reverse?195:335);
+}
 async function toggle() {
   if (expanded.value) {
     close();
@@ -40,11 +54,20 @@ async function toggle() {
     document.querySelector("#app")?.hasAttribute("inert") ?? false;
   expanded.value = true;
   await nextTick();
+  if(!panel.value||!expanded.value)return;
   document.body.style.overflow = "hidden";
   document.querySelector("#app")?.setAttribute("inert", "");
+  flight=morph();
   panel.value?.querySelector<HTMLElement>("[data-close-chart]")?.focus();
 }
-function close() {
+async function close() {
+  if(!expanded.value||closing)return;
+  closing=true;
+  flight?.cancel();
+  flight=morph(true);
+  if(flight)await flight.finished.catch(()=>undefined);
+  closing=false;
+  if(!root.value)return;
   expanded.value = false;
   unlock();
   nextTick(() => {
@@ -84,11 +107,11 @@ function reset() {
   actions.value?.reset();
   ui.notify("已恢复图例与图表视图，筛选条件保持不变", "info");
 }
-onBeforeUnmount(unlock);
+onBeforeUnmount(()=>{flight?.cancel();unlock()});
 </script>
 <template>
   <section
-    ref="root"
+    v-reveal ref="root"
     class="glass chart-card"
     :class="{ 'chart-placeholder': expanded }"
     :style="expanded ? { height: `${placeholderHeight}px` } : undefined"

@@ -1,0 +1,305 @@
+// Keep offsets on the compositor and avoid running invisible ambient effects.
+:root {
+  --fast: 160ms;
+  --flow: 310ms;
+  --lift: 10px;
+  --ease-flow: cubic-bezier(0.2, 0.8, 0.25, 1);
+}
+:root[data-pace="quick"] {
+  --fast: 100ms;
+  --flow: 190ms;
+  --lift: 5px;
+}
+.motion-speed {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  font-size: 13px;
+  span {
+    margin-right: auto;
+    color: var(--ink-muted);
+  }
+  button {
+    border: 1px solid var(--edge);
+    background: var(--field-bg);
+    color: var(--ink-muted);
+    border-radius: 10px;
+    padding: 8px 18px;
+  }
+  button[aria-pressed="true"] {
+    color: var(--blue);
+    background: var(--accent-soft);
+  }
+}
+@keyframes show-content {
+  from {
+    opacity: 0.12;
+    translate: 0 var(--lift);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes indicator-x {
+  from {
+    transform: translateX(var(--offset));
+    opacity: 0.5;
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes indicator-y {
+  from {
+    transform: translateY(var(--offset));
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes dot-check {
+  0% {
+    scale: 0.35;
+    rotate: -22deg;
+  }
+  65% {
+    scale: 1.2;
+  }
+  100% {
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+@keyframes panel-open {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.975;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0.1;
+    translate: 0 6px;
+    scale: 0.97;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+@keyframes focus-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--field-focus);
+  }
+  to {
+    box-shadow: 0 0 0 7px transparent;
+  }
+}
+:root[data-motion="on"] {
+  .main-shell .page-leave-active {
+    display: none;
+    transition: none;
+  }
+  .main-shell .page-enter-active {
+    transition:
+      opacity var(--fast),
+      transform var(--flow) var(--ease-flow);
+  }
+  .main-shell .page-enter-from {
+    opacity: 0.18;
+    transform: translateY(var(--lift));
+  }
+  .app-shell .sidebar,
+  .app-shell .main-shell {
+    transition-duration: var(--flow);
+  }
+  .sidebar :is(.brand-mark, .nav-link > svg:first-child) {
+    transition-duration: var(--flow);
+  }
+  .workspace .kpi {
+    animation-duration: var(--flow);
+    animation-delay: calc(var(--order) * 32ms);
+  }
+  .workspace
+    :is(
+      .segmented,
+      .data-tabs,
+      .view-switch,
+      .scope-presets,
+      .engineering-tabs
+    ),
+  .motion-speed {
+    :is(button, a) {
+      position: relative;
+    }
+  }
+  :is(
+      .segmented,
+      .data-tabs,
+      .view-switch,
+      .scope-presets,
+      .engineering-tabs,
+      .motion-speed
+    )
+    > .travel-to::after,
+  .nav-link.travel-to.router-link-active::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    inset: auto 18% 1px;
+    height: 2px;
+    border-radius: 4px;
+    background: var(--blue);
+    animation: indicator-x var(--flow) var(--ease-flow);
+  }
+  @media (min-width: 761px) {
+    .sidebar .nav-link.travel-to.router-link-active::after {
+      inset: 25% auto 25% 3px;
+      width: 3px;
+      height: auto;
+      animation-name: indicator-y;
+    }
+  }
+  .city-chips button,
+  .view-switch button,
+  .scope-presets button,
+  .segmented button,
+  .board-edit button,
+  .mini-select {
+    transition:
+      background-color var(--fast),
+      color var(--fast),
+      border-color var(--fast),
+      box-shadow var(--fast);
+  }
+  .city-chips button.active svg,
+  input:is([type="checkbox"], [type="radio"]):checked::before {
+    animation: dot-check var(--flow) var(--ease-flow);
+  }
+  .city-chips button.active,
+  .point-filter-chip {
+    animation: focus-pulse 0.4s ease-out;
+  }
+  .record-move {
+    transition: transform var(--flow) var(--ease-flow);
+  }
+  .record-enter-active,
+  .row-evidence,
+  .point-filter-chip,
+  .chat-companion-picker,
+  .board-edit,
+  .chat-evidence[open] > :not(summary),
+  .explorer .view-tools,
+  .overview-links,
+  .explorer .table-scroll {
+    animation: show-content var(--flow) var(--ease-flow);
+  }
+  .data-table tbody td {
+    transition:
+      background-color var(--fast),
+      box-shadow var(--fast);
+  }
+  .workspace :is(.overview-link, .method-card, .kpi, .chart-card) {
+    transition:
+      box-shadow var(--flow),
+      border-color var(--fast),
+      translate var(--flow) var(--ease-flow);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .workspace :is(.overview-link, .method-card):hover {
+      translate: 0 -3px;
+    }
+    .workspace .chart-card:focus-within,
+    .workspace .chart-card:hover {
+      border-color: color-mix(in srgb, var(--blue) 28%, var(--edge));
+      box-shadow: 0 7px 22px #193b7015;
+    }
+    .card-actions .icon-button svg {
+      transition: transform var(--flow) var(--ease-flow);
+    }
+    .card-actions .icon-button:hover svg {
+      transform: scale(1.16);
+    }
+    .chart-tool:first-child:hover svg {
+      transform: rotate(-38deg);
+    }
+  }
+  .workspace details > summary {
+    cursor: pointer;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    :is(.workspace, .local-chat) details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--flow) var(--ease-flow),
+        content-visibility var(--flow) allow-discrete;
+    }
+    :is(.workspace, .local-chat) details[open]::details-content {
+      block-size: auto;
+    }
+  }
+  dialog[open] {
+    animation: panel-open var(--flow) var(--ease-flow);
+  }
+  .local-chat .chat-message {
+    animation: bubble-in var(--flow) var(--ease-flow);
+    transform-origin: left bottom;
+  }
+  .local-chat .chat-message.user {
+    transform-origin: right bottom;
+  }
+  .chat-panel-enter-active,
+  .chat-panel-leave-active {
+    transform-origin: 90% 100%;
+    transition:
+      transform var(--flow) var(--ease-flow),
+      opacity var(--fast);
+  }
+  .chat-panel-enter-from,
+  .chat-panel-leave-to {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  .board-tile.drop-target {
+    animation: focus-pulse 0.45s ease-out;
+  }
+  .board-tile.dragging {
+    transition: opacity var(--fast);
+  }
+}
+
+:root[data-motion="on"] .chart-focus-panel {
+  animation: none;
+  transform-origin: center;
+}
+:root[data-motion="on"] .chart-backdrop {
+  animation-duration: var(--fast);
+}
+
+.local-chat .chat-heading > div p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 440px) {
+  .local-chat.glass .chat-heading {
+    padding: 10px;
+    gap: 4px;
+  }
+  .local-chat .chat-heading button {
+    width: 29px;
+    flex: none;
+  }
+}

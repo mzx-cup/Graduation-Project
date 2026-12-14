@@ -1,6 +1,7 @@
 import { computed, onScopeDispose, ref, watch } from "vue";
 import type { ChartPoint, ChartQuestion } from "./pointDetails";
 import type { ChartAnnotation } from "./chartAnnotations";
+import {cancelMotion} from "./motion";
 import { defineStore } from "pinia";
 
 export type CompanionAppearance = "robot" | "cat" | "sprout";
@@ -9,7 +10,10 @@ type Preferences = {
   companion: CompanionAppearance;
   dark: boolean;
   glass: "liquid" | "quiet";
+  dense:boolean;
+  floating: boolean;
   motion: boolean;
+  quick:boolean;
 };
 const preferenceKey = "urban-rural:appearance:v3";
 function readPreferences(): Partial<Preferences> {
@@ -32,6 +36,9 @@ export const useUiStore = defineStore("ui", () => {
   const glass = ref<"liquid" | "quiet">(
     saved.glass === "quiet" ? "quiet" : "liquid",
   );
+  const dense=ref(saved.dense===true);
+  const floating = ref(saved.floating === true);
+  const quick=ref(saved.quick===true);
   const motion = ref(saved.motion !== false);
   const settingsOpen = ref(false);
   const pointSelection = ref<{ point: ChartPoint; options: ChartPoint[]; preview?: string; annotations?: ChartAnnotation[] } | null>(null);
@@ -44,21 +51,28 @@ export const useUiStore = defineStore("ui", () => {
   }
   media.addEventListener("change", updateSystem);
   onScopeDispose(() => media.removeEventListener("change", updateSystem));
-  const motionEnabled = computed(() => motion.value && !systemReduced.value);
+  const presenting = ref(false);
+  const motionEnabled = computed(() => !presenting.value && motion.value && !systemReduced.value);
   watch(
-    [dark, glass, motion, systemReduced, companion],
+    [dark, glass, dense, quick, motion, systemReduced, companion, floating, presenting],
     () => {
       const root = document.documentElement;
+      root.dataset.density=dense.value?"compact":"normal";
       root.dataset.theme = dark.value ? "dark" : "light";
       root.dataset.glass = glass.value;
+      root.dataset.pace=quick.value?"quick":"smooth";
+      if(!motionEnabled.value)cancelMotion();
       root.dataset.motion = motionEnabled.value ? "on" : "off";
       try {
         localStorage.setItem(
           preferenceKey,
           JSON.stringify({
+            dense:dense.value,
             dark: dark.value,
             companion: companion.value,
+            floating: floating.value,
             glass: glass.value,
+            quick:quick.value,
             motion: motion.value,
           }),
         );
@@ -92,6 +106,7 @@ export const useUiStore = defineStore("ui", () => {
   return {
     dark,
     companion,
+    dense, floating, quick,
     glass,
     motion,
     settingsOpen,
@@ -99,6 +114,7 @@ export const useUiStore = defineStore("ui", () => {
     chartAnalysisTitle,
     pointSelection,
     systemReduced,
+    presenting,
     motionEnabled,
     toasts,
     notify,

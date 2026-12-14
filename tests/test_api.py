@@ -1,4 +1,4 @@
-"""Read-only integration checks against the actual running MySQL-backed API."""
+"""Read-only integration checks against the running SQLite or MySQL API."""
 import csv,io,json,hashlib
 import httpx
 from backend.config import ROOT
@@ -8,11 +8,23 @@ def test_published_snapshot_database_and_export_agree():
     data=httpx.get(BASE+'/api/dashboard').raise_for_status().json()
     q=data['quality'];assert health['facts']==q['cleanedRows']
     assert health['datasetVersion']==data['meta']['datasetVersion']==q['runId']
-    assert len(data['records'])==24 and {r['year'] for r in data['records']}==set(range(2020,2026))
+    meta = data["meta"]
+    assert (meta["defaultStart"], meta["defaultEnd"]) == (2020, 2025)
+    formal = [r for r in data["records"] if 2020 <= r["year"] <= 2025]
+    assert len(formal) == 24
+    assert {(r["city"], r["year"]) for r in formal} == {
+        (city, year) for city in meta["cities"] for year in range(2020, 2026)
+    }
+    assert meta["coreCells"] == len(data["records"]) * 4
+    assert meta["targetCoreCells"] == len(meta["cities"]) * (2026 - meta["startYear"]) * 4
     exported=httpx.get(BASE+'/api/export').raise_for_status()
     rows=list(csv.DictReader(io.StringIO(exported.content.decode('utf-8-sig'))))
-    assert len(rows)==q['cleanedRows']==int(exported.headers['x-record-count'])
-    assert sum(r['region']==r['city'] and r['indicator'] in ['可支配收入','消费支出'] and r['population'] in ['城镇','农村'] for r in rows)==96
+    assert len(rows) == int(exported.headers["x-record-count"])
+    assert len(rows) == httpx.get(BASE+"/api/observations").json()["total"]
+    assert all(2020 <= int(r["year"]) <= 2025 for r in rows)
+    full = httpx.get(BASE+"/api/export?start=2013", timeout=30).raise_for_status()
+    assert len(list(csv.DictReader(io.StringIO(full.content.decode("utf-8-sig"))))) == q["cleanedRows"] == int(full.headers["x-record-count"])
+    assert sum(r['frequency']=='annual' and r['statistic']=='level' and r['region']==r['city'] and r['indicator'] in ['可支配收入','消费支出'] and r['population'] in ['城镇','农村'] for r in rows)==96
     assert not q['targetReached'] if q['coreFactRows']<8000 else q['targetReached']
     for s in data['sources']:assert hashlib.sha256((ROOT/s['localFile']).read_bytes()).hexdigest()==s['sha256']
 
@@ -42,10 +54,15 @@ def test_scope_metadata_exposes_audit_without_changing_published_snapshot():
     assert meta['researchScopes']['formal']['startYear']==2020
     assert meta['researchScopes']['extended']['startYear']==2013
     assert meta['historyReview']['ledgerIntegrity']
-    assert httpx.get(BASE+'/api/health').json()['facts']==573
-    assert httpx.get(BASE+'/api/dashboard').json()['meta']['startYear']==2020
-    # Historical publication is S2/S4 work. It is not fabricated by metadata.
-    assert httpx.get(BASE+'/api/observations?start=2013&end=2019').status_code==422
+    data = httpx.get(BASE+"/api/dashboard").raise_for_status().json()
+    health = httpx.get(BASE+"/api/health").raise_for_status().json()
+    assert health["facts"] == data["quality"]["cleanedRows"]
+    assert data["meta"]["defaultStart"] == 2020
+    assert data["meta"]["startYear"] == (2013 if data["quality"].get("reviewedRelease") else 2020)
+    history = httpx.get(BASE+"/api/observations?start=2013&end=2019").raise_for_status().json()
+    formal = httpx.get(BASE+"/api/observations").raise_for_status().json()
+    assert history["total"] + formal["total"] == health["facts"]
+    assert all(2013 <= r["year"] <= 2019 for r in history["items"])
 
 def test_s2_metadata_explicitly_keeps_offline_draft_separate_from_database():
     import requests

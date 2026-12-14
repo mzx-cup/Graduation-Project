@@ -1,0 +1,204 @@
+// Shared form surfaces, including teleported chat and dialog controls.
+:root {
+  --field-bg: color-mix(in srgb, var(--surface) 88%, var(--accent-soft));
+  --field-border: color-mix(in srgb, var(--edge) 75%, var(--secondary));
+  --field-focus: color-mix(in srgb, var(--blue) 18%, transparent);
+}
+body :is(.workspace, .local-chat, dialog, .chart-focus-panel, .point-drawer) {
+  :is(
+    select,
+    input:not([type]),
+    input:is(
+      [type="text"],
+      [type="number"],
+      [type="search"],
+      [type="date"],
+      [type="url"]
+    ),
+    textarea
+  ):not(.jump-dialog input) {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+    min-height: 33px;
+    border: 1px solid var(--field-border);
+    border-radius: 9px;
+    color: var(--text);
+    background-color: var(--field-bg);
+    padding: 6px 10px;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    transition:
+      border-color 0.16s,
+      box-shadow 0.16s,
+      background-color 0.16s;
+    &:hover:not(:disabled) {
+      border-color: color-mix(in srgb, var(--blue) 64%, var(--edge));
+    }
+    &:focus-visible {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--field-focus);
+    }
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+    &::placeholder {
+      color: var(--ink-muted);
+      opacity: 0.85;
+    }
+  }
+  select {
+    cursor: pointer;
+    text-overflow: ellipsis;
+  }
+  select option {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  input:is([type="checkbox"], [type="radio"]) {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    vertical-align: middle;
+    flex: 0 0 16px;
+    margin: 0;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    border: 1px solid var(--field-border);
+    border-radius: 5px;
+    background: var(--field-bg);
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+    &::before {
+      content: "";
+      width: 9px;
+      height: 5px;
+      border: solid white;
+      border-width: 0 0 2px 2px;
+      transform: rotate(-45deg) translateY(-1px);
+      opacity: 0;
+    }
+    &:checked,
+    &:indeterminate {
+      background: #3266cd;
+      border-color: #3266cd;
+      &::before {
+        opacity: 1;
+      }
+    }
+    &:indeterminate::before {
+      height: 0;
+      transform: none;
+    }
+    &[type="radio"] {
+      border-radius: 50%;
+      &::before {
+        border: none;
+        background: white;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        transform: none;
+      }
+    }
+    &:hover:not(:disabled) {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px var(--field-focus);
+    }
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+  input[type="range"] {
+    accent-color: var(--blue);
+  }
+  input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+    color: var(--blue);
+    border: 1px solid var(--edge);
+    background: var(--accent-soft);
+    border-radius: 9px;
+    margin-right: 10px;
+    cursor: pointer;
+  }
+  .date-selects {
+    padding: 2px 4px;
+    gap: 3px;
+    select {
+      min-height: 28px;
+      padding: 4px 6px;
+      background: transparent;
+      border-color: transparent;
+    }
+  }
+  .card-actions .mini-select {
+    min-height: 28px;
+    padding: 4px 6px;
+    max-width: 130px;
+  }
+}
+body .workspace .board-tools select,
+body .workspace .board-edit select,
+body .workspace .board-actions select {
+  font-size: 13px;
+  min-height: 34px;
+}
+body .local-chat .chat-form textarea {
+  font-size: 14px;
+  padding: 10px 42px 10px 12px;
+  border-radius: 14px;
+}
+@supports (appearance: base-select) {
+  body select:not([multiple]):not([size]),
+  body select:not([multiple]):not([size])::picker(select) {
+    appearance: base-select;
+  }
+  body select::picker-icon {
+    color: var(--ink-muted);
+    font-size: 10px;
+    margin-left: 6px;
+    transition: transform 0.18s;
+  }
+  body select:open::picker-icon {
+    transform: rotate(180deg);
+  }
+  body select::picker(select) {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--edge);
+    padding: 5px;
+    box-shadow: 0 12px 34px #091e4230;
+    border-radius: 12px;
+    margin-block: 4px;
+    max-height: min(40dvh, 320px);
+    max-width: calc(100vw - 20px);
+    scrollbar-width: thin;
+  }
+  body select option {
+    padding: 8px 10px;
+    min-height: 32px;
+    border-radius: 7px;
+    font-size: 13px;
+    gap: 8px;
+  }
+  body select option:is(:checked, :hover, :focus-visible) {
+    background: var(--accent-soft) !important;
+    color: var(--blue) !important;
+  }
+  body select option::checkmark {
+    color: var(--blue);
+  }
+}
+@media (forced-colors: active) {
+  body input:is([type="checkbox"], [type="radio"]) {
+    appearance: auto !important;
+  }
+}

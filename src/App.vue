@@ -6,17 +6,10 @@ import { useUiStore } from "./ui";
 import AppearanceSettings from "./components/AppearanceSettings.vue";
 import ToastStack from "./components/ToastStack.vue";
 import PointDrawer from "./components/PointDrawer.vue";
+import PresentationControls from "./components/PresentationControls.vue";
 import LocalChat from "./components/LocalChat.vue";
 import LiquidRefraction from "./components/LiquidRefraction.vue";
 import {
-  LayoutDashboard,
-  ChartNoAxesCombined,
-  ShoppingBag,
-  ArrowLeftRight,
-  Waypoints,
-  Hexagon,
-  Table2,
-  BookOpen,
   ArrowUpRight,
   Sun,
   Moon,
@@ -26,61 +19,32 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   SlidersHorizontal,
-  Workflow,
-  Network,
-  Map,
+
 } from "lucide-vue-next";
-import { ref } from "vue";
+import {pressFeedback} from "./motion";
+import QuickJump from "./components/QuickJump.vue";
+import {nav,resources,pages} from "./navigation";
+import { ref,watch } from "vue";
 const store = useDataStore(),
   ui = useUiStore(),
   route = useRoute(),
   collapsed = ref(false);
 const sidebar = ref<HTMLElement | null>(null);
-const nav = [
-  {
-    path: "overview",
-    label: "数据概览",
-    en: "Overview",
-    icon: LayoutDashboard,
-  },
-  {
-    path: "income",
-    label: "收入分析",
-    en: "Income",
-    icon: ChartNoAxesCombined,
-  },
-  {
-    path: "consumption",
-    label: "消费分析",
-    en: "Consumption",
-    icon: ShoppingBag,
-  },
-  {
-    path: "gap",
-    label: "城乡差距",
-    en: "Urban–rural gap",
-    icon: ArrowLeftRight,
-  },
-  {
-    path: "correlation",
-    label: "相关性分析",
-    en: "Correlation",
-    icon: Waypoints,
-  },
-  { path: "evaluation", label: "综合评价", en: "Evaluation", icon: Hexagon },
-  {path:'mining',label:'挖掘分析',en:'Data mining',icon:Network},
-];
-const current = computed(
-  () =>
-    [
-      ...nav,
-      { path: "data", label: "数据与来源" },
-      { path: "methods", label: "研究方法" },
-      {path:'pipeline',label:'数据工程'},
-      {path:'brief',label:'研究简报'},
-      {path:'district-map',label:'区县地图'},
-    ].find((n) => route.path === `/${n.path}`)?.label ?? "数据概览",
-);
+const current=computed(()=>pages.find(n=>route.path==="/"+n.path)?.label??"数据概览");
+const group=computed(()=>resources.some(n=>route.path==="/"+n.path)?"研究支持":"研究工作台");
+watch(current,title=>{document.title=title+" · 城乡之间"},{immediate:true});
+watch(current,async ()=>{
+  await nextTick();
+  const rail=sidebar.value?.querySelector<HTMLElement>(".sidebar-scroll");
+  const active=rail?.querySelector<HTMLElement>(".nav-link.router-link-active");
+  if(!active || !rail)return;
+  const item=active.getBoundingClientRect(), box=rail.getBoundingClientRect();
+  const behavior=ui.motionEnabled?"smooth":"instant";
+  if(item.left<box.left || item.right>box.right)
+    rail.scrollBy({left:item.left-box.left+(item.width-box.width)/2,behavior});
+  if(item.top<box.top || item.bottom>box.bottom)
+    rail.scrollBy({top:item.top-box.top+(item.height-box.height)/2,behavior});
+},{immediate:true});
 // Keep pointer lighting on a small composited layer; read layout only on entry/scroll.
 let reflectionFrame = 0;
 let reflectedPanel: HTMLElement | null = null;
@@ -113,7 +77,7 @@ async function toggleTheme(event: MouseEvent) {
     });
     await transition.ready;
     root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+radius+"px at "+x+"px "+y+"px)"]},
-      {duration:590,easing:"cubic-bezier(.23,.68,.29,1)",pseudoElement:"::view-transition-new(root)"});
+      {duration:ui.quick?270:490,easing:"cubic-bezier(.23,.68,.29,1)",pseudoElement:"::view-transition-new(root)"});
     await transition.finished;
   } catch {
     // The document may become hidden during the transition.
@@ -141,11 +105,13 @@ function reflect(event: PointerEvent) {
   });
 }
 onMounted(() => {
+  document.addEventListener("pointerdown",pressFeedback,{passive:true,capture:true});
   window.addEventListener("scroll", clearReflection, { capture: true, passive: true });
   window.addEventListener("resize", clearReflection, { passive: true });
 });
 onBeforeUnmount(() => {
   clearReflection();
+  document.removeEventListener("pointerdown",pressFeedback,true);
   window.removeEventListener("scroll", clearReflection, true);
   window.removeEventListener("resize", clearReflection);
 });
@@ -154,7 +120,7 @@ onMounted(store.load);
 <template>
   <div
     class="app-shell"
-    :class="{ 'sidebar-collapsed': collapsed }"
+    :class="{ 'sidebar-collapsed': collapsed, presenting: ui.presenting }"
     @pointermove="reflect"
   >
     <div class="ambient-scene" aria-hidden="true">
@@ -162,7 +128,7 @@ onMounted(store.load);
     </div>
     <LiquidRefraction v-if="sidebar && ui.glass === 'liquid' && ui.motionEnabled" :surface="sidebar" />
     <aside ref="sidebar" class="sidebar glass liquid-navigation">
-      <div id="sidebar-navigation" class="sidebar-scroll">
+      <div v-travel id="sidebar-navigation" class="sidebar-scroll">
       <RouterLink to="/overview" class="brand" aria-label="城乡之间首页"
         ><div class="brand-mark"><span></span><span></span><span></span></div>
         <div class="brand-text">
@@ -177,7 +143,7 @@ onMounted(store.load);
           :key="n.path"
           :to="`/${n.path}`"
           class="nav-link"
-          :title="n.label"
+          :title="n.label" :aria-label="n.label"
           ><component :is="n.icon" :size="18" :stroke-width="1.7" /><span>{{
             n.label
           }}</span
@@ -187,17 +153,10 @@ onMounted(store.load);
       <div class="side-divider"></div>
       <div class="side-label">研究支持 <span>RESOURCES</span></div>
       <nav aria-label="研究支持">
-        <RouterLink to="/district-map" class="nav-link" title="区县地图"><Map :size="18" :stroke-width="1.7"/><span>区县地图</span></RouterLink>
-        <RouterLink to="/pipeline" class="nav-link" title="数据工程"><Workflow :size="18" :stroke-width="1.7"/><span>数据工程</span></RouterLink>
-        <RouterLink to="/data" class="nav-link" title="数据与来源"
-          ><Table2 :size="18" :stroke-width="1.7" /><span
-            >数据与来源</span
-          ></RouterLink
-        ><RouterLink to="/methods" class="nav-link" title="研究方法"
-          ><BookOpen :size="18" :stroke-width="1.7" /><span
-            >研究方法</span
-          ></RouterLink
-        >
+        <RouterLink v-for="n in resources" :key="n.path" :to="'/'+n.path" class="nav-link" :title="n.label" :aria-label="n.label">
+          <component :is="n.icon" :size="18" :stroke-width="1.7"/><span>{{n.label}}</span>
+          <ChevronRight class="nav-chevron" :size="13"/>
+        </RouterLink>
       </nav>
       <div class="sidebar-bottom">
         <div class="side-art">
@@ -237,11 +196,13 @@ onMounted(store.load);
     <div class="main-shell">
       <header class="topbar">
         <div class="breadcrumb">
-          <span>研究工作台</span><ChevronRight :size="13" /><strong>{{
+          <span>{{group}}</span><ChevronRight :size="13" /><strong>{{
             current
           }}</strong>
         </div>
         <div class="topbar-right">
+          <QuickJump v-if="!ui.presenting"/>
+          <PresentationControls />
           <button
             class="icon-button appearance-button"
             aria-label="显示与动效设置"
@@ -268,27 +229,26 @@ onMounted(store.load);
             to="/methods"
             aria-label="查看方法说明"
             ><CircleHelp :size="18" /></RouterLink
-          ><span class="avatar" title="毕业设计 · 研究工作台">研</span>
+          ><LocalChat />
         </div>
       </header>
-      <main v-if="store.loading && !['/pipeline', '/district-map', '/brief'].includes(route.path)" class="loading-state">
+      <main v-if="store.loading && !route.meta.independent" class="loading-state">
         <div class="loading-orb"></div>
         <h2>正在整理城乡数据</h2>
         <p>让每一个数字都有据可循</p>
       </main>
-      <main v-else-if="store.error && !['/pipeline', '/district-map', '/brief'].includes(route.path)" class="loading-state">
+      <main v-else-if="store.error && !route.meta.independent" class="loading-state">
         <h2>暂时无法加载数据</h2>
         <p>{{ store.error }}</p>
         <button class="button primary" @click="store.load">重新加载</button>
       </main>
       <RouterView v-else v-slot="{ Component }"
-        ><Transition name="page" mode="out-in"
+        ><Transition name="page" :css="ui.motionEnabled"
           ><component :is="Component" :key="route.path" /></Transition
       ></RouterView>
     </div>
     <AppearanceSettings />
     <ToastStack />
-    <LocalChat />
     <PointDrawer />
   </div>
 </template>

@@ -18,6 +18,7 @@ class Settings(BaseSettings):
     ollama_chat_model:str|None=None
     ollama_thinking_model:str|None=None
     ollama_vulkan:bool=False
+    ollama_chat_cpu:bool|None=None
     mysql_database:str='urban_rural_research'
     api_host:str='127.0.0.1'
     api_port:int=8000

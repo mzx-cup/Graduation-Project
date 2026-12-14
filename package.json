@@ -4,23 +4,29 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "test": "node --experimental-strip-types --test tests/panel.test.mjs",
     "dev": "vite --host 127.0.0.1",
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "data": "python3 scripts/build_data.py"
+    "data": "python3 scripts/build_data.py",
+    "api:types": "python -X utf8 scripts/sync_api.py"
   },
   "dependencies": {
-    "vue": "^3.5.24",
-    "vue-router": "^4.6.3",
-    "pinia": "^3.0.4",
+    "@tanstack/vue-query": "^5.108.7",
+    "@tanstack/vue-table": "^8.21.3",
     "echarts": "^6.0.0",
-    "lucide-vue-next": "^0.468.0"
+    "lucide-vue-next": "^0.468.0",
+    "pinia": "^3.0.4",
+    "vue": "^3.5.24",
+    "vue-router": "^4.6.3"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.0.2",
+    "openapi-typescript": "^7.13.0",
+    "prettier": "^3.10.3",
+    "sass": "^1.94.0",
     "typescript": "~5.9.3",
     "vite": "^7.2.2",
-    "vue-tsc": "^3.1.4",
-    "sass": "^1.94.0"
+    "vue-tsc": "^3.1.4"
   }
 }

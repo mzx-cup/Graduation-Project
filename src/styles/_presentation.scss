@@ -1,0 +1,122 @@
+// Keep the existing glass theme on navigation, with quieter data surfaces.
+body::before { opacity: .58; }
+.app-shell .ambient-scene { opacity: .46; }
+.workspace {
+  .page-intro { margin-bottom: 16px; p { font-size: 13px; } }
+  .chart-card, .kpi, .filter-bar { background-color: var(--glass-strong); border-radius: 16px; }
+  .section-caption { margin-top: 14px; font-size: var(--analysis-size); }
+  .card-head h3 { font-size: 16px; line-height: 1.45; }
+  .card-head p, .card-foot, .kpi .kpi-top span, .kpi .kpi-growth,
+  .sample-count, .filter-label, .city-chips button, .date-selects select,
+  .table-toolbar small, .data-table th, .data-table th button { font-size: var(--analysis-size); }
+  .data-table td { font-size: 13px; font-variant-numeric: tabular-nums; }
+  .kpi-value { font-variant-numeric: tabular-nums; }
+  .kpi .kpi-value { color: var(--text); }
+  .kpi .kpi-growth { flex-wrap: wrap; }
+}
+.finding {
+  padding: 14px 18px;
+  border-radius: var(--analysis-radius);
+  color: var(--text);
+  background-color: var(--glass-strong);
+  border-inline-start: 3px solid var(--blue);
+  .finding-row {
+    display: flex; align-items: center; gap: 12px;
+    > svg { color: var(--blue); flex: none; }
+    strong { font-size: 16px; line-height: 1.6; }
+    a { display: flex; gap: 4px; color: var(--blue); align-items: center;
+      font-weight: 600; margin-left: auto; white-space: nowrap; font-size: 13px; }
+  }
+  details { margin: 5px 0 0 34px; color: var(--secondary); font-size: var(--analysis-size); }
+  summary { cursor: pointer; width: fit-content; }
+  .table-scroll { margin: 12px 0; }
+  p { line-height: 1.65; }
+}
+.present-button, .present-steps {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text); white-space: nowrap;
+}
+.present-button {
+  padding: 8px 10px; background: var(--glass-strong); border: 1px solid var(--line);
+  border-radius: 10px; font-weight: 600;
+  &:hover { color: var(--blue); }
+}
+@media (min-width: 961px) {
+  .main-shell .topbar { height: 58px; }
+  .main-shell .workspace { padding-top: 19px; }
+  .main-shell .breadcrumb, .sidebar .nav-link { font-size: 13px; }
+  .main-shell .update-time { font-size: 12px; }
+  .workspace .kpi-value { font-size: clamp(26px, 2.2vw, 34px); }
+}
+@media (min-width: 961px) and (max-height: 800px) {
+  .sidebar .sidebar-scroll .nav-link { height: 36px; min-height: 36px; margin-block: 2px; }
+  .sidebar .sidebar-scroll .side-label { margin-block: 10px 5px; }
+  .sidebar .sidebar-scroll .side-divider { margin-block: 8px; }
+  .workspace .page-intro .eyebrow, .workspace .page-intro p { display: none; }
+  .workspace .page-intro h1 { margin: 0; font-size: 23px; }
+}
+@media (max-width: 960px) {
+  .topbar .present-button span, .topbar .update-time, .topbar .top-separator { display: none; }
+  .topbar .present-button { padding: 7px; }
+}
+@media (max-width: 760px) {
+  .workspace .section-caption { flex-wrap: wrap; gap: 5px; }
+  .workspace .kpi .kpi-top { padding-right: 0; }
+  .workspace .kpi .kpi-icon { display: none; }
+  .workspace .page-intro p { font-size: 12px; }
+  .workspace .card-head h3 { font-size: 14px; }
+  .finding { padding: 12px; }
+  .finding .finding-row { gap: 8px; strong { font-size: 14px; } > svg { display: none; } }
+  .finding details { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .topbar .breadcrumb > :not(strong) { display: none; }
+  .workspace .city-filter { flex-wrap: wrap; }
+  .workspace .city-chips { flex-wrap: wrap; }
+  .workspace .kpi .kpi-growth { font-size: 11px; }
+}
+.app-shell.presenting {
+  --analysis-size: 15px;
+  .sidebar, .update-time, .top-separator, .appearance-button,
+  .topbar-right > a, .page-intro .intro-actions, .timeline { display: none; }
+  .main-shell { margin-left: 0; }
+  .topbar {
+    position: sticky; top: 0; z-index: 35;
+    background: var(--bg); padding: 0 3vw; margin: 0;
+  }
+  .workspace { padding: 18px 3vw 48px; }
+  .workspace .page-intro h1 { font-size: clamp(21px, 2.2vw, 34px); }
+  .breadcrumb strong, .present-steps, .workspace .card-head h3,
+  .finding .finding-row strong { font-size: clamp(15px, 1.4vw, 21px); }
+  .workspace .data-table td, .method-card p { font-size: 16px; }
+  .workspace .kpi-value { font-size: clamp(26px, 2.7vw, 42px); }
+  @media (max-width: 560px) {
+    --analysis-size: 12px;
+    .topbar .theme-toggle { display: none; }
+    .present-steps { gap: 0; }
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell .sidebar .sidebar-scroll {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    overflow: auto hidden;
+    scrollbar-width: none;
+    .side-label { display: none; }
+    > nav { min-width: max-content; }
+    .nav-link { flex: none; width: 40px; padding: 0; }
+  }
+  .workspace .city-filter .filter-label { display: none; }
+  .workspace .city-chips { justify-content: space-between; }
+  .workspace .city-chips button { white-space: nowrap; padding-inline: 4px; }
+  .workspace .section-caption > span:last-child { font-size: 11px; }
+}
+@media (max-width: 480px) {
+  .workspace .page-intro { flex-wrap: wrap; gap: 6px; }
+  .workspace .page-intro h1 { font-size: 18px; }
+  .workspace .page-intro p, .workspace .page-intro .eyebrow { display: none; }
+  .workspace .intro-actions { margin-top: 5px; }
+  .workspace .intro-actions .button { padding: 7px; }
+}

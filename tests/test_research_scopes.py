@@ -45,13 +45,13 @@ def test_collection_matrix_preserves_denominators_and_missing_cells():
     assert all(r['value']!='0' for r in rows if r['status']=='not_yet_obtained')
 
 def test_beijing_pilot_is_raw_and_does_not_include_growth_column():
-    file=ROOT/'data/trials/s1/beijing.jsonl';rows=[json.loads(l) for l in file.read_text().splitlines()]
+    file=ROOT/'data/trials/s1/beijing.jsonl';rows=[json.loads(l) for l in file.read_text(encoding='utf-8').splitlines()]
     assert len(rows)==280 and len({(r['year'],r['population'],r['indicator']) for r in rows})==280
     assert all(2015<=int(r['year'])<=2024 and r['statistic']=='level' and r['unit']=='元/人' and '待' in r['verification'] for r in rows)
     assert not (ROOT/'data/staging/beijing.jsonl').exists()
 
 def test_trial_versions_do_not_become_new_facts_or_final_acceptance():
-    s=json.loads((ROOT/'data/manifests/pilot_summary.json').read_text())
+    s=json.loads((ROOT/'data/manifests/pilot_summary.json').read_text(encoding='utf-8'))
     assert s['pilotRows']>=s['pilotUniqueFacts']>s['potentiallyNewKeysVsArchiveAndV2']>0
     assert s['publishedAdded']==0 and s['allPilotValuesPendingReview']
     assert s['unresolvedTrialDifferences']>0

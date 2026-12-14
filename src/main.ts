@@ -1,37 +1,53 @@
+import { VueQueryPlugin } from "@tanstack/vue-query";
 import { createApp } from "vue";
 import { createPinia } from "pinia";
 import { createRouter, createWebHashHistory } from "vue-router";
+import { travel,reveal } from "./motion";
 import App from "./App.vue";
-import Workspace from "./Workspace.vue";
-import DataEngineering from './DataEngineering.vue';
-import MiningAnalysis from './MiningAnalysis.vue';
+import { pages } from "./navigation";
+
 import "./style.scss";
-const paths = [
-  "overview",
-  "income",
-  "consumption",
-  "gap",
-  "correlation",
-  "evaluation",
-  "data",
-  "methods",
-];
+const modules: Record<
+  string,
+  () => Promise<{ default: import("vue").Component }>
+> = {
+  library: () => import("./Library.vue"),
+  dashboard: () => import("./Dashboard.vue"),
+  pipeline: () => import("./DataEngineering.vue"),
+  mining: () => import("./MiningAnalysis.vue"),
+  brief: () => import("./ResearchBrief.vue"),
+  "district-map": () => import("./DistrictMap.vue"),
+};
+const workspace = () => import("./Workspace.vue");
 const router = createRouter({
   history: createWebHashHistory(),
-  scrollBehavior: () => ({ top: 0 }),
+  scrollBehavior: (to) =>
+    to.path === "/data" && to.query.tab === "records" ? false : { top: 0 },
   routes: [
     { path: "/", redirect: "/overview" },
-    {path:'/pipeline',component:DataEngineering},
-    {path:'/mining',component:MiningAnalysis},
-    {path:'/uploads',redirect:{path:'/pipeline',query:{tab:'upload'}}},
-    {path:'/brief',component:() => import('./ResearchBrief.vue')},
-    {path:'/district-map',component:() => import('./DistrictMap.vue')},
-    ...paths.map((path) => ({ path: `/${path}`, component: Workspace })),
+    {
+      path: "/uploads",
+      redirect: { path: "/pipeline", query: { tab: "upload" } },
+    },
+    ...pages.map(({ path }) => ({
+      path: "/" + path,
+      component: modules[path] ?? workspace,
+      meta: {
+        independent: ["library", "pipeline", "district-map", "brief"].includes(
+          path,
+        ),
+      },
+    })),
     { path: "/:pathMatch(.*)*", redirect: "/overview" },
   ],
 });
-createApp(App).use(createPinia()).use(router).mount("#app");
+createApp(App).directive("travel",travel).directive("reveal",reveal).use(createPinia()).use(VueQueryPlugin).use(router).mount("#app");
 
-if (import.meta.env.DEV && new URLSearchParams(location.search).has('profile')) {
-  import('./dev/performanceProbe').then(({startRenderingProbe})=>startRenderingProbe());
+if (
+  import.meta.env.DEV &&
+  new URLSearchParams(location.search).has("profile")
+) {
+  import("./dev/performanceProbe").then(({ startRenderingProbe }) =>
+    startRenderingProbe(),
+  );
 }

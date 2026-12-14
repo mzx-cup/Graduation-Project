@@ -91,12 +91,22 @@ html.theme-ripple::view-transition-old(root) { z-index: 1; }
   }
   .app-shell.sidebar-collapsed .sidebar {
     --icon-anchor: 50%;
-    .brand-mark { left: 50%; }
-    .side-label, .brand-text, .nav-link > span, .side-footer-label { opacity: 0; visibility: hidden; pointer-events: none; }
-    .nav-chevron { opacity: 0; visibility: hidden; }
-    .side-art { visibility: hidden; }
-    .side-footer { position: relative; }
-    .side-footer button { position: absolute; right: calc(50% - 17px); }
+    padding-inline: 8px;
+    .sidebar-scroll {
+      width:100%;min-width:0;scrollbar-width:none;
+      &::-webkit-scrollbar {display:none}
+    }
+    .brand, .nav-link {
+      box-sizing:border-box;min-width:0;width:100%;padding:0;
+      justify-content:center;gap:0;margin-inline:0;
+    }
+    .brand {margin-bottom:18px}
+    .brand-mark {left:50%}
+    .side-label,.brand-text,.nav-link>span,.nav-chevron,.side-footer-label,.sidebar-bottom {display:none}
+    .side-divider {margin-inline:auto;width:60%}
+    .side-footer {justify-content:center;gap:0}
+    .side-footer button {position:static;margin:0}
+
   }
 }
 

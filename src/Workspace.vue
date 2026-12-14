@@ -1,23 +1,16 @@
 <script setup lang="ts">
-import { computed, ref, watch, onBeforeUnmount } from "vue";
+import {useTimeline} from "./composables/useTimeline";
+import { computed, ref, watch, defineAsyncComponent } from "vue";
 import { useRoute } from "vue-router";
 import {
   ArrowUpRight,
   ArrowDownRight,
   ArrowRight,
   Download,
-  CalendarDays,
-  RotateCcw,
-  SlidersHorizontal,
-  Check,
   Info,
-  Sparkles,
   Database,
   ExternalLink,
   Search,
-  ChevronLeft,
-  ChevronRight,
-  ArrowDownUp,
   Play,
   Pause,
   FileText,
@@ -35,17 +28,19 @@ import KpiCard from "./components/KpiCard.vue";
 import * as charts from "./charts";
 import TopicCharts from "./components/TopicCharts.vue";
 import {
-  avg,
-  avgOrNull,
-  growthPct,
   colors,
   fmt,
   pearson,
-  diff,
   downloadText,
   csvCell,
 } from "./utils";
-import type { Metric, RecordRow } from "./types";
+import { annualPairs, metricDefs, modes, summarizePanel } from "./domain/panel";
+import WeightExperiment from "./components/WeightExperiment.vue";
+import ResearchFinding from "./components/ResearchFinding.vue";
+import ResearchFilters from "./components/ResearchFilters.vue";
+const RecordsTable = defineAsyncComponent(() => import("./components/RecordsTable.vue"));
+import MethodsContent from "./components/MethodsContent.vue";
+import type { RecordRow } from "./types";
 const store = useDataStore(),
   route = useRoute(),
   ui = useUiStore();
@@ -55,7 +50,7 @@ const content: Record<
   { title: string; en: string; description: string }
 > = {
   overview: {
-    title: "从城乡之间，看见生活的变化",
+    title: "四市城乡收入与消费概览",
     en: "THE BIG PICTURE",
     description: "以四座城市为坐标，观察收入与消费的时间变迁。",
   },
@@ -87,7 +82,7 @@ const content: Record<
   data: {
     title: "每一个数字，都有来处",
     en: "BEHIND THE NUMBERS",
-    description: "查看核验后的数据、官方原始来源与逐项核验记录。",
+    description: "查看已发布的收支数据、官方来源与核验记录。",
   },
   methods: {
     title: "让分析，有迹可循",
@@ -96,48 +91,11 @@ const content: Record<
   },
 };
 const heading = computed(() => content[page.value] ?? content.overview!);
-const allYears = computed(() => Array.from({ length: (store.dataset?.meta.endYear ?? 2025) - (store.dataset?.meta.startYear ?? 2020) + 1 }, (_, i) => (store.dataset?.meta.startYear ?? 2020) + i));
 const structureYear = ref(2024);
 const structureYears = computed(() => store.dataset?.meta.structureYears ?? [2024]);
-const metricDefs = [
-  { key: "urbanIncome" as Metric, label: "城镇居民人均可支配收入" },
-  { key: "ruralIncome" as Metric, label: "农村居民人均可支配收入" },
-  { key: "urbanConsumption" as Metric, label: "城镇居民人均消费支出" },
-  { key: "ruralConsumption" as Metric, label: "农村居民人均消费支出" },
-];
-const kpis = computed(() =>
-  metricDefs.map((m) => {
-    // 逐年均值；缺测年份保持 null，绝不折成 0，否则基期会被算成 0 而得到 Infinity。
-    const series = store.years.map((y) =>
-      avgOrNull(store.rows.filter((r) => r.year === y).map((r) => r[m.key])),
-    );
-    // 基期取窗口内第一个有数据的年份（2013 目前无观测，会自动顺延到 2015）。
-    const baseIndex = series.findIndex((v) => v !== null);
-    let lastIndex = -1;
-    for (let i = series.length - 1; i >= 0; i -= 1) {
-      if (series[i] !== null) {
-        lastIndex = i;
-        break;
-      }
-    }
-    const sparkline = series.filter((v): v is number => v !== null);
-    return {
-      ...m,
-      value: lastIndex >= 0 ? series[lastIndex]! : null,
-      series: sparkline,
-      growth:
-        baseIndex >= 0 && lastIndex > baseIndex
-          ? growthPct(series[baseIndex], series[lastIndex])
-          : null,
-      // 只有一年有观测时增长率无定义，基期传 null 以便前端区分“单年观察”。
-      growthBase:
-        baseIndex >= 0 && lastIndex > baseIndex
-          ? store.years[baseIndex]!
-          : null,
-      partial: sparkline.length !== series.length,
-    };
-  }),
-);
+const panel = computed(() => summarizePanel(store.rows, store.selected, store.years, store.sampleMode));
+const kpis = computed(() => panel.value.kpis);
+const sampleLabel = computed(() => panel.value.sampleLabel + (panel.value.sampleLabel.includes("、") ? " · 简单均值" : ""));
 const ratioKind = ref<"incomeRatio" | "consumptionRatio">("incomeRatio"),
   barKind = ref<"income" | "consumption">("income");
 const group = ref("城镇"),
@@ -309,77 +267,15 @@ const correlations = computed(() =>
     const rows = store.rows.filter((r) => r.city === city);
     const ik = group.value === "城镇" ? "urbanIncome" : "ruralIncome",
       ck = group.value === "城镇" ? "urbanConsumption" : "ruralConsumption";
-    let xs = rows.map((r) => r[ik]),
-      ys = rows.map((r) => r[ck]);
-    if (differenced.value) {
-      xs = diff(xs);
-      ys = diff(ys);
-    }
+    const pairs = annualPairs(rows, ik, ck, differenced.value);
+    const xs = pairs.map(p => p[0]), ys = pairs.map(p => p[1]);
     return { city, r: pearson(xs, ys), n: xs.length };
   }),
 );
-const avgRatio = computed(() => avgOrNull(store.latest.map((r) => r.incomeRatio)));
-// 期初年份可能整年无观测（如 2013），此时相对差距变化无定义，返回 null 而不是拿 0 相减。
-const ratioChange = computed(() => {
-  const base = avgOrNull(
-    store.rows.filter((r) => r.year === store.start).map((r) => r.incomeRatio),
-  );
-  return base === null || avgRatio.value === null
-    ? null
-    : base - avgRatio.value;
-});
-const minRatioCity = computed(
-  () => [...store.latest].sort((a, b) => a.incomeRatio - b.incomeRatio)[0],
-);
-const biggestRuralGrowth = computed(() => {
-  const ranked = store.selected
-    .map((city) => {
-      const rs = store.rows.filter((r) => r.city === city);
-      return {
-        city,
-        value: growthPct(
-          rs[0]?.ruralIncome ?? null,
-          rs.at(-1)?.ruralIncome ?? null,
-        ),
-      };
-    })
-    .filter((x): x is { city: string; value: number } => x.value !== null)
-    .sort((a, b) => b.value - a.value);
-  return ranked[0] ?? null;
-});
+const avgRatio = computed(() => panel.value.avgRatio);
+const ratioChange = computed(() => panel.value.ratioChange);
 const structureYearNote = computed(() => `${structureYear.value} 年结构截面，独立于趋势年份筛选；分项占比以分项合计为分母。缺少完整分类的城市留空，不填 0。`);
-function startChanged(event: Event) {
-  store.start = Number((event.target as HTMLSelectElement).value);
-  if (store.end < store.start) store.end = store.start;
-}
-function endChanged(event: Event) {
-  store.end = Number((event.target as HTMLSelectElement).value);
-  if (store.start > store.end) store.start = store.end;
-}
-const playing = ref(false);
-let timer: ReturnType<typeof setInterval> | undefined;
-function stop() {
-  if (timer) clearInterval(timer);
-  timer = undefined;
-  playing.value = false;
-}
-function play() {
-  if (!ui.motionEnabled) {
-    ui.notify("动效已关闭，可拖动时间轴手动切换年份", "info");
-    return;
-  }
-  if (playing.value) {
-    stop();
-    return;
-  }
-  playing.value = true;
-  if (store.end === 2025) store.end = store.start;
-  timer = setInterval(() => {
-    if (store.end < 2025) store.end++;
-    else stop();
-  }, 1400);
-}
-onBeforeUnmount(stop);
+const {playing,play,seek,speed,stop,limit}=useTimeline();
 function exportCsv() {
   exportRows(store.rows);
 }
@@ -396,6 +292,8 @@ function exportRows(rows: RecordRow[]) {
     "城乡消费比",
     "收入绝对差_元",
     "消费绝对差_元",
+    "城镇消费率_%",
+    "农村消费率_%",
     "熵权综合得分",
   ];
   const data = rows.map((r) => [
@@ -406,6 +304,8 @@ function exportRows(rows: RecordRow[]) {
     r.consumptionRatio.toFixed(6),
     r.incomeGap,
     r.consumptionGap,
+    r.urbanRate,
+    r.ruralRate,
     r.score.toFixed(6),
   ]);
   downloadText(
@@ -423,20 +323,20 @@ function exportReport() {
     [
       `城乡居民收入与消费分析简报`,
       `${store.start}—${store.end} | ${store.selected.join("、")}`,
-      `生成口径：金额为名义人均值；指标卡为所选城市简单均值。`,
+      `名义人均金额 · ${modes[store.sampleMode]} · 期末：${sampleLabel.value}。城市年度覆盖 ${panel.value.actual}/${panel.value.expected}。`,
       ``,
       ...kpis.value.map(
         (k) =>
-          `${k.label}：${k.value === null ? "—（本期无观测）" : `${fmt(k.value)} 元/人`}${
+          `${k.label}：${k.value === null ? "—（期末无符合口径的观测）" : `${fmt(k.value)} 元/人`}${
             k.growth === null
               ? ""
-              : `；较 ${k.growthBase} 年累计变化 ${k.growth.toFixed(2)}%`
+              : `；较 ${store.start} 年累计变化 ${k.growth.toFixed(2)}%`
           }`,
       ),
       ``,
-      `${store.end} 年城乡收入比的所选城市简单均值：${avgRatio.value === null ? "—（本期无观测）" : avgRatio.value.toFixed(3)}`,
+      `${store.end} 年城乡收入比的样本简单均值：${avgRatio.value === null ? "—（期末无符合口径的观测）" : avgRatio.value.toFixed(3)}`,
       ratioChange.value === null
-        ? `较期初的相对差距变化：—（${store.start} 年无观测，无法计算）`
+        ? `较期初的相对差距变化：—（${panel.value.note}）`
         : `较期初${ratioChange.value >= 0 ? "下降" : "上升"} ${Math.abs(ratioChange.value).toFixed(3)}`,
       ``,
       `${store.end} 年探索性熵权综合评价（非官方排名）：`,
@@ -466,44 +366,12 @@ function exportReport() {
   );
 }
 // Data table uses the same filters as the charts, then applies local search and sorting.
-const dataTab = ref("records"),
-  query = ref(""),
-  tablePage = ref(1),
-  sortKey = ref<keyof RecordRow>("year"),
-  sortDir = ref(1);
+const dataTab = ref("records");
 watch(() => route.path === "/data" ? route.query.tab : undefined, (tab) => {
   if (tab === "sources") dataTab.value = "sources";
+  else if (tab === "records") dataTab.value = "records";
 }, {immediate: true});
-const tableRows = computed(() =>
-  store.rows
-    .filter((r) => `${r.city} ${r.year}`.includes(query.value.trim()))
-    .sort((a, b) => {
-      const x = a[sortKey.value],
-        y = b[sortKey.value];
-      return (
-        (typeof x === "number" && typeof y === "number"
-          ? x - y
-          : String(x).localeCompare(String(y), "zh-CN")) * sortDir.value
-      );
-    }),
-);
-const pageCount = computed(() =>
-  Math.max(1, Math.ceil(tableRows.value.length / 12)),
-);
-const pagedRows = computed(() =>
-  tableRows.value.slice((tablePage.value - 1) * 12, tablePage.value * 12),
-);
-watch(
-  [() => store.start, () => store.end, () => store.selected, query],
-  () => (tablePage.value = 1),
-);
-function sort(key: keyof RecordRow) {
-  if (sortKey.value === key) sortDir.value *= -1;
-  else {
-    sortKey.value = key;
-    sortDir.value = 1;
-  }
-}
+watch(() => store.chartPlan, plan => { if (plan) dataTab.value = "records"; });
 const sourceQuery = ref("");
 const filteredSources = computed(() =>
   store.dataset!.sources.filter((s) =>
@@ -577,26 +445,6 @@ const weightLabels: Record<string, string> = {
   incomeRatio: "城乡收入比",
   consumptionRatio: "城乡消费比",
 };
-function applyWindow(start: number, end: number) {
-  stop();
-  store.start = start;
-  store.end = end;
-  ui.notify(
-    `已切换至 ${start}—${end} 年，${store.rows.length} 条城市年度观测`,
-    "info",
-  );
-}
-function resetFilters() {
-  stop();
-  store.reset();
-  ui.notify("已恢复四市与任务书研究期", "info");
-}
-watch(
-  () => ui.motionEnabled,
-  (enabled) => {
-    if (!enabled) stop();
-  },
-);
 </script>
 
 <template>
@@ -608,108 +456,25 @@ watch(
         <p>{{ heading.description }}</p>
       </div>
       <div class="intro-actions">
-        <RouterLink v-if="page === 'overview'" to="/brief" class="button subtle">研究简报</RouterLink><button class="button subtle report-button" @click="exportReport">
+        <RouterLink v-if="page === 'overview'" to="/brief" class="button subtle" aria-label="研究简报"><FileText :size="15" />研究简报</RouterLink><button class="button subtle report-button" @click="exportReport">
           <FileText :size="15" />导出简报</button
-        ><button class="button primary" @click="exportCsv">
+        ><button class="button primary" aria-label="导出数据" @click="exportCsv">
           <Download :size="15" />导出数据
         </button>
       </div>
     </section>
 
-    <div v-if="store.pointFocus && page !== 'methods'" class="point-filter-chip">
-      图表筛选 · {{ store.selected.join('、') }} · {{ store.start }}—{{ store.end }}
-      <button type="button" @click="store.undoPointFocus">撤销</button>
-    </div>
-    <section
-      v-if="page !== 'methods'"
-      class="filter-bar glass"
-      aria-label="分析筛选条件"
-    >
-      <div class="date-filter">
-        <CalendarDays :size="16" /><span class="filter-label">年份范围</span>
-        <div class="date-selects">
-          <select
-            aria-label="起始年份"
-            :value="store.start"
-            @change="startChanged"
-          >
-            <option v-for="y in allYears" :key="y" :value="y">
-              {{ y }}
-            </option></select
-          ><span>—</span
-          ><select
-            aria-label="结束年份"
-            :value="store.end"
-            @change="endChanged"
-          >
-            <option v-for="y in allYears" :key="y" :value="y">
-              {{ y }}
-            </option></select
-          >
-        </div>
-      </div>
-      <div class="filter-divider"></div>
-      <div class="city-filter">
-        <span class="filter-label">观察城市</span>
-        <div class="city-chips">
-          <button
-            v-for="city in store.dataset!.meta.cities"
-            :key="city"
-            :class="{ active: store.selected.includes(city) }"
-            :style="{ '--city-color': colors[city] }"
-            :aria-pressed="store.selected.includes(city)"
-            :disabled="
-              store.selected.length === 1 && store.selected[0] === city
-            "
-            @click="store.toggleCity(city)"
-          >
-            <span class="city-dot"></span>{{ city
-            }}<Check v-if="store.selected.includes(city)" :size="11" />
-          </button>
-        </div>
-      </div>
-      <div class="filter-end">
-        <button
-          class="icon-button"
-          title="重置筛选"
-          aria-label="重置筛选"
-          @click="resetFilters"
-        >
-          <RotateCcw :size="15" /></button
-        ><span class="sample-count"
-          ><SlidersHorizontal :size="13" />{{ store.rows.length }} 条观测</span
-        >
-      </div>
-    </section>
-    <div
-      v-if="page !== 'methods'"
-      class="scope-presets"
-      aria-label="研究时间预设"
-    >
-      <span>研究窗口</span
-      ><button
-        :class="{ active: store.start === 2020 && store.end === 2025 }"
-        :aria-pressed="store.start === 2020 && store.end === 2025"
-        @click="applyWindow(2020, 2025)"
-      >
-        2020—2025 <small>任务书研究期</small>
-      </button>
-      <button
-        v-if="(store.dataset?.meta.startYear ?? 2020) <= 2013"
-        :class="{ active: store.start === 2013 && store.end === 2025 }"
-        :aria-pressed="store.start === 2013 && store.end === 2025"
-        @click="applyWindow(2013, 2025)"
-      >
-        2013—2025 <small>含历史扩展</small>
-      </button>
-    </div>
+    <ResearchFilters v-if="page !== 'methods'" :panel="panel"
+      :show-mode="['overview','gap','income','consumption'].includes(page)" @pause="stop" />
 
     <template v-if="page === 'overview'">
+      <ResearchFinding />
+      <RouterLink class="board-link" to="/dashboard">我的仪表盘 · 自定义布局、联动筛选与整页解读 <ArrowUpRight :size="15" /></RouterLink>
       <div class="section-caption">
         <span
           ><span class="tiny-dot"></span>{{ store.end }} 年 ·
           {{
-            store.selected.length === 1 ? store.selected[0] : "所选城市简单均值"
+            sampleLabel
           }}</span
         ><span>名义金额 · 单位：元 / 人 <Info :size="12" /></span>
       </div>
@@ -721,9 +486,8 @@ watch(
             label: k.label,
             value: k.value,
             growth: k.growth,
-            growthBase: k.growthBase,
+            note: panel.note,
             series: k.series,
-            partial: k.partial,
           }"
           :index="i"
           :start="store.start"
@@ -827,8 +591,8 @@ watch(
         <ChartCard class="span-6" title="城乡居民消费趋势" subtitle="所选城市与年份 · 元 / 人">
           <ChartView :option="consumptionChart" label="城乡居民人均消费支出趋势" :trace="{ metric: '消费支出', unit: '元/人' }" />
         </ChartCard>
-        <ChartCard class="span-6" title="城乡消费支出同比" subtitle="按所选城市汇总 · %">
-          <ChartView :option="consumptionGrowthChart" label="城乡人均消费支出同比" unit="%" />
+        <ChartCard class="span-6" title="农村消费支出同比" subtitle="按城市分别计算 · %">
+          <ChartView :option="consumptionGrowthChart" label="农村人均消费支出同比" unit="%" />
         </ChartCard>
         <ChartCard class="span-6" title="城镇居民消费率" subtitle="消费支出占可支配收入的比例">
           <ChartView :option="urbanRateChart" label="城镇居民消费率走势" unit="%" />
@@ -844,29 +608,11 @@ watch(
         <RouterLink class="glass overview-link" to="/district-map"><span><strong>区县地图</strong><small>按城市、年份和指标查看已发布区县数据</small></span><ArrowRight :size="18" /></RouterLink>
         <RouterLink class="glass overview-link" to="/pipeline?tab=forecast"><span><strong>2026 年预测</strong><small>查看历史走势、外推值和本地 AI 解读</small></span><ArrowRight :size="18" /></RouterLink>
       </div>
-      <section class="insight-bar glass">
-        <div class="insight-icon"><Sparkles :size="19" /></div>
-        <div>
-          <strong>数据里的小发现</strong>
-          <p v-if="minRatioCity && biggestRuralGrowth">
-            {{ store.end }} 年，{{ minRatioCity.city }}的城乡收入比在所选城市中最低，为
-            <b>{{ minRatioCity.incomeRatio.toFixed(2) }}</b
-            >；{{ biggestRuralGrowth.city }}农村收入较期初{{
-              biggestRuralGrowth.value >= 0 ? "增长" : "下降"
-            }}
-            <b>{{ Math.abs(biggestRuralGrowth.value).toFixed(1) }}%</b>。
-          </p>
-          <p v-else>所选年份缺少可比观测，暂无法给出城乡收入比与农村收入变化。</p>
-        </div>
-        <RouterLink to="/gap" class="text-link"
-          >深入探索 <ArrowUpRight :size="15"
-        /></RouterLink>
-      </section>
       <div class="timeline">
         <button
           class="icon-button play-button"
           :aria-label="playing ? '暂停年份播放' : '播放年份变化'"
-          @click="play"
+          :disabled="store.start>=limit" @click="play"
         >
           <Pause v-if="playing" :size="14" /><Play v-else :size="14" /></button
         ><span>时间漫游</span
@@ -875,11 +621,14 @@ watch(
           aria-label="时间漫游结束年份"
           type="range"
           :min="store.start"
-          max="2025"
+          :max="limit" @pointerdown="stop"
           :value="store.end"
-          @input="store.end = Number(($event.target as HTMLInputElement).value)"
-        /><span class="timeline-year">2025</span
+          @input="seek(Number(($event.target as HTMLInputElement).value))"
+        /><span class="timeline-year">{{limit}}</span
         ><strong>{{ store.end }}</strong>
+          <select aria-label="播放速度" v-model.number="speed">
+            <option v-for="s in [0.5,1,1.5,2]" :key="s" :value="s">{{s}}×</option>
+          </select>
       </div>
     </template>
 
@@ -888,7 +637,7 @@ watch(
         <span
           >{{ store.end }} 年 ·
           {{
-            store.selected.length === 1 ? store.selected[0] : "所选城市简单均值"
+            sampleLabel
           }}</span
         ><span>金额为名义人均值</span>
       </div>
@@ -904,9 +653,8 @@ watch(
             label: k.label,
             value: k.value,
             growth: k.growth,
-            growthBase: k.growthBase,
+            note: panel.note,
             series: k.series,
-            partial: k.partial,
           }"
           :index="page === 'income' ? i : i + 2"
           :start="store.start"
@@ -925,7 +673,7 @@ watch(
               page === "income"
                 ? avgRatio === null
                   ? `${store.end} 年所选城市缺少观测，暂无法给出城乡收入比。`
-                  : `所选城市 ${store.end} 年城乡收入比简单均值为 ${avgRatio.toFixed(2)}。收入比下降，表示相对差距收窄，不一定意味着绝对差额下降。`
+                  : `${sampleLabel} · ${store.end} 年城乡收入比简单均值为 ${avgRatio.toFixed(2)}。收入比下降，表示相对差距收窄，不一定意味着绝对差额下降。`
                 : "消费率反映消费支出与可支配收入的关系；结构图帮助比较支出方向，不能直接据此推断生活质量。"
             }}
           </p>
@@ -961,7 +709,7 @@ watch(
           :title="page === 'income' ? '收入从哪里来' : '消费花在哪里'"
           :subtitle="`${structureYear} 年 · 同口径结构对比`"
           ><template #actions
-            ><div class="structure-actions"><select v-model.number="structureYear" class="mini-select" aria-label="结构分析年份"><option v-for="y in structureYears" :key="y" :value="y">{{y}} 年</option></select><div class="segmented small">
+            ><div class="structure-actions"><select v-model.number="structureYear" class="mini-select" aria-label="结构分析年份"><option v-for="y in structureYears" :key="y" :value="y">{{y}} 年</option></select><div v-travel class="segmented small">
               <button
                 v-for="g in ['城镇', '农村']"
                 :key="g"
@@ -977,7 +725,7 @@ watch(
                 ? incomeStructureChart
                 : consumptionStructureChart
             "
-            :label="`${structureYear}年城乡居民收支结构占比堆叠图`" :context="`${structureYear} 年 · ${store.selected.join('、')} · ${structureGroup}`" unit="%"
+            :label="`${structureYear}年${structureGroup}居民${page==='income'?'收入':'消费支出'}结构占比堆叠图`" :context="`${structureYear} 年 · ${store.selected.join('、')} · ${structureGroup}`" unit="%"
           /><template #footer>{{ structureYearNote }}</template></ChartCard
         ><ChartCard
           class="span-5"
@@ -1037,7 +785,7 @@ watch(
             />{{ Math.abs(ratioChange).toFixed(3) }}<em>倍</em></strong
           ><strong v-else
             >—<em
-              >{{ store.start }} 年无观测</em
+              >{{ panel.note }}</em
             ></strong
           >
         </div>
@@ -1111,7 +859,7 @@ watch(
         </button>
       </section>
       <div class="analysis-toolbar">
-        <div class="segmented">
+        <div v-travel class="segmented">
           <button
             v-for="g in ['城镇', '农村']"
             :key="g"
@@ -1121,7 +869,7 @@ watch(
             {{ g }}居民
           </button>
         </div>
-        <div class="segmented">
+        <div v-travel class="segmented">
           <button
             :class="{ active: !differenced }"
             @click="differenced = false"
@@ -1181,6 +929,7 @@ watch(
     </template>
 
     <template v-else-if="page === 'evaluation'">
+      <WeightExperiment :labels="weightLabels" />
       <section class="notice glass">
         <Hexagon :size="19" />
         <p>
@@ -1250,12 +999,26 @@ watch(
     </template>
 
     <template v-else-if="page === 'data'">
+      <details class="glass experiment">
+        <summary>城市年度覆盖矩阵 · {{panel.actual}} / {{panel.expected}}</summary>
+        <p>有记录表示四项年度收支均已进入汇总表。缺失的格子不补零。点击有记录的年份可聚焦，使用顶部撤销恢复。</p>
+        <div class="table-scroll"><table class="data-table">
+          <thead><tr><th>城市</th><th v-for="year in store.years" :key="year">{{year}}</th></tr></thead>
+          <tbody><tr v-for="city in store.selected" :key="city"><td>{{city}}</td>
+            <td v-for="year in store.years" :key="year">
+              <button class="coverage-cell" v-if="store.rows.some(r=>r.year===year && r.city===city)"
+                :aria-label="city+year+'年有记录'" @click="store.focusPoint(city,year)">有记录</button>
+              <span v-else>缺失</span>
+            </td>
+          </tr></tbody>
+        </table></div>
+      </details>
       <div class="data-summary">
         <article class="glass">
           <Database :size="21" />
           <div>
             <strong>{{store.dataset!.records.length}} <small>条</small></strong
-            ><span>四市年度观测</span>
+            ><span>全部城市年度观测</span>
           </div>
         </article>
         <article class="glass">
@@ -1283,7 +1046,7 @@ watch(
         </article>
       </div>
       <section class="glass data-panel">
-        <div class="data-tabs">
+        <div v-travel class="data-tabs">
           <button
             v-for="tab in [
               { id: 'records', label: '原始指标' },
@@ -1298,93 +1061,7 @@ watch(
             {{ tab.label }}
           </button>
         </div>
-        <template v-if="dataTab === 'records'"
-          ><div class="table-toolbar">
-            <span
-              >已核验收支面板
-              <small
-                >{{ tableRows.length }} 条匹配记录 · 单位：元 / 人</small
-              ></span
-            ><label class="search-box"
-              ><Search :size="15" /><input
-                v-model="query"
-                placeholder="搜索城市或年份"
-                aria-label="搜索数据"
-            /></label>
-          </div>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>
-                    <button @click="sort('city')">
-                      城市 <ArrowDownUp :size="11" />
-                    </button>
-                  </th>
-                  <th>
-                    <button @click="sort('year')">
-                      年份 <ArrowDownUp :size="11" />
-                    </button>
-                  </th>
-                  <th v-for="m in metricDefs" :key="m.key">
-                    <button @click="sort(m.key)">
-                      {{ m.label.replace("居民人均", "") }}
-                      <ArrowDownUp :size="11" />
-                    </button>
-                  </th>
-                  <th>
-                    <button @click="sort('incomeRatio')">
-                      城乡收入比 <ArrowDownUp :size="11" />
-                    </button>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="r in pagedRows" :key="r.city + r.year">
-                  <td>
-                    <span
-                      class="city-dot"
-                      :style="{ background: colors[r.city] }"
-                    ></span
-                    >{{ r.city }}
-                  </td>
-                  <td>{{ r.year }}</td>
-                  <td v-for="m in metricDefs" :key="m.key">
-                    {{ fmt(r[m.key], r.year <= 2017 ? 1 : 0) }}
-                  </td>
-                  <td>{{ r.incomeRatio.toFixed(3) }}</td>
-                </tr>
-                <tr v-if="!pagedRows.length">
-                  <td colspan="7" class="empty-state">
-                    未找到匹配的数据，请调整搜索条件。
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="pagination">
-            <span>第 {{ tablePage }} / {{ pageCount }} 页 · 每页 12 条</span>
-            <div>
-              <button
-                class="icon-button"
-                :disabled="tablePage === 1"
-                aria-label="上一页"
-                @click="tablePage--"
-              >
-                <ChevronLeft :size="16" /></button
-              ><button
-                class="icon-button"
-                :disabled="tablePage >= pageCount"
-                aria-label="下一页"
-                @click="tablePage++"
-              >
-                <ChevronRight :size="16" /></button
-              ><button class="button subtle" @click="exportRows(tableRows)">
-                <Download :size="13" />导出筛选数据
-              </button>
-            </div>
-          </div></template
-        >
+        <RecordsTable v-if="dataTab === 'records'" @export="exportRows" />
         <template v-else-if="dataTab === 'sources'"
           ><div class="table-toolbar">
             <span
@@ -1546,107 +1223,7 @@ watch(
       </section>
     </template>
 
-    <template v-else-if="page === 'methods'">
-      <section class="research-cover glass">
-        <div>
-          <span class="eyebrow">GRADUATION RESEARCH · 2026</span>
-          <h2>
-            大数据背景下中国四大直辖市<br />城乡居民收入与消费数据分析与可视化
-          </h2>
-          <p>重庆 · 北京 · 上海 · 天津</p>
-          <div class="research-tags">
-            <span>任务书研究期 2020—2025</span><span>Spark · SQL · FastAPI</span
-            ><span>官方统计数据</span>
-          </div>
-        </div>
-        <div class="research-graphic">
-          <Layers :size="80" :stroke-width="0.6" /><span
-            >4 CITIES<br />6 YEARS</span
-          >
-        </div>
-      </section>
-      <div class="method-grid">
-        <section class="glass method-card">
-          <span class="method-number">01</span>
-          <h3>数据口径与范围</h3>
-          <p>
-            收支金额为年度名义人均值，单位元。城镇与农村按官方常住地口径分类；不混入“全体居民”数据。全国数据仅作参照，覆盖
-            2020—2024 年。
-          </p>
-          <p>
-            指标卡是所选城市的简单均值，不能解读为人口加权的四市居民整体水平。结构分析按所选年份展示，独立于顶部年份筛选。
-          </p>
-        </section>
-        <section class="glass method-card">
-          <span class="method-number">02</span>
-          <h3>差距与消费率</h3>
-          <div class="formula">城乡比 = 城镇人均值 / 农村人均值</div>
-          <div class="formula">绝对差 = 城镇人均值 − 农村人均值</div>
-          <div class="formula">消费率 = 人均消费 / 人均收入 × 100%</div>
-          <p>
-            相对差距与绝对差额需要结合解读。消费率的补数不直接等于统计意义上的储蓄率。
-          </p>
-        </section>
-        <section class="glass method-card">
-          <span class="method-number">03</span>
-          <h3>相关性分析</h3>
-          <div class="formula">
-            r = Σ[(x − x̄)(y − ȳ)] / √[Σ(x − x̄)² Σ(y − ȳ)²]
-          </div>
-          <p>
-            使用 Pearson 相关系数；一阶差分使用 Δxₜ = xₜ − xₜ₋₁。至少 3
-            个有效观测且方差非零时计算。
-          </p>
-          <p>
-            共同时间趋势、名义价格变化与疫情冲击都可能影响结果。相关性不能证明因果关系。
-          </p>
-        </section>
-        <section class="glass method-card">
-          <span class="method-number">04</span>
-          <h3>熵权法综合评价</h3>
-          <p>
-            四项收入消费水平为正向指标，两项城乡比为逆向指标。四市 2020—2025 年
-            24 条观测共同 min-max 定标。
-          </p>
-          <div class="formula">
-            pᵢⱼ = zᵢⱼ / Σᵢzᵢⱼ　 eⱼ = −Σᵢpᵢⱼ ln(pᵢⱼ) / ln(24)
-          </div>
-          <div class="formula">
-            wⱼ = (1 − eⱼ) / Σⱼ(1 − eⱼ)　 Sᵢ = 100 Σⱼwⱼzᵢⱼ
-          </div>
-          <p>
-            0 ln 0 取
-            0，筛选不改变定标与权重。结果为探索性模型得分，不是官方排名。
-          </p>
-        </section>
-        <section class="glass method-card">
-          <span class="method-number">05</span>
-          <h3>真实性与可复现性</h3>
-          <p>
-            第一版核验档案包含208个收支值、96个结构分项和48个全国参照值（含历史年份）。第二版正式期和新增数据的当前数量、核验状态见数据工程，不能将历史档案数量当作研究样本。
-          </p>
-          <p>
-            年鉴图片由人工读取，不能宣称完全无误。原始 CSV
-            保留；Python与真实Spark执行清洗，数据库保存发布快照，FastAPI提供网站数据。
-          </p>
-          <RouterLink to="/data" class="text-link"
-            >查看数据与来源 <ArrowRight :size="13"
-          /></RouterLink>
-        </section>
-        <section class="glass method-card">
-          <span class="method-number">06</span>
-          <h3>研究的边界</h3>
-          <p>
-            四市只是特定样本，不代表全国。单城6
-            年样本适合描述性比较，复杂回归与因果推断应谨慎。
-          </p>
-          <p>
-            本版未用全国 CPI 代替各市城乡
-            CPI；未将两部门不平等指标当作居民整体基尼系数。教育、医疗等未经逐项核验的数据暂未进入网站。
-          </p>
-        </section>
-      </div>
-    </template>
+    <MethodsContent v-else-if="page === 'methods'" />
     <TopicCharts v-if="['income','consumption','gap','correlation','evaluation'].includes(page)" :topic="page" />
     <footer class="workspace-footer">
       <span

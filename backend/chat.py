@@ -1,4 +1,5 @@
 """Stream local data answers grounded in saved research or one selected upload."""
+import logging
 import json
 import re
 from typing import Annotated, Literal
@@ -11,6 +12,8 @@ from pydantic import BaseModel, Field, StringConstraints
 from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
+from .method_library import lookup_method
+from .chart_plan import ChartRequest, Plan, plan_chart
 from .chat_evidence import evidence, evidence_tables
 from .config import settings
 from .database import get_db
@@ -19,6 +22,7 @@ from .models import DatasetSnapshot, Observation, UploadedDataset
 from .upload_analysis import DIMENSIONS, TARGET_YEAR, summarize
 
 router = APIRouter(prefix='/api/chat', tags=['本地数据问答'])
+router.post("/plan", response_model=Plan)(plan_chart)
 City = Literal['北京', '天津', '上海', '重庆']
 CITIES = ('北京', '天津', '上海', '重庆')
 METRICS = ('可支配收入', '消费支出')
@@ -30,6 +34,7 @@ SYSTEM = (
     '解释概念时可使用一般知识；不要编造数据、来源链接、百分比或因果关系。'
     '题目涉及精确加减、比值或排名时优先使用已核算分析结果。原始值不全就说明范围，不能把缺测当作零，'
     '不能把只展示部分的榜单当成全部。分析类问题先给结论，再用可核对数值说明趋势、对比或结构，最后点明范围和限制。优先回答用户提出的重点，正文控制在约五百字内。'
+    '只有一个年份时只比较同年水平，不能说上升、下降、差距扩大或缩小。不要把示例组名擅自对应到城乡。'
     '用户提问若与项目数据无关，可以凭一般知识解答，明确区分项目事实与通用解释。'
 )
 
@@ -46,6 +51,7 @@ class ChatInput(BaseModel):
     end: int = Field(default=2025, ge=2013, le=2025)
     upload_id: UUID | None = None
     deep: bool = False
+    lightweight: bool = False
     chart: str | None = Field(default=None, max_length=8000)
 
 
@@ -245,6 +251,36 @@ def event(kind, **data):
     return json.dumps({'type': kind, **data}, ensure_ascii=False) + '\n'
 
 
+def chat_cpu():
+    return settings.ollama_vulkan if settings.ollama_chat_cpu is None else settings.ollama_chat_cpu
+
+
+@router.get("/runtime")
+async def runtime_info():
+    """Inspect the local engine on demand. Never load, unload or download models."""
+    profiles = {"normal": model_name(), "deep": settings.ollama_thinking_model,
+                "light": settings.ollama_model}
+    result = {"profiles": profiles, "online": False, "busy": lock.locked(),
+              "cpu": chat_cpu(), "installed": [], "loaded": [], "warning": ""}
+    try:
+        async with httpx.AsyncClient(timeout=4, trust_env=False) as client:
+            tags = (await client.get(f"{settings.ollama_url}/api/tags")).raise_for_status().json()
+            result["installed"] = [row["name"] for row in tags["models"] if row["name"] in profiles.values()]
+            result["online"] = True
+            running = (await client.get(f"{settings.ollama_url}/api/ps")).raise_for_status().json()
+            for row in running["models"]:
+                if row.get("name") not in profiles.values():
+                    continue
+                size, gpu = row.get("size", 0), row.get("size_vram")
+                device = "未知" if gpu is None else "CPU" if not gpu else "GPU" if size and gpu >= size else "CPU + GPU"
+                result["loaded"].append({"name": row["name"], "device": device,
+                                         "context": row.get("context_length"), "bytes": size})
+    except (httpx.HTTPError, TypeError, KeyError, ValueError, AttributeError):
+        result["warning"] = ("无法读取运行设备，请稍后刷新。" if result["online"] else
+                             f"无法读取 Ollama 状态，请检查本机 {settings.ollama_port} 端口。")
+    return result
+
+
 @router.get('')
 def chat_info():
     return {'model': model_name(), 'thinkingModel': settings.ollama_thinking_model}
@@ -280,6 +316,8 @@ def chat(payload: ChatInput, db: Annotated[Session, Depends(get_db)]):
                            '说明': '仅分析快照中的图表数据。数值缺失、截断或口径不明时请说明。'}, None
     elif payload.upload_id:
         scope, context, direct = uploaded_context(db, payload, retrieval, years)
+    elif method_note := lookup_method(question):
+        context, direct = {"范围": "项目研究方法库"}, method_note
     elif re.search(r'北京|天津|上海|重庆|城乡|城镇|农村|区县|居民|收支|收入|消费|数据|趋势|走势|分析|'
                    r'排名|缺测|覆盖|预测|外推|增长率|同比|哪一年', retrieval):
         scope, context, direct = research_context(db, payload, retrieval, years)
@@ -288,7 +326,8 @@ def chat(payload: ChatInput, db: Annotated[Session, Depends(get_db)]):
 
     async def stream():
         thinking = bool(payload.deep and settings.ollama_thinking_model and direct is None)
-        model = settings.ollama_thinking_model if thinking else model_name()
+        ordinary = settings.ollama_model if payload.lightweight and not payload.deep else model_name()
+        model = settings.ollama_thinking_model if thinking else ordinary
         yield event('meta', scope=context['范围'], model=model, method='data' if direct else 'model', thinking=thinking)
         tables = evidence_tables(context.get('已核算分析', {}))
         if tables:
@@ -307,59 +346,83 @@ def chat(payload: ChatInput, db: Annotated[Session, Depends(get_db)]):
                 *history,
                 {'role': 'user', 'content': '数据上下文：\n' + json.dumps(context, ensure_ascii=False) + '\n当前问题：' + question},
             ]
-            if thinking:
-                yield event('status', phase='thinking')
-            settings_payload = {
-                'model': model, 'messages': messages, 'stream': True, 'think': thinking,
-                'keep_alive': '2m', 'options': {'temperature': 0.1, 'num_ctx': 6144 if thinking else 4096, 'num_predict': 2048 if thinking else 1200},
-            }
-            async with httpx.AsyncClient(timeout=120, trust_env=False) as client:
-                for use_thinking in ([True, False] if thinking else [False]):
-                    settings_payload['think'] = use_thinking
-                    if not use_thinking:
-                        settings_payload['options']['num_predict'] = 1200
-                        if thinking:
-                            settings_payload['model'] = model_name()
-                            yield event('meta', scope=context['范围'], model=model_name(), method='model', thinking=True)
-                    async with client.stream('POST', f'{settings.ollama_url}/api/chat', json=settings_payload) as response:
-                        response.raise_for_status()
-                        wrote_answer = False
-                        async for line in response.aiter_lines():
-                            if not line:
-                                continue
-                            chunk = json.loads(line)
-                            if chunk.get('error'):
-                                raise ValueError(chunk['error'])
-                            text = chunk.get('message', {}).get('content')
-                            if text:
-                                wrote_answer = True
-                                yield event('delta', text=text)
-                            if not chunk.get('done'):
-                                continue
-                            if use_thinking and (not wrote_answer or chunk.get('done_reason') == 'length'):
-                                if wrote_answer:
-                                    yield event('reset')
-                                break
-                            if not wrote_answer:
-                                yield event('error', message='模型未返回正文，可缩小范围后重试。')
-                            elif chunk.get('done_reason') == 'length':
-                                yield event('error', message='已达到本轮输出上限，可继续追问未展开的部分。')
-                            else:
-                                yield event('done')
-                            return
-                        else:
-                            raise ValueError('incomplete model stream')
-        except (httpx.ConnectError, httpx.ConnectTimeout):
-            yield event('error', message=f'无法连接本机 Ollama（端口 {settings.ollama_port}），请检查服务是否已启动。')
-        except httpx.HTTPStatusError as exc:
-            if exc.response.status_code == 404:
-                name = settings_payload['model']
-                yield event('error', message=f'Ollama 未找到模型 {name}，请确认已安装该标签。')
-            else:
-                yield event('error', message=f'Ollama 请求失败（HTTP {exc.response.status_code}），请查看本地服务日志。')
-        except (httpx.HTTPError, ValueError):
-            yield event('error', message='Ollama 未完成本轮回复，请重试或查看本地服务日志。')
+            async with httpx.AsyncClient(timeout=httpx.Timeout(90, connect=5), trust_env=False) as client:
+                async for part in model_reply(client, messages, context['范围'], thinking, ordinary):
+                    yield part
         finally:
             lock.release()
 
     return StreamingResponse(stream(), media_type='application/x-ndjson', headers={'Cache-Control': 'no-cache'})
+
+async def model_reply(client, messages, scope, deep, ordinary=None):
+    """Retry once before any visible answer. Never concatenate two model replies."""
+    cpu = chat_cpu()
+    ordinary = ordinary or model_name()
+    attempts = [(settings.ollama_thinking_model if deep else ordinary, deep, cpu)]
+    if deep or not cpu or ordinary != model_name():
+        attempts.append((model_name(), False, True))
+    for index, (model, thinking, use_cpu) in enumerate(attempts):
+        if index:
+            yield event("meta", scope=scope, model=model, method="model", thinking=False)
+            yield event("status", phase="fallback")
+        elif thinking:
+            yield event("status", phase="thinking")
+        options = {"temperature": 0.1, "num_ctx": 6144 if thinking else 4096,
+                   "num_predict": 1536 if thinking else 1200}
+        if use_cpu:
+            options["num_gpu"] = 0
+        payload = {"model": model, "messages": messages, "stream": True,
+                   "think": thinking, "keep_alive": "5m", "options": options}
+        wrote = False
+        reasoning_chunks = 0
+        try:
+            async with client.stream("POST", f"{settings.ollama_url}/api/chat", json=payload) as response:
+                response.raise_for_status()
+                async for line in response.aiter_lines():
+                    if not line.strip():
+                        continue
+                    chunk = json.loads(line)
+                    if not isinstance(chunk, dict) or chunk.get("error"):
+                        raise ValueError("invalid stream event")
+                    message = chunk.get("message") or {}
+                    if not isinstance(message, dict):
+                        raise ValueError("invalid message")
+                    text = message.get("content")
+                    if isinstance(text, str) and (wrote or text.strip()):
+                        wrote = True
+                        yield event("delta", text=text)
+                    if thinking and not wrote and message.get("thinking"):
+                        reasoning_chunks += 1
+                        if reasoning_chunks >= 512:
+                            raise ValueError("reasoning budget exhausted")
+                    if chunk.get("done"):
+                        if not wrote:
+                            raise ValueError("no answer")
+                        if chunk.get("done_reason") == "length":
+                            yield event("error", message="已达到输出上限，已保留正文，可继续追问。")
+                        else:
+                            count, nanos = chunk.get("eval_count"), chunk.get("eval_duration")
+                            rate = round(count * 1e9 / nanos, 1) if (
+                                isinstance(count, int) and isinstance(nanos, int) and nanos > 0
+                            ) else None
+                            yield event("done", tokensPerSecond=rate)
+                        return
+                raise ValueError("incomplete model stream")
+        except (httpx.ConnectError, httpx.ConnectTimeout):
+            yield event("error", message=f"无法连接本机 Ollama（端口 {settings.ollama_port}），请检查服务是否已启动。")
+            return
+        except (httpx.HTTPError, ValueError) as exc:
+            logging.getLogger(__name__).warning("Chat model=%s cpu=%s error=%s", model, use_cpu, type(exc).__name__)
+            if not wrote and index + 1 < len(attempts):
+                continue
+            if wrote:
+                reason = "本地模型输出中断，已保留部分正文，可继续追问。"
+            elif isinstance(exc, httpx.TimeoutException):
+                reason = "本地模型长时间没有响应，请缩短问题或稍后重试。"
+            elif isinstance(exc, httpx.HTTPStatusError):
+                status = exc.response.status_code
+                reason = f"本机缺少模型 {model}。" if status == 404 else f"Ollama 服务错误（HTTP {status}），请稍后重试。"
+            else:
+                reason = "本地模型未返回完整正文，请重试。"
+            yield event("error", message=reason)
+            return

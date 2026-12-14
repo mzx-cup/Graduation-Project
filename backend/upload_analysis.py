@@ -79,6 +79,32 @@ def forecast(history):
     }
 
 
+def rolling_backtest(points):
+    """One-year forecasts, evaluated only against pre-2026 observations."""
+    history = sorted((p for p in points if p["year"] < TARGET_YEAR), key=lambda p: p["year"])
+    folds = []
+    for index in range(3, len(history)):
+        target = history[index]
+        previous = history[index - 1]
+        if previous["year"] + 1 != target["year"]:
+            continue
+        training = history[:index]
+        slope, intercept = statistics.linear_regression(
+            [p["year"] for p in training], [p["value"] for p in training])
+        prediction = slope * target["year"] + intercept
+        folds.append({"year": target["year"], "actual": target["value"],
+                      "baseline": previous["value"], "linear": prediction})
+    if not folds:
+        return None
+
+    def errors(key):
+        differences = [f[key] - f["actual"] for f in folds]
+        return {"mae": statistics.fmean(abs(d) for d in differences),
+                "rmse": statistics.fmean(d*d for d in differences) ** 0.5}
+
+    return {"folds": folds, "baseline": errors("baseline"), "linear": errors("linear")}
+
+
 def summarize(rows):
     groups = defaultdict(list)
     for row in rows:
@@ -92,5 +118,6 @@ def summarize(rows):
             'dimensions': dict(zip(DIMENSIONS, dimensions)),
             'points': points,
             'forecast': forecast(points),
+            'backtest': rolling_backtest(points),
         })
     return result

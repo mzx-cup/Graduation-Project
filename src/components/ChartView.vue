@@ -46,8 +46,8 @@ echarts.use([
   TitleComponent,
   CanvasRenderer,
 ]);
-const emit = defineEmits<{ select: [name: string] }>();
-const props = withDefaults(defineProps<{ option: EChartsOption; label: string; context?: string; unit?: string; trace?: PointTrace; origin?: ChartOrigin; drill?: boolean }>(), { drill: true });
+const emit = defineEmits<{hoverYear:[year:number|undefined]; select: [name: string]; coordinate: [series: number, index: number] }>();
+const props = withDefaults(defineProps<{syncYears?:number[];hoverYear?:number; option: EChartsOption; label: string; context?: string; unit?: string; trace?: PointTrace; origin?: ChartOrigin; drill?: boolean }>(), { drill: true });
 const store = useDataStore(),
   ui = useUiStore(),
   actions = inject(chartActionsKey, null);
@@ -70,15 +70,18 @@ let observer: ResizeObserver | undefined;
 let compact = false;
 let visibility: IntersectionObserver | undefined;
 let frame = 0;
+let lastShape="";
+let resizeFrame=0;
+
 let lastWidth = 0, lastHeight = 0;
 function scheduleRender() {
   if (frame) return;
   frame = requestAnimationFrame(() => { frame = 0; render(); });
 }
-function render() {
+function render(reset=false) {
   if (!instance) return;
   compact = (el.value?.clientWidth ?? 0) < 460;
-  const option = { ...props.option, animation: ui.motionEnabled, animationDuration: 350, animationDurationUpdate: 220 };
+  const option = { ...props.option, animation: ui.motionEnabled, animationDuration: ui.quick?190:350, animationDurationUpdate: ui.quick?155:255 };
   if (
     compact &&
     option.legend &&
@@ -94,6 +97,13 @@ function render() {
     };
   }
   const previous = instance.getOption() as {series?: {type?: string; map?: string; center?: unknown; zoom?: number}[]};
+  if (ui.presenting) {
+    option.textStyle = { ...option.textStyle, fontSize: 15 };
+    if (option.legend && !Array.isArray(option.legend)) {
+      option.legend = { ...option.legend, type: "scroll",
+        textStyle: { ...option.legend.textStyle, fontSize: 14 } };
+    }
+  }
   if (Array.isArray(option.series)) {
     option.series = option.series.map((item, index) => {
       const old = previous?.series?.[index];
@@ -112,8 +122,34 @@ function render() {
       },
     });
   }
-  instance.setOption(option, { notMerge: true });
+  // Only interpolate stable Cartesian series. Other charts must clear obsolete options.
+  const lines=Array.isArray(option.series)?option.series:[];
+  const shape=lines.length && lines.every(s=>s.type==="line"||s.type==="bar") && !option.dataZoom
+    ? JSON.stringify([props.label,compact,ui.presenting,store.dark,ui.motionEnabled,lines.map(s=>[s.type,s.name]),shownAnnotations.value])
+    : "";
+  const update=!reset && !!shape && shape===lastShape;
+  instance.setOption(option,{notMerge:!update});
+  lastShape=shape;
+
 }
+// Map by calendar year, never by array position (slope cards only have endpoints).
+let localHover=false;
+function leavePlot(){
+ if(localHover)emit("hoverYear",undefined);
+ localHover=false;
+}
+function followYear(){
+ if(!instance||localHover)return;
+ const index=props.syncYears?.indexOf(props.hoverYear??NaN)??-1;
+ if(index<0){
+  instance.dispatchAction({type:"hideTip"});
+  instance.dispatchAction({type:"updateAxisPointer",currTrigger:"leave"});
+  return;
+ }
+ const x=instance.convertToPixel({xAxisIndex:0},index);
+ if(typeof x==="number" && Number.isFinite(x))instance.dispatchAction({type:"showTip",x,y:instance.getHeight()/2});
+}
+watch(()=>[props.hoverYear,!!props.syncYears],followYear);
 onMounted(() => {
   if (props.trace) {
     loadAnnotations();
@@ -123,12 +159,24 @@ onMounted(() => {
   function initialize() {
     if (instance || !el.value) return;
     instance = echarts.init(el.value, undefined, { devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2) });
+    instance.getZr().on("mousemove",e=>{
+      if(!instance||!props.syncYears)return;
+      const pos=[e.offsetX,e.offsetY];
+      if(!instance.containPixel({gridIndex:0},pos)){leavePlot();return}
+      const index=Number(instance.convertFromPixel({xAxisIndex:0},e.offsetX));
+      localHover=true;
+      emit("hoverYear",props.syncYears[index]);
+    });
+    instance.getZr().on("globalout",leavePlot);
     instance.on("click", (item) => {
       if (item.componentType === "markLine" && item.name?.startsWith("标注 ")) {
         annotationDialog.value?.open(Number(item.name.slice(3)));
         return;
       }
       if (item.name) emit("select", item.name);
+      if (item.componentType === "series" && typeof item.seriesIndex === "number") {
+        emit("coordinate", item.seriesIndex, item.dataIndex);
+      }
       if (props.drill !== false && item.componentType === "series" && typeof item.seriesIndex === "number") {
         const options = points();
         const selected = options.find(point => point.key === item.seriesIndex + ":" + item.dataIndex);
@@ -144,7 +192,7 @@ onMounted(() => {
   visibility.observe(el.value!);
   if (actions)
     actions.value = {
-      reset: render,
+      reset: () => render(true),
       exportPng: async (title) => {
         if (!instance) throw new Error("Chart is unavailable");
         const fixed = props.context ?? (props.label.includes("2024")
@@ -167,16 +215,19 @@ onMounted(() => {
     };
   observer = new ResizeObserver(() => {
     const width = el.value?.clientWidth ?? 0, height = el.value?.clientHeight ?? 0;
-    if (width === lastWidth && height === lastHeight) return;
+    if (!width || !height || !instance || (width === lastWidth && height === lastHeight)) return;
     lastWidth = width; lastHeight = height;
-    if (!instance) return;
-    instance.resize({ width, height });
-    if ((width < 460) !== compact) scheduleRender();
+    if(resizeFrame)return;
+    resizeFrame=requestAnimationFrame(()=>{
+      resizeFrame=0;
+      instance?.resize({width:lastWidth,height:lastHeight,silent:true});
+      if((lastWidth<460)!==compact)scheduleRender();
+    });
   });
   observer.observe(el.value!);
 });
 watch(
-  () => [props.option, ui.motionEnabled, shownAnnotations.value],
+  () => [props.option, ui.motionEnabled, ui.quick, ui.presenting, shownAnnotations.value],
   scheduleRender,
   { flush: "post" },
 );
@@ -185,6 +236,7 @@ onBeforeUnmount(() => {
   window.removeEventListener("storage", loadAnnotations);
   if (actions) actions.value = null;
   cancelAnimationFrame(frame);
+  cancelAnimationFrame(resizeFrame);
   visibility?.disconnect();
   observer?.disconnect();
   instance?.dispose();
@@ -206,7 +258,7 @@ function points(): ChartPoint[] {
       const parts = [datum?.name, labels?.[di], entry.name].filter(x=>x != null && String(x).length);
       const descriptor = parts.join(" · ");
       const cityMatches = cities.filter(city => descriptor.includes(city));
-      const yearMatches = [...new Set([...descriptor.matchAll(/20(?:2[0-6])/g)].map(x=>Number(x[0])))];
+      const yearMatches = [...new Set([...descriptor.matchAll(/20(?:1[3-9]|2[0-6])/g)].map(x=>Number(x[0])))];
       const population = /城镇/.test(descriptor) && !/农村/.test(descriptor) ? "城镇" :
         /农村/.test(descriptor) && !/城镇/.test(descriptor) ? "农村" : props.trace?.population;
       const city = props.trace?.city ?? (cityMatches.length===1 ? cityMatches[0] : undefined);

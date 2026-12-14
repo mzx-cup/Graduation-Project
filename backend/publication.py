@@ -6,6 +6,7 @@ from datetime import datetime
 
 from pipeline.analysis import score_records
 from .config import ROOT
+from .research import research_scope
 from .database import Session
 from .models import DatasetSnapshot, Observation
 
@@ -72,10 +73,20 @@ def build_panel(rows, original, start_year=2020):
     return wide, structures, list(sources_by_url.values()), weights
 
 
+def dashboard_view(payload):
+    """Apply current display defaults to old snapshots without rewriting the release."""
+    formal = research_scope("formal")
+    meta = payload["meta"]
+    actual = len(payload["records"]) * 4
+    target = len(meta["cities"]) * (meta["endYear"] - meta["startYear"] + 1) * 4
+    return {**payload, "meta": {**meta, "defaultStart": formal["startYear"],
+            "defaultEnd": formal["endYear"], "coreCells": actual, "targetCoreCells": target}}
+
+
 def build_snapshot(original, panel, quality, model, transport):
     wide, structures, sources, weights = panel
     start_year = 2013 if quality.get('reviewedRelease') else 2020
-    return {
+    return dashboard_view({
         **original,
         'records': wide,
         'national': [row for row in original['national'] if 2020 <= row['year'] <= 2025],
@@ -83,14 +94,14 @@ def build_snapshot(original, panel, quality, model, transport):
         'sources': sources,
         'meta': {
             **original['meta'],
-            'startYear': start_year, 'endYear': 2025, 'defaultStart': start_year, 'defaultEnd': 2025,
+            'startYear': start_year, 'endYear': 2025,
             'weights': weights, 'calibration': '2020—2025 年四市 24 条城市年度观测固定定标',
             'structureYears': sorted({item['year'] for item in structures}),
             'datasetVersion': quality['runId'], 'transport': transport, 'researchWindow': f'{start_year}—2025',
         },
         'quality': quality,
         'clustering': model,
-    }
+    })
 
 
 def seed_local_dashboard():

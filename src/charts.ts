@@ -1,22 +1,27 @@
+import { annualPairs } from "./domain/panel";
 import type { EChartsOption } from "echarts";
 import type { RecordRow, StructureRow } from "./types";
 import { colors, fmt, growthPct } from "./utils";
 export function base(dark = false): EChartsOption {
-  const text = dark ? "#a6b4ce" : "#8390a7",
+  const text = dark ? "#a6b4ce" : "#596c87",
     line = dark ? "rgba(180,200,240,.09)" : "rgba(124,145,180,.12)";
   return {
-    animationDuration: 750,
-    animationDurationUpdate: 500,
+    animationEasing:"cubicOut",
+    animationEasingUpdate:"cubicInOut",
+    animationDuration: 420,
+    animationDurationUpdate: 260,
     textStyle: {
       fontFamily:
         'Inter, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif',
-      fontSize: 11,
+      fontSize: 12,
       color: text,
     },
     color: Object.values(colors),
     grid: { top: 44, left: 16, right: 20, bottom: 20, containLabel: true },
     tooltip: {
       trigger: "axis",
+      transitionDuration: 0.12,
+      axisPointer:{type:"line",lineStyle:{color:dark?"#87a8d9":"#7795bd",type:"dashed"}},
       backgroundColor: dark ? "rgba(29,41,66,.97)" : "rgba(255,255,255,.97)",
       borderColor: line,
       borderWidth: 1,
@@ -29,10 +34,12 @@ export function base(dark = false): EChartsOption {
     legend: {
       top: 0,
       left: 8,
+      type:"scroll",
+      pageTextStyle:{color:text},
       itemWidth: 16,
       itemHeight: 6,
       itemGap: 17,
-      textStyle: { color: text, fontSize: 10 },
+      textStyle: { color: text, fontSize: 12 },
     },
     xAxis: {
       type: "category",
@@ -113,7 +120,7 @@ export function trend(
     yAxis: {
       ...(base(dark).yAxis as object),
       axisLabel: {
-        color: dark ? "#a6b4ce" : "#8390a7",
+        color: dark ? "#a6b4ce" : "#596c87",
         formatter: (v: number) => (v >= 10000 ? `${v / 10000}万` : String(v)),
       },
     },
@@ -186,7 +193,7 @@ export function comparison(
     yAxis: {
       ...(base(dark).yAxis as object),
       axisLabel: {
-        color: dark ? "#a6b4ce" : "#8390a7",
+        color: dark ? "#a6b4ce" : "#596c87",
         formatter: (v: number) => `${v / 10000}万`,
       },
       splitNumber: 4,
@@ -239,8 +246,8 @@ export function heatmap(
       data: years,
       splitArea: { show: false },
       axisLabel: {
-        color: dark ? "#a6b4ce" : "#8390a7",
-        fontSize: 10,
+        color: dark ? "#a6b4ce" : "#596c87",
+        fontSize: 12,
         interval: 0,
       },
     },
@@ -250,7 +257,7 @@ export function heatmap(
       inverse: true,
       axisLine: { show: false },
       axisTick: { show: false },
-      axisLabel: { color: dark ? "#a6b4ce" : "#71829c", fontSize: 11 },
+      axisLabel: { color: dark ? "#a6b4ce" : "#71829c", fontSize: 12 },
     },
     visualMap: {
       min,
@@ -275,7 +282,7 @@ export function heatmap(
         data,
         label: {
           show: years.length <= 10,
-          fontSize: 10,
+          fontSize: 12,
           color: dark ? "#e4edff" : "#566782",
           formatter: (p: any) => p.value[2].toFixed(2),
         },
@@ -306,7 +313,7 @@ export function metricTrend(
       ...(base(dark).yAxis as object),
       scale: true,
       axisLabel: {
-        color: dark ? "#a6b4ce" : "#8390a7",
+        color: dark ? "#a6b4ce" : "#596c87",
         formatter: (v: number) =>
           percent ? `${v}%` : fmt(v, Math.abs(v) < 5 ? 1 : 0),
       },
@@ -337,7 +344,7 @@ export function growth(
     xAxis: { ...(base(dark).xAxis as object), data: years },
     yAxis: {
       ...(base(dark).yAxis as object),
-      axisLabel: { color: dark ? "#a6b4ce" : "#8390a7", formatter: "{value}%" },
+      axisLabel: { color: dark ? "#a6b4ce" : "#596c87", formatter: "{value}%" },
     },
     series: cities.map((c) => ({
       name: c,
@@ -384,7 +391,7 @@ export function structureBars(
     yAxis: {
       ...(base(dark).yAxis as object),
       max: 100,
-      axisLabel: { color: dark ? "#a6b4ce" : "#8390a7", formatter: "{value}%" },
+      axisLabel: { color: dark ? "#a6b4ce" : "#596c87", formatter: "{value}%" },
     },
     series: categories.map((name, i) => ({
       name,
@@ -455,11 +462,7 @@ export function scatter(
           shadowBlur: 8,
         },
         emphasis: { scale: 1.5 },
-        data: differenced
-          ? rs
-              .slice(1)
-              .map((r, i) => [r[ik] - rs[i]![ik], r[ck] - rs[i]![ck], r.year])
-          : rs.map((r) => [r[ik], r[ck], r.year]),
+        data: annualPairs(rs, ik, ck, differenced),
       };
     }),
   };
@@ -477,7 +480,7 @@ export function engel(
     xAxis: { ...(base(dark).xAxis as object), data: cities },
     yAxis: {
       ...(base(dark).yAxis as object),
-      axisLabel: { color: dark ? "#a6b4ce" : "#8390a7", formatter: "{value}%" },
+      axisLabel: { color: dark ? "#a6b4ce" : "#596c87", formatter: "{value}%" },
       min: 0,
     },
     series: ["城镇", "农村"].map((group, i) => ({
@@ -492,7 +495,7 @@ export function engel(
         show: true,
         position: "top",
         formatter: "{c}%",
-        fontSize: 10,
+        fontSize: 12,
         color: dark ? "#bdd0ee" : "#7d8fae",
       },
       data: cities.map((city) => {
@@ -528,7 +531,7 @@ export function radar(rows: RecordRow[], dark: boolean): EChartsOption {
         { name: "收入均衡", max: 100 },
         { name: "消费均衡", max: 100 },
       ],
-      axisName: { color: dark ? "#a6b4ce" : "#78869f", fontSize: 10 },
+      axisName: { color: dark ? "#a6b4ce" : "#78869f", fontSize: 12 },
       splitArea: {
         areaStyle: {
           color: ["rgba(125,154,230,.02)", "rgba(125,154,230,.04)"],

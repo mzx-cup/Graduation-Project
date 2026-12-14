@@ -2,12 +2,16 @@ import { defineStore, storeToRefs } from "pinia";
 import { computed, ref } from "vue";
 import type { Dataset } from "./types";
 import { useUiStore } from "./ui";
+import type { ChartPlan } from "./domain/explorer";
+import type { SampleMode } from "./domain/panel";
 import { api } from "./api";
 export const useDataStore = defineStore("data", () => {
   const dataset = ref<Dataset | null>(null);
   const loading = ref(true),
     error = ref("");
-  const start = ref(2013),
+  const chartPlan = ref<ChartPlan|null>(null);
+  const sampleMode = ref<SampleMode>("complete");
+  const start = ref(2020),
     end = ref(2025),
     selected = ref(["重庆", "北京", "上海", "天津"]);
   const benchmark = ref(false);
@@ -32,7 +36,9 @@ export const useDataStore = defineStore("data", () => {
     loading.value = true;
     error.value = "";
     try {
+      const initial = !dataset.value;
       dataset.value = await api<Dataset>('/api/dashboard');
+      if (initial) reset();
       start.value=Math.max(dataset.value.meta.startYear,start.value);end.value=Math.min(dataset.value.meta.endYear,end.value);
     } catch (e) {
       error.value = `后端数据加载失败，请检查 API 与数据库连接。${e instanceof Error ? e.message : ""}`;
@@ -62,6 +68,8 @@ export const useDataStore = defineStore("data", () => {
     pointFocus.value = null;
   }
   function reset() {
+    chartPlan.value = null;
+    sampleMode.value = "complete";
     pointFocus.value = null;
     start.value = dataset.value?.meta.defaultStart??2020;
     end.value = dataset.value?.meta.defaultEnd??2025;
@@ -69,6 +77,8 @@ export const useDataStore = defineStore("data", () => {
     benchmark.value = false;
   }
   return {
+    chartPlan,
+    sampleMode,
     dataset,
     loading,
     error,

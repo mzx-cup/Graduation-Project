@@ -11,10 +11,11 @@ from sqlalchemy import select,func,text
 from sqlalchemy.orm import Session as DbSession
 from .bootstrap import bootstrap
 from .config import ROOT,settings
+from .library import router as library_router
 from .chat import router as chat_router
 from .database import get_db,Session
 from .models import Observation,DatasetSnapshot,PipelineRun,QualityIssue,now
-from .publication import seed_local_dashboard
+from .publication import dashboard_view, seed_local_dashboard
 from .publication_history import router as publication_router
 from .uploads import interrupt_jobs, router as uploads_router
 
@@ -33,6 +34,7 @@ async def lifespan(app):
 app=FastAPI(title='城乡之间研究数据 API',version='2.0.0',lifespan=lifespan)
 app.include_router(uploads_router)
 app.include_router(chat_router)
+app.include_router(library_router)
 app.include_router(publication_router)
 app.add_middleware(CORSMiddleware,allow_origins=['http://127.0.0.1:5173','http://localhost:5173'],allow_methods=['GET','POST'],allow_headers=['Content-Type'])
 Db=Annotated[DbSession,Depends(get_db)]
@@ -55,7 +57,7 @@ def research_scopes():
     return metadata()
 
 @app.get('/api/dashboard')
-def dashboard(db:Db):return snapshot(db).payload
+def dashboard(db:Db):return dashboard_view(snapshot(db).payload)
 
 @app.get('/api/quality')
 def quality(db:Db):return snapshot(db).payload['quality']

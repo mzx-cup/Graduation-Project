@@ -8,15 +8,19 @@
     "Hiragino Sans GB",
     "Microsoft YaHei",
     sans-serif;
-  color: #293953;
+  color: #172b48;
   background: #f3f6fc;
   font-synthesis: none;
   font-weight: 400;
+  --analysis-size: 12px;
+  --analysis-radius: 12px;
+  --coverage-ok: #126d58;
+  --coverage-partial: #8a510b;
   --bg: #f3f6fc;
-  --text: #293953;
-  --muted: #8a96ab;
-  --secondary: #6d7d95;
-  --blue: #4285fa;
+  --text: #172b48;
+  --muted: #586a82;
+  --secondary: #52637c;
+  --blue: #356ae6;
   --line: rgba(143, 164, 198, 0.14);
   --glass: rgba(255, 255, 255, 0.66);
   --glass-strong: rgba(255, 255, 255, 0.88);
@@ -30,7 +34,7 @@
   color-scheme: dark;
   --bg: #101a2d;
   --text: #dce6f7;
-  --muted: #8190aa;
+  --muted: #a6b6ce;
   --secondary: #a0aec6;
   --blue: #75a4ff;
   --line: rgba(164, 187, 227, 0.12);

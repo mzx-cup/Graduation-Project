@@ -18,7 +18,7 @@ let closeTimer: ReturnType<typeof setTimeout> | undefined;
 const rows = ref<Fact[]>([]);
 const boundaryCount = ref<number>();
 const loading = ref(false), error = ref("");
-const supported = computed(() => !!(point.value?.metric && point.value.city && point.value.year && point.value.population && point.value.year >= 2020 && point.value.year <= 2025 && point.value.version));
+const supported = computed(() => !!(point.value?.metric && point.value.city && point.value.year && point.value.population && point.value.year >= (store.dataset?.meta.startYear ?? 2020) && point.value.year <= 2025 && point.value.version));
 const exact = computed(() => {
   const p = point.value;
   return p?.values.length === 1 && typeof p.values[0] === "number" ?

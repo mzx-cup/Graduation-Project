@@ -8,7 +8,9 @@ import { useDataStore } from "./store";
 const props = defineProps<{ mode: "upload" | "forecast" }>();
 
 type Point = { year: number; value: number };
+type Errors = {mae:number;rmse:number};
 type Series = {
+  backtest?: { folds: {year:number;actual:number;baseline:number;linear:number}[]; baseline:Errors;linear:Errors } | null;
   dimensions: Record<string, string>;
   points: Point[];
   forecast: (Point & { lastYear: number; change: number; trainingCount: number }) | null;
@@ -308,6 +310,26 @@ onBeforeUnmount(() => {
         <p v-else-if="mode === 'forecast'" class="upload-note">此序列在 2026 年前的有效观测不足 3 年。</p>
         <ChartView class="upload-chart" :option="chart" :label="label(selected)" :context="chartSource" :origin="uploadOrigin" :unit="selected.dimensions.unit" />
         <p v-if="mode === 'forecast'" class="upload-note">预测采用 2026 年前实际观测进行线性外推。文件中的 2026 年实测值会同时显示。</p>
+        <section v-if="mode === 'forecast'" class="experiment">
+          <h3>滚动回测 · 一年期预测</h3>
+          <template v-if="selected.backtest">
+            <p>每轮只用目标年以前至少 3 个观测训练，上一年缺测时跳过。共 {{selected.backtest.folds.length}} 轮，误差单位为{{selected.dimensions.unit || "原序列单位"}}，越低越好。小样本结果仅供探索。</p>
+            <div class="table-scroll"><table class="data-table">
+              <thead><tr><th>模型</th><th>平均绝对误差 MAE</th><th>均方根误差 RMSE</th></tr></thead>
+              <tbody><tr v-for="key in (['baseline','linear'] as const)" :key="key">
+                <td>{{key==='baseline'?'沿用上年值':'线性回归'}}</td>
+                <td>{{format.format(selected.backtest[key].mae)}}</td><td>{{format.format(selected.backtest[key].rmse)}}</td>
+              </tr></tbody>
+            </table></div>
+            <details><summary>逐年查看预测与实测值</summary>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>年份</th><th>实测</th><th>上年值</th><th>线性预测</th></tr></thead>
+              <tbody><tr v-for="f in selected.backtest.folds" :key="f.year"><td>{{ f.year }}</td>
+                <td>{{format.format(f.actual)}}</td><td>{{format.format(f.baseline)}}</td><td>{{format.format(f.linear)}}</td>
+              </tr></tbody></table></div>
+            </details>
+          </template>
+          <p v-else>没有满足回测条件的年份。至少需要三个训练观测和紧接其后的一个实测年度。</p>
+        </section>
         <div v-if="mode === 'forecast' && selected.forecast" class="forecast-charts">
           <section><h3>历史与外推同比</h3><ChartView :option="growthChart" :label="label(selected) + '历史与外推同比'" :context="chartSource" :origin="uploadOrigin" unit="%" /></section>
           <section><h3>同口径预测对比</h3><ChartView :option="peerChart" label="同指标同人群 2026 预测对比" :context="chartSource" :origin="uploadOrigin" :unit="selected.dimensions.unit" /></section>

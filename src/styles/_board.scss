@@ -1,0 +1,156 @@
+.board-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 0;
+  color: var(--blue);
+  font-size: 13px;
+}
+.board-actions,
+.board-tools,
+.board-edit,
+.view-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.board-tools {
+  margin: 14px 0;
+  color: var(--secondary);
+  font-size: 13px;
+  a {
+    margin-left: auto;
+  }
+}
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+.board-tile {
+  min-width: 0;
+  grid-column: span var(--span, 6);
+  position: relative;
+  &.dragging {
+    opacity: 0.6;
+  }
+  .chart-card {
+    height: var(--plot-height, 376px);
+  }
+}
+.board-edit {
+  padding: 10px;
+  background: var(--glass-strong);
+  border-radius: 14px;
+  margin-bottom: 6px;
+  select,
+  button {
+    display: flex;
+    align-items: center;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: 12px;
+    padding: 7px;
+  }
+  button[draggable] {
+    cursor: grab;
+  }
+  button:hover {
+    color: var(--blue);
+  }
+}
+@media (max-width: 1100px) {
+  .board-tile {
+    grid-column: 1/-1;
+  }
+  .grid-width {
+    display: none !important;
+  }
+  .board-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .board .page-intro {
+    flex-wrap: wrap;
+  }
+  .board-actions .button {
+    font-size: 12px;
+    padding: 8px;
+  }
+}
+
+.named-views {
+  color: var(--secondary);
+  font-size: 13px;
+  margin: 12px 0;
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .view-tools {
+    padding: 10px 0;
+  }
+  input,
+  select,
+  button {
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: var(--text);
+    background: var(--glass-strong);
+    max-width: 100%;
+  }
+  button:disabled {
+    opacity: 0.45;
+  }
+}
+
+.board .cursor-toggle {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--text);
+  margin-right: 8px;
+  cursor: pointer;
+}
+.board-grid .resize-knob {
+  position: absolute;
+  bottom: 4px;
+  right: 5px;
+  z-index: 3;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  color: var(--blue);
+  background: var(--accent-soft);
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.board-grid .board-tile .chart-card {
+  overflow: hidden;
+}
+.board-grid .board-tile {
+  container-type: inline-size;
+}
+@container (max-width:400px) {
+  .board-tile .card-head {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+
+.board-grid .board-tile .chart-inner > .chart-with-ai {
+  flex: 1;
+  min-height: 150px;
+  height: auto;
+}
+.board-grid .board-tile .card-actions .chart-tool {
+  opacity: 1;
+  color: var(--ink-muted);
+}

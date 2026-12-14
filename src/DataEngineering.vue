@@ -35,7 +35,7 @@ function statusText(status:string){return ({queued:'等待执行',running:'执�
 onMounted(()=>{refresh();loadFacts();});onBeforeUnmount(()=>{disposed=true;clearTimeout(timer);});
 </script>
 <template><main class="workspace engineering-workspace"><section class="page-intro"><div><div class="eyebrow"><span></span>FROM SOURCE TO EVIDENCE</div><h1>数据如何，成为研究的依据</h1><p>官方原件 → Spark 清洗 → 数据库入库 → 研究展示</p></div><div v-if="tab === 'spark'" class="intro-actions"><button class="button subtle" :disabled="loading" @click="refresh"><RefreshCw :size="14"/>刷新状态</button><button class="button primary" :disabled="starting||!!active" @click="start"><LoaderCircle v-if="active||starting" class="busy-spin" :size="14"/><Play v-else :size="14"/>{{active?'Spark 正在运行':'运行 Spark 清洗'}}</button></div></section>
-<nav class="engineering-tabs glass" aria-label="数据工程功能">
+<nav v-travel class="engineering-tabs glass" aria-label="数据工程功能">
   <RouterLink v-for="item in tabs" :key="item.key" :to="{path:'/pipeline',query:item.key==='spark'?{}:{tab:item.key}}" :class="{selected:item.key===tab}" :aria-current="item.key===tab?'page':undefined">{{ item.label }}</RouterLink>
 </nav>
 <PublicationCompare v-if="tab === 'compare'" />
