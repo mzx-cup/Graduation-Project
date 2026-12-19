@@ -6,7 +6,18 @@ import sys
 from backend.config import settings
 
 
+def _configure_local_temp():
+    """Keep Spark's launcher files in a directory this process can write on Windows."""
+    if os.name != 'nt':
+        return
+    directory = settings.sqlite_path.parent / 'spark-tmp'
+    directory.mkdir(parents=True, exist_ok=True)
+    os.environ['TEMP'] = str(directory)
+    os.environ['TMP'] = str(directory)
+
+
 def configure_local_spark():
+    _configure_local_temp()
     os.environ.setdefault('SPARK_LOCAL_IP', '127.0.0.1')
     os.environ['PYSPARK_PYTHON'] = sys.executable
     java = settings.spark_java_home

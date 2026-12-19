@@ -52,9 +52,27 @@ def health(db:Db):
     return {'status':'ok','database':'SQLite' if settings.uses_sqlite else 'MySQL','datasetVersion':row.version if row else None,'facts':db.scalar(select(func.count()).select_from(Observation))}
 
 @app.get('/api/research/scopes')
-def research_scopes():
+def research_scopes(db:Db):
     from .s1_metadata import metadata
-    return metadata()
+    result=metadata()
+    row=snapshot(db);payload=row.payload;quality=payload.get('quality',{})
+    # Static S1/S2 reports remain audit history.  This block reports what the
+    # currently published snapshot and fact table actually contain.
+    result['livePublication']={
+        'status':'current','source':'dataset_snapshot:research',
+        'result':{
+            'version':row.version,'updatedAt':row.updated_at.isoformat(),
+            'researchWindow':payload.get('meta',{}).get('researchWindow'),
+            'facts':db.scalar(select(func.count()).select_from(Observation)),
+            'coreFactRows':quality.get('coreFactRows'),'cleanedRows':quality.get('cleanedRows'),
+            'targetRows':quality.get('targetRows'),'targetReached':quality.get('targetReached'),
+            'minimumCompleteness':result.get('minimumCompleteness'),
+            'coreCoverage':quality.get('coreCoverage'),
+            'consumptionStructureCoverage':quality.get('consumptionStructureCoverage'),
+            'countDefinition':quality.get('countDefinition'),'warnings':quality.get('warnings',[]),
+        },
+    }
+    return result
 
 @app.get('/api/dashboard')
 def dashboard(db:Db):return dashboard_view(snapshot(db).payload)
@@ -68,7 +86,7 @@ def clusters(db:Db):return snapshot(db).payload['clustering']
 @app.get('/api/sources')
 def sources(db:Db):return snapshot(db).payload['sources']
 
-def query_facts(city=None,start=2020,end=2025,population=None,indicator=None,scope=None,region=None,frequency=None):
+def query_facts(city=None,start=2013,end=2025,population=None,indicator=None,scope=None,region=None,frequency=None):
     if start>end:raise HTTPException(422,'起始年份不能大于结束年份')
     q=select(Observation).where(Observation.year.between(start,end))
     if city:q=q.where(Observation.city==city)
@@ -82,13 +100,13 @@ def query_facts(city=None,start=2020,end=2025,population=None,indicator=None,sco
 def serialize(row):return {c.name:getattr(row,c.name) for c in Observation.__table__.columns}
 
 @app.get('/api/observations')
-def observations(db:Db,city:str|None=None,start:int=Query(2020,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None,page:int=Query(1,ge=1),page_size:int=Query(50,ge=1,le=200)):
+def observations(db:Db,city:str|None=None,start:int=Query(2013,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None,page:int=Query(1,ge=1),page_size:int=Query(50,ge=1,le=200)):
     q=query_facts(city,start,end,population,indicator,scope,region,frequency)
     total=db.scalar(select(func.count()).select_from(q.order_by(None).subquery()))
     return {'items':[serialize(r) for r in db.scalars(q.offset((page-1)*page_size).limit(page_size))],'total':total,'page':page,'pageSize':page_size,'countDefinition':'指标事实记录，不是住户样本'}
 
 @app.get('/api/export')
-def export(db:Db,city:str|None=None,start:int=Query(2020,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None):
+def export(db:Db,city:str|None=None,start:int=Query(2013,ge=2013,le=2025),end:int=Query(2025,ge=2013,le=2025),population:str|None=None,indicator:str|None=None,scope:str|None=None,region:str|None=None,frequency:Literal["annual","quarterly","monthly"]|None=None):
     rows=[serialize(r) for r in db.scalars(query_facts(city,start,end,population,indicator,scope,region,frequency))]
     fields=['city','region','year','period','frequency','population','indicator','value','unit','statistic','scope','source_url','source_locator','verification','dataset_version']
     def stream():
@@ -137,4 +155,3 @@ def issues(db:Db):
     return [{'kind':i.kind,'key':i.observation_key,'details':i.details} for i in db.scalars(select(QualityIssue).where(QualityIssue.run_id==run_id).limit(100))]
 
 if (ROOT/'dist/index.html').exists():app.mount('/',StaticFiles(directory=ROOT/'dist',html=True),name='frontend')
-

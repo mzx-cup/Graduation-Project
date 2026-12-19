@@ -11,7 +11,7 @@ const finding = computed(() => {
   const rows = evidence.value;
   if (!rows.length) return store.start === store.end
     ? "当前为单年观察，选择两个不同年份可比较城乡收入差距。"
-    : "首尾年份没有共同城市，可切换到正式研究期查看差距变化。";
+    : "首尾年份没有共同城市，可切换到任务书研究期（2013—2025）查看差距变化。";
   const n = rows.filter(r => r.opposite).length;
   const who = rows.length === 1 ? rows[0].city : rows.length === 4 ? "四市" : rows.map(r => r.city).join("、");
   if (n === rows.length) return who + "城乡收入比下降，但人均收入绝对差额扩大。";

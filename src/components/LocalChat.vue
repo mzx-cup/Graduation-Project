@@ -184,7 +184,7 @@ watch([question,source,chart],()=>{ plan.value=null; });
 async function previewPlan() {
   if(planning.value || busy.value || !store.dataset) return;
   const text=question.value.trim();
-  if(!text) { question.value="重庆和北京 2020 到 2025 年农村收入折线图"; return; }
+  if(!text) { question.value="重庆和北京 2013 到 2025 年农村收入折线图"; return; }
   planning.value=true; error.value=""; plan.value=null;
   try {
     const result=await api<ChartPlan>("/api/chat/plan",{method:"POST",headers:{"Content-Type":"application/json"},
@@ -445,7 +445,7 @@ onBeforeUnmount(() => { active?.abort(); ui.chartAnalysisTitle = ""; window.remo
             <template v-if="!source">
               <button type="button" @click="send('熵权法如何计算综合得分？')">熵权法如何计算综合得分？</button>
               <button type="button" @click="send('上海 2025 年农村居民可支配收入是多少？')">上海 2025 年农村收入是多少？</button>
-              <button type="button" @click="send('分析四市 2020 到 2025 年农村居民可支配收入的变化，并比较 2025 年排名。')">分析四市农村收入趋势与排名</button>
+              <button type="button" @click="send('分析四市 2013 到 2025 年农村居民可支配收入的变化，并比较 2025 年排名。')">分析四市农村收入趋势与排名</button>
             </template>
             <button v-else type="button" @click="send('这个数据集包含哪些指标和年份？')">有哪些指标和年份？</button>
           </div>

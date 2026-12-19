@@ -47,7 +47,7 @@ class Turn(BaseModel):
 class ChatInput(BaseModel):
     messages: list[Turn] = Field(min_length=1, max_length=9)
     cities: list[City] = Field(default_factory=lambda: list(CITIES), min_length=1, max_length=4)
-    start: int = Field(default=2020, ge=2013, le=2025)
+    start: int = Field(default=2013, ge=2013, le=2025)
     end: int = Field(default=2025, ge=2013, le=2025)
     upload_id: UUID | None = None
     deep: bool = False
@@ -207,7 +207,7 @@ def research_context(db, payload, question, years):
                    Observation.unit, Observation.year, Observation.value).where(
         Observation.city.in_(cities), Observation.scope == 'core', Observation.frequency == 'annual',
         Observation.statistic == 'level', metric_filter,
-        Observation.year.between(2020 if want_forecast else start, 2025 if want_forecast else end),
+        Observation.year.between(2013 if want_forecast else start, 2025 if want_forecast else end),
     ).order_by(Observation.year, Observation.city, Observation.indicator, Observation.population, Observation.region)
     if named_unmatched and not places and '区县' not in question:
         rows = []

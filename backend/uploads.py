@@ -122,7 +122,7 @@ def official_series(db):
                        Observation.indicator, Observation.value, Observation.unit).where(
         Observation.scope == 'core', Observation.region == Observation.city,
         Observation.frequency == 'annual', Observation.statistic == 'level',
-        Observation.year.between(2020, 2025), Observation.population.in_(['城镇', '农村']),
+        Observation.year.between(2013, 2025), Observation.population.in_(['城镇', '农村']),
         Observation.indicator.in_(['可支配收入', '消费支出']),
     )
     return summarize([dict(row) for row in db.execute(statement).mappings()])

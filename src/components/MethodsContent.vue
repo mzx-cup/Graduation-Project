@@ -10,13 +10,13 @@ import { ArrowRight, Layers } from "lucide-vue-next";
           </h2>
           <p>重庆 · 北京 · 上海 · 天津</p>
           <div class="research-tags">
-            <span>任务书研究期 2020—2025</span><span>Spark · SQL · FastAPI</span
+            <span>任务书研究期 2013—2025</span><span>Spark · SQL · FastAPI</span
             ><span>官方统计数据</span>
           </div>
         </div>
         <div class="research-graphic">
           <Layers :size="80" :stroke-width="0.6" /><span
-            >4 CITIES<br />6 YEARS</span
+            >4 CITIES<br />13 YEARS</span
           >
         </div>
       </section>
@@ -60,8 +60,8 @@ import { ArrowRight, Layers } from "lucide-vue-next";
           <span class="method-number">04</span>
           <h3>熵权法综合评价</h3>
           <p>
-            四项收入消费水平为正向指标，两项城乡比为逆向指标。四市 2020—2025 年
-            24 条观测共同 min-max 定标。
+            四项收入消费水平为正向指标，两项城乡比为逆向指标。熵权模型固定在四市
+            2020—2025 年 24 条观测上共同 min-max 定标，筛选不会改变权重。
           </p>
           <div class="formula">
             pᵢⱼ = zᵢⱼ / Σᵢzᵢⱼ　 eⱼ = −Σᵢpᵢⱼ ln(pᵢⱼ) / ln(24)
@@ -92,7 +92,7 @@ import { ArrowRight, Layers } from "lucide-vue-next";
           <span class="method-number">06</span>
           <h3>研究的边界</h3>
           <p>
-            四市只是特定样本，不代表全国。单城6
+            四市只是特定样本，不代表全国。2013—2025 年单城 13
             年样本适合描述性比较，复杂回归与因果推断应谨慎。
           </p>
           <p>

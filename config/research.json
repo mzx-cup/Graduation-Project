@@ -1,31 +1,32 @@
 {
-  "startYear": 2020,
+  "startYear": 2013,
   "endYear": 2025,
   "targetRows": 8000,
   "sampleDefinitionConfirmed": true,
-  "confirmedAt": "2026-11-25",
-  "confirmationSource": "用户在本次会话中明确：允许不同区县、期间、指标的真实记录",
-  "countDefinition": "四市2020—2025年不同区县（含市级汇总）、期间、城乡、收支指标及统计量的真实事实记录；不是独立住户样本",
+  "confirmedAt": "2026-12-17",
+  "confirmationSource": "更新版毕业论文任务书及用户2026-12-17确认：研究范围扩大至2013年1月至2025年12月；有效记录不低于8000条、完整率不低于95%",
+  "countDefinition": "四市2013—2025年不同区县（含市级汇总）、期间、城乡、收支指标及统计量的真实事实记录（仅计已发布核心事实）；非独立住户样本。",
   "excludeDerivedAndDuplicateVersions": true,
   "auxiliaryCountsTowardTarget": false,
-  "configVersion": "v3-s1.1",
+  "configVersion": "v3-s2.0",
   "defaultScope": "formal",
   "minimumCompleteness": 0.95,
   "researchScopes": {
     "formal": {
-      "label": "任务书正式范围",
-      "startYear": 2020,
+      "label": "任务书正式范围（2013—2025）",
+      "startYear": 2013,
       "endYear": 2025,
       "isAcceptanceScope": true,
       "approved": true
     },
     "extended": {
-      "label": "历史拓展研究",
+      "label": "历史拓展窗（已并入正式范围）",
       "startYear": 2013,
       "endYear": 2025,
       "isAcceptanceScope": false,
       "approvedForResearch": true,
-      "approvedForFormalAcceptance": false
+      "approvedForFormalAcceptance": true,
+      "mergedIntoFormal": true
     }
   },
   "comparisonStages": [
@@ -63,12 +64,12 @@
   ],
   "eligibility": {
     "municipalUrbanRuralAnnual": true,
-    "districts": "requires_verified_boundary_and_collection_matrix",
-    "allResidents": "stored_separately_pending_acceptance_matrix",
-    "quarterlyCumulative": "stored_separately_pending_acceptance_matrix",
+    "districts": "eligible_when_verified_boundary_and_real_core_fact",
+    "allResidents": "eligible_when_verified_identity_and_real_core_fact",
+    "quarterlyCumulative": "eligible_when_period_label_and_real_core_fact",
     "auxiliaryCountsTowardTarget": false,
     "derivedCountsTowardTarget": false,
     "pendingReviewCountsTowardTarget": false,
-    "matrixApproval": "municipal_collection_matrix_only; district acceptance denominator pending"
+    "matrixApproval": "published_core_scope_fact_ledger; unique verified keys with source provenance count toward target; coverage uses configured denominators"
   }
 }

@@ -87,10 +87,12 @@ def run_pipeline(run_id):
         df=read_json_frame(spark, staging, out/'verified-staging.jsonl', schema)
         update_run(run_id,current_stage='Spark 类型、口径与来源校验')
         start=time.perf_counter()
-        df,valid=normalize_and_validate(df, "extended" if reviewed else "formal")
+        spec=json.loads((ROOT/'config/research.json').read_text(encoding='utf-8'))
+        formal_start,formal_end=spec['startYear'],spec['endYear']
+        df,valid=normalize_and_validate(df, "formal")
         # Outside the formal period is archived, never counted as a cleaning error.
-        historical=0 if reviewed else df.filter(F.col('year')<2020).count()
-        rejected=df.filter(~valid if reviewed else ((~valid)&F.coalesce(~(F.col('year')<2020),F.lit(True)))).collect()
+        historical=0 if reviewed else df.filter(F.col('year')<formal_start).count()
+        rejected=df.filter(~valid if reviewed else ((~valid)&F.coalesce(~(F.col('year')<formal_start),F.lit(True)))).collect()
         if reviewed and rejected:
             raise ValueError(f'已核实事实复验失败：{len(rejected)} 条')
         good=df.filter(valid).cache();valid_before=good.count()
@@ -106,23 +108,22 @@ def run_pipeline(run_id):
         if reviewed and len(rows)!=expected:
             raise ValueError('已核实事实复验后业务键数量不一致')
         core_rows=[r for r in rows if r['scope']=='core']
-        if reviewed:
-            core_rows=[r for r in core_rows if r['year']>=2020 and r['frequency']=='annual'
-                       and r['region']==r['city'] and r['population'] in ('城镇','农村')]
-        panel=build_panel(rows, original, 2013 if reviewed else 2020)
-        wide=[r for r in panel[0] if r['year']>=2020]
+        panel=build_panel(rows, original, formal_start)
+        wide=[r for r in panel[0] if formal_start<=r['year']<=formal_end]
         stage('研究期指标与固定熵权计算',start,cityYearObservations=len(wide),populationYearObservations=len(wide)*2)
         start=time.perf_counter();model=clustering(spark,wide,out/'model-input.jsonl')
         stage('Spark MLlib 探索性聚类与轮廓评估',start,samples=model['sampleCount'],selectedK=model['selectedK'],silhouette=round(model['silhouette'],6))
         core_level=[r for r in core_rows if r['region']==r['city'] and r['frequency']=='annual' and r['statistic']=='level']
         totals_count=sum(r['indicator'] in ['可支配收入','消费支出'] and r['population'] in ['城镇','农村'] for r in core_level)
         structure_count=sum(r['indicator'].startswith('消费构成/') and r['population'] in ['城镇','农村'] for r in core_level)
-        spec=json.loads((ROOT/'config/research.json').read_text(encoding='utf-8'))
-        quality={'runId':run_id,'engine':f'Apache Spark {spark.version}','executionMode':'local[2]（单机）','rawRows':input_count,'validBeforeDedup':valid_before,'cleanedRows':len(rows),'coreFactRows':len(core_rows),'auxiliaryFactRows':len(rows)-len(core_rows),'historicalExcluded':historical,'rejectedRows':len(rejected),'duplicateVersions':valid_before-len(rows),'sourceConflictKeys':len(conflicts),'targetRows':spec['targetRows'],'targetReached':len(core_rows)>=spec['targetRows'],'countDefinition':spec['countDefinition'],'teacherSampleDefinitionConfirmed':spec['sampleDefinitionConfirmed'],'coreCoverage':{'actual':totals_count,'expected':96,'percent':totals_count/96*100},'consumptionStructureCoverage':{'actual':structure_count,'expected':384,'percent':structure_count/384*100},'imputedRows':0,'independentCityYearCount':len(wide),'populationYearCount':len(wide)*2,'warnings':['价格等辅助数据不计入收支核心事实达标数','未对缺失值虚构填补；真实疫情异常不自动剔除']}
+        years_count=formal_end-formal_start+1
+        core_expected=4*years_count*4
+        structure_expected=4*years_count*8*2
+        quality={'runId':run_id,'engine':f'Apache Spark {spark.version}','executionMode':'local[2]（单机）','rawRows':input_count,'validBeforeDedup':valid_before,'cleanedRows':len(rows),'coreFactRows':len(core_rows),'auxiliaryFactRows':len(rows)-len(core_rows),'historicalExcluded':historical,'rejectedRows':len(rejected),'duplicateVersions':valid_before-len(rows),'sourceConflictKeys':len(conflicts),'targetRows':spec['targetRows'],'targetReached':len(core_rows)>=spec['targetRows'],'countDefinition':spec['countDefinition'],'teacherSampleDefinitionConfirmed':spec['sampleDefinitionConfirmed'],'coreCoverage':{'actual':totals_count,'expected':core_expected,'percent':totals_count/core_expected*100},'consumptionStructureCoverage':{'actual':structure_count,'expected':structure_expected,'percent':structure_count/structure_expected*100},'imputedRows':0,'independentCityYearCount':len(wide),'populationYearCount':len(wide)*2,'warnings':['价格等辅助数据不计入收支核心事实达标数','未对缺失值虚构填补；真实疫情异常不自动剔除']}
         if not quality['targetReached']:quality['warnings'].append(f'核心事实记录尚未达到8000条，当前{len(core_rows)}条')
         if reviewed:
             quality.update(reviewedRelease=True, auxiliaryFactRows=sum(r['scope']=='auxiliary' for r in rows),
-                           countDefinition='验收统计仅计 2020–2025 年市级城镇和农村年度收支事实。')
+                           countDefinition=spec['countDefinition'])
         storage='SQLite' if settings.uses_sqlite else 'MySQL'
         snapshot=build_snapshot(original,panel,quality,model,f'{storage} → FastAPI')
         start=time.perf_counter()

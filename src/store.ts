@@ -11,7 +11,7 @@ export const useDataStore = defineStore("data", () => {
     error = ref("");
   const chartPlan = ref<ChartPlan|null>(null);
   const sampleMode = ref<SampleMode>("complete");
-  const start = ref(2020),
+  const start = ref(2013),
     end = ref(2025),
     selected = ref(["重庆", "北京", "上海", "天津"]);
   const benchmark = ref(false);
@@ -71,7 +71,7 @@ export const useDataStore = defineStore("data", () => {
     chartPlan.value = null;
     sampleMode.value = "complete";
     pointFocus.value = null;
-    start.value = dataset.value?.meta.defaultStart??2020;
+    start.value = dataset.value?.meta.startYear??2013;
     end.value = dataset.value?.meta.defaultEnd??2025;
     selected.value = ["重庆", "北京", "上海", "天津"];
     benchmark.value = false;

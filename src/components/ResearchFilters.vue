@@ -9,7 +9,7 @@ import { colors } from "../utils";
 defineProps<{ panel: ReturnType<typeof summarizePanel>; showMode: boolean }>();
 const emit = defineEmits<{ pause: [] }>();
 const store = useDataStore(), ui = useUiStore();
-const allYears = computed(() => Array.from({ length: (store.dataset?.meta.endYear ?? 2025) - (store.dataset?.meta.startYear ?? 2020) + 1 }, (_, i) => (store.dataset?.meta.startYear ?? 2020) + i));
+const allYears = computed(() => Array.from({ length: (store.dataset?.meta.endYear ?? 2025) - (store.dataset?.meta.startYear ?? 2013) + 1 }, (_, i) => (store.dataset?.meta.startYear ?? 2013) + i));
 function startChanged(event: Event) {
   emit("pause");
   store.start = Number((event.target as HTMLSelectElement).value);
@@ -32,7 +32,7 @@ function applyWindow(start: number, end: number) {
 function resetFilters() {
   emit("pause");
   store.reset();
-  ui.notify("已恢复四市与正式研究期", "info");
+  ui.notify("已恢复四市与任务书研究期（2013—2025）", "info");
 }
 </script>
 <template>
@@ -106,19 +106,11 @@ function resetFilters() {
     >
       <span>研究窗口</span
       ><button
-        :class="{ active: store.start === 2020 && store.end === 2025 }"
-        :aria-pressed="store.start === 2020 && store.end === 2025"
-        @click="applyWindow(2020, 2025)"
-      >
-        2020—2025 <small>正式研究期</small>
-      </button>
-      <button
-        v-if="(store.dataset?.meta.startYear ?? 2020) <= 2013"
         :class="{ active: store.start === 2013 && store.end === 2025 }"
         :aria-pressed="store.start === 2013 && store.end === 2025"
         @click="applyWindow(2013, 2025)"
       >
-        2013—2025 <small>历史扩展</small>
+        2013—2025 <small>任务书研究期</small>
       </button>
       <label v-if="showMode" class="sample-mode">指标卡口径
         <select v-model="store.sampleMode" class="mini-select" aria-label="指标卡口径">

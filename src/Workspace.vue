@@ -350,7 +350,7 @@ function exportReport() {
           `${r.city}：r=${r.r?.toFixed(4) ?? "样本不足或方差为零"}，n=${r.n}`,
       ),
       ``,
-      `评分采用四市2020—2025年24条观测固定定标，指标权重：`,
+      `熵权评分模型的固定定标窗口为四市2020—2025年24条观测（模型参数，不随研究期筛选改变），指标权重：`,
       ...Object.entries(store.dataset!.meta.weights).map(
         ([k, v]) => `${k}: ${(v * 100).toFixed(4)}%`,
       ),
@@ -933,8 +933,8 @@ const weightLabels: Record<string, string> = {
       <section class="notice glass">
         <Hexagon :size="19" />
         <p>
-          <strong>这是一项探索性评价。</strong> 六项指标在四市 2020—2025 年的 24
-          条观测上固定定标与赋权，筛选不会改变权重。分数用于本项目比较，属于研究模型结果。
+          <strong>这是一项探索性评价。</strong> 六项指标的熵权模型固定在四市 2020—2025 年的 24
+          条观测上定标与赋权（模型参数，不随研究期筛选改变）。分数用于本项目比较，属于研究模型结果。
         </p>
       </section>
       <div class="dashboard-grid analysis-grid">

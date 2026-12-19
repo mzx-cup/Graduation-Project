@@ -197,7 +197,7 @@ const chart = computed<EChartsOption>(() => {
     ],
   };
 });
-const chartSource = computed(() => current.value === "research" ? "正式研究数据 · 2020—2025"
+const chartSource = computed(() => current.value === "research" ? "正式研究数据 · 2013—2025"
   : (uploads.value.find(item => item.id === current.value)?.filename ?? "上传文件") + " · 已清洗数据");
 const uploadOrigin = computed(() => current.value === "research" ? undefined : {label: chartSource.value});
 const peers = computed(() => {
@@ -263,7 +263,7 @@ onBeforeUnmount(() => {
           <select :value="current" :disabled="saving" @change="selectDataset(($event.target as HTMLSelectElement).value)">
             <option value="" disabled>选择历史数据集</option>
             <option v-for="item in uploads" :key="item.id" :value="item.id">{{ item.filename }}（{{ item.rowCount }} 行）</option>
-            <option v-if="mode === 'forecast'" value="research">正式研究数据（2020—2025）</option>
+            <option v-if="mode === 'forecast'" value="research">正式研究数据（2013—2025）</option>
           </select>
         </label>
       </div>

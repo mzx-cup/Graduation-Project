@@ -43,9 +43,18 @@ def test_rejected_nonfinite_values_can_be_saved_in_mysql_json():
     assert json.dumps(payload,allow_nan=False)
     assert payload=={'value':'nan','nested':['inf']}
 
-def test_real_spark_dual_scope_does_not_change_formal_default(spark,tmp_path):
+def test_real_spark_formal_and_extended_share_approved_2013_2025_window(spark,tmp_path):
     raw=frame(spark,[dict(year='2013',period='2013'),dict(year='2019',period='2019'),dict(year='2020',period='2020'),dict(year='2025',period='2025'),dict(year='2012',period='2012'),dict(year='2026',period='2026')],tmp_path/'rows.jsonl')
     df,valid=normalize_and_validate(raw)
-    assert {r['year'] for r in df.filter(valid).collect()}=={2020,2025}
+    assert {r['year'] for r in df.filter(valid).collect()}=={2013,2019,2020,2025}
     df,valid=normalize_and_validate(raw,'extended')
     assert {r['year'] for r in df.filter(valid).collect()}=={2013,2019,2020,2025}
+
+def test_windows_spark_launcher_temp_is_inside_project_runtime():
+    import os
+    if os.name != 'nt':
+        return
+    from backend.config import settings
+    expected=str(settings.sqlite_path.parent/'spark-tmp')
+    assert os.environ['TEMP']==expected
+    assert os.environ['TMP']==expected
